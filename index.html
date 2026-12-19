@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cycladic Figurines Atlas (c. 3200–2000 BCE)</title>
+  <meta
+    name="description"
+    content="Interactive evolutionary atlas of Early Cycladic marble figurines (c. 3200–2000 BCE), island provenance, mineral pigments, and modern artistic afterlives."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23F7F5F0' stroke='%23B85A43' stroke-width='1.5'/%3E%3Cpath fill='%23B85A43' d='M12 3.2c-1.2 0-1.9 1-1.9 2.2 0 .9.4 1.6.9 2-.8.3-2.3.6-2.9 1.7-.5 1-.2 2.3.5 3.3l.3.5-1 4.2c-.2.7.3 1.4 1 1.4h.5l1-3.7h3.2l1 3.7h.5c.7 0 1.2-.7 1-1.4l-1-4.2.3-.5c.7-1 1-2.3.5-3.3-.6-1.1-2.1-1.4-2.9-1.7.5-.4.9-1.1.9-2 0-1.2-.7-2.2-1.9-2.2z'/%3E%3C/svg%3E"
+  />
+
+  <!-- Fonts: Cormorant Garamond (High-contrast Serif) & Inter (Geometric Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+
+  <!-- ========================================================= -->
+  <!-- TOP NAVIGATION BAR                                        -->
+  <!-- ========================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.2c-1.4 0-2.2 1.2-2.2 2.6 0 1 .4 1.8 1 2.3-.9.3-2.6.7-3.3 2-.6 1.1-.2 2.7.6 3.8l.4.6-1.2 4.9c-.2.8.4 1.6 1.2 1.6h.5l1.2-4.3h3.6l1.2 4.3h.5c.8 0 1.4-.8 1.2-1.6l-1.2-4.9.4-.6c.8-1.1 1.2-2.7.6-3.8-.7-1.3-2.4-1.7-3.3-2 .6-.5 1-1.3 1-2.3 0-1.4-.8-2.6-2.2-2.6z" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Cycladic Figurines</span>
+          <span class="brand-sub">Evolutionary Atlas</span>
+        </span>
+      </a>
+
+      <nav aria-label="Atlas Navigation" class="header-nav">
+        <div class="nav-group" aria-label="Era Jump Links">
+          <a href="#era-ec1" class="nav-link">EC I</a>
+          <a href="#era-ec2" class="nav-link">EC II</a>
+          <a href="#era-kastri" class="nav-link">Kastri</a>
+          <a href="#era-ec3" class="nav-link">EC III</a>
+        </div>
+
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <div class="nav-group" aria-label="Context Drawers">
+          <button type="button" class="context-trigger" data-open-context="islands">
+            <span class="context-trigger-dot" aria-hidden="true"></span>
+            Geography &amp; Islands
+          </button>
+          <button type="button" class="context-trigger" data-open-context="meaning">
+            <span class="context-trigger-dot" aria-hidden="true"></span>
+            Context &amp; Meaning
+          </button>
+          <button type="button" class="context-trigger context-trigger--afterlives" data-open-context="inspirations">
+            <span class="context-trigger-dot" aria-hidden="true"></span>
+            Afterlives / Inspired By
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- HERO HEADER                                               -->
+  <!-- ========================================================= -->
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div id="hero-span" class="eyebrow">
+          <span class="eyebrow-rule"></span>
+          Aegean Bronze Age · c. 3200–2000 BCE
+        </div>
+        <h1 class="hero-title">
+          Cycladic Figurines: <em>An Evolutionary Atlas</em>
+        </h1>
+        <p id="hero-description" class="hero-copy">
+          Over twelve centuries across the marble islands of the Aegean, artisans transformed flat, schematic silhouettes into the iconic Folded-Arm Figurines (FAFs) before the tradition eased into post-canonical abstraction. Explore the unified lineage below—hover to trace ancestry, click any sculpture to inspect media, 3D studies, and mineral pigments, or pin two generations to compare side by side.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#era-ec1" class="btn btn-primary">Jump to EC I (3200 BCE)</a>
+          <a href="#era-ec2" class="btn btn-secondary">Jump to EC II (Canonical)</a>
+          <a href="#era-ec3" class="btn btn-secondary">Jump to EC III (Decline)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- UNIFIED CHRONOLOGICAL TREE CANVAS                         -->
+  <!-- ========================================================= -->
+  <main class="container atlas-main">
+    <div class="legend-strip">
+      <div class="legend-items">
+        <span class="legend-item">
+          <span class="legend-line" aria-hidden="true"></span>
+          Primary lineage path (hover to trace)
+        </span>
+        <span class="legend-item">
+          <span class="legend-line legend-line--dashed" aria-hidden="true"></span>
+          Special / musician branch
+        </span>
+        <span class="legend-item">
+          <span class="legend-dot legend-dot--museum" aria-hidden="true"></span>
+          Museum-direct lead
+        </span>
+        <span class="legend-item">
+          <span class="legend-dot legend-dot--cc" aria-hidden="true"></span>
+          Verified / CC scan lead
+        </span>
+        <span class="legend-item">
+          <span class="legend-dot legend-dot--placeholder" aria-hidden="true"></span>
+          Placeholder / 2D-only
+        </span>
+      </div>
+      <span class="legend-hint">Click any specimen → Media Drawer &amp; Compare</span>
+    </div>
+
+    <div id="atlas-canvas" class="atlas-canvas" aria-live="polite">
+      <svg id="lineage-svg" class="lineage-svg" aria-hidden="true"></svg>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- FOOTER                                                    -->
+  <!-- ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="footer-brand">Cycladic Figurines Atlas</span>
+        <span> · Static GitHub Pages edition loaded from <code>./data/*.json</code></span>
+      </div>
+      <div class="footer-swatches">
+        <span class="swatch">
+          <span class="swatch-dot" style="background:#B85A43;" aria-hidden="true"></span>
+          Cinnabar Ochre
+        </span>
+        <span class="swatch">
+          <span class="swatch-dot" style="background:#2C5E7A;" aria-hidden="true"></span>
+          Azurite Blue
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- SPECIMEN SLIDE-OVER DRAWER (<dialog>)                     -->
+  <!-- ========================================================= -->
+  <dialog id="specimen-drawer" class="drawer-dialog" closedby="any" aria-labelledby="drawer-title">
+    <div class="dialog-header">
+      <div>
+        <div id="drawer-era" class="dialog-eyebrow"></div>
+        <h1 id="drawer-title" class="dialog-title">Specimen</h1>
+      </div>
+      <div class="dialog-header-actions">
+        <button type="button" id="drawer-close" class="icon-btn" aria-label="Close specimen drawer">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="dialog-body">
+      <div class="viewer-section">
+        <div id="drawer-media-tabs" class="tablist media-strip" role="tablist" aria-label="Specimen media views"></div>
+
+        <div id="drawer-viewer-stage" class="viewer-frame"></div>
+        <p id="drawer-viewer-caption" class="viewer-caption"></p>
+
+        <label id="drawer-pigment-row" class="switch-row" for="drawer-pigment-switch">
+          <span>
+            <span class="switch-label-title">Original Mineral Pigment</span>
+            <span class="switch-label-sub">Apply cinnabar ochre &amp; azurite blue reconstruction</span>
+          </span>
+          <input id="drawer-pigment-switch" type="checkbox" switch />
+        </label>
+      </div>
+
+      <div class="drawer-details">
+        <div id="drawer-specs" class="specs-grid"></div>
+
+        <div>
+          <h2 class="section-heading">Evolutionary Notes</h2>
+          <p id="drawer-notes" class="drawer-notes"></p>
+        </div>
+
+        <div>
+          <h2 class="section-heading">Key Identifiers</h2>
+          <ul id="drawer-traits" class="traits-list"></ul>
+        </div>
+
+        <div id="drawer-meta-card" class="meta-card"></div>
+      </div>
+    </div>
+
+    <div class="dialog-footer">
+      <span class="dialog-footer-hint">Relative cm scale &amp; trait table</span>
+      <button type="button" id="btn-start-compare" class="btn btn-azurite">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+        </svg>
+        Compare with another...
+      </button>
+    </div>
+  </dialog>
+
+  <!-- ========================================================= -->
+  <!-- FLOATING COMPARISON DOCK                                  -->
+  <!-- ========================================================= -->
+  <div id="compare-dock" class="compare-dock" role="region" aria-label="Pinned comparison specimen">
+    <div class="compare-dock-inner">
+      <div class="dock-left">
+        <div id="dock-thumb" class="dock-thumb" aria-hidden="true"></div>
+        <div style="min-width:0;">
+          <div class="dock-eyebrow">Pinned for Comparison</div>
+          <div class="dock-text">
+            <strong id="dock-name"></strong>
+            <span> — Select any second figurine on the tree.</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" id="dock-cancel" class="dock-cancel">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SIDE-BY-SIDE COMPARISON MODAL (<dialog>)                  -->
+  <!-- ========================================================= -->
+  <dialog id="compare-modal" class="modal-dialog" closedby="any" aria-labelledby="compare-modal-title">
+    <div class="dialog-header">
+      <div>
+        <div class="dialog-eyebrow dialog-eyebrow--azurite">Relative Scale &amp; Anatomy</div>
+        <h1 id="compare-modal-title" class="dialog-title">Side-by-Side Comparison</h1>
+      </div>
+      <div class="dialog-header-actions">
+        <button type="button" id="compare-clear" class="btn btn-secondary">Clear Comparison</button>
+        <button type="button" id="compare-close" class="icon-btn" aria-label="Close comparison modal">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="dialog-body compare-body">
+      <div class="compare-stage">
+        <div class="compare-stage-toolbar">
+          <span class="section-heading" style="margin:0;">Scaled to Typical Height (cm)</span>
+          <label class="switch-row switch-row--inline" for="compare-pigment-switch">
+            <span class="switch-label-title">Mineral Pigment</span>
+            <input id="compare-pigment-switch" type="checkbox" switch />
+          </label>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-figure">
+            <div id="cmp-svg-a"></div>
+          </div>
+          <div id="cmp-ruler" class="compare-ruler" aria-hidden="true"></div>
+          <div class="compare-figure">
+            <div id="cmp-svg-b"></div>
+          </div>
+        </div>
+
+        <div class="compare-labels">
+          <div>
+            <div id="cmp-name-a" class="compare-name"></div>
+            <div id="cmp-height-a" class="compare-height-a"></div>
+          </div>
+          <div class="compare-unit">cm</div>
+          <div>
+            <div id="cmp-name-b" class="compare-name"></div>
+            <div id="cmp-height-b" class="compare-height-b"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Trait</th>
+              <th id="cmp-th-a" class="col-a">Specimen A</th>
+              <th id="cmp-th-b" class="col-b">Specimen B</th>
+            </tr>
+          </thead>
+          <tbody id="cmp-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ========================================================= -->
+  <!-- CONTEXT DRAWER (<dialog>): Islands, Meaning, Afterlives   -->
+  <!-- ========================================================= -->
+  <dialog id="context-drawer" class="drawer-dialog drawer-dialog--wide" closedby="any" aria-labelledby="context-drawer-title">
+    <div class="dialog-header">
+      <div>
+        <div class="dialog-eyebrow dialog-eyebrow--azurite">Atlas Context Wings</div>
+        <h1 id="context-drawer-title" class="dialog-title">Geography, Meaning &amp; Afterlives</h1>
+      </div>
+      <div class="dialog-header-actions">
+        <button type="button" id="context-drawer-close" class="icon-btn" aria-label="Close context drawer">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="context-tablist" class="tablist" role="tablist" aria-label="Context sections">
+      <button type="button" role="tab" class="tab-btn" id="tab-islands" data-tab-key="islands" aria-selected="true" tabindex="0">
+        Geography &amp; Islands
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-meaning" data-tab-key="meaning" aria-selected="false" tabindex="-1">
+        Context &amp; Meaning
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-inspirations" data-tab-key="inspirations" aria-selected="false" tabindex="-1">
+        Afterlives / Inspired By
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <section id="panel-islands" role="tabpanel" aria-labelledby="tab-islands" tabindex="0">
+        <div class="tabpanel-inner"></div>
+      </section>
+      <section id="panel-meaning" role="tabpanel" aria-labelledby="tab-meaning" hidden="until-found">
+        <div class="tabpanel-inner"></div>
+      </section>
+      <section id="panel-inspirations" role="tabpanel" aria-labelledby="tab-inspirations" hidden="until-found">
+        <div class="tabpanel-inner"></div>
+      </section>
+    </div>
+  </dialog>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
