@@ -26,7 +26,7 @@ jobs:
       - name: Stage static site
         run: |
           mkdir -p dist
-          cp index.html dist/
+          cp index.html favicon.ico site.webmanifest dist/
           cp -r styles js data assets dist/
 
       - name: Upload Pages artifact
