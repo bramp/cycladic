@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cycladic Figurines: An Evolutionary Atlas (c. 3200–2000 BCE)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (High-contrast Serif) & Inter (Geometric Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F5F0',
+            marble: '#EFECE6',
+            slateaegean: '#1C232B',
+            slateMuted: '#5A636E',
+            cinnabar: '#B85A43',
+            cinnabarSoft: '#E9D3CC',
+            azurite: '#2C5E7A',
+            azuriteSoft: '#D1DFE8',
+            hairline: '#E2DDD3',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F7F5F0;
+      color: #1C232B;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Subtle marble grain overlay */
+    .marble-bg {
+      background-image:
+        radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(226, 221, 211, 0.35) 0%, transparent 50%);
+    }
+
+    /* Lineage SVG connector transitions */
+    .lineage-path {
+      transition: stroke 0.3s ease, stroke-width 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* Figurine node transitions */
+    .tree-node {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease,
+                  opacity 0.25s ease;
+    }
+    .tree-node:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F5F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CFC8BC;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B85A43;
+    }
+
+    /* Canvas cursor */
+    .viewer-canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+    .viewer-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Slide-over drawer animations */
+    .drawer-backdrop {
+      transition: opacity 0.3s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Floating compare dock */
+    .compare-dock {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+
+    /* Compare mode pulse highlight on tree nodes */
+    @keyframes subtlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(44, 94, 122, 0.25); }
+      50% { box-shadow: 0 0 0 6px rgba(44, 94, 122, 0); }
+    }
+    .compare-selectable {
+      animation: subtlePulse 2.4s infinite;
+      border-color: rgba(44, 94, 122, 0.55) !important;
+    }
+  </style>
+</head>
+<body class="marble-bg min-h-screen flex flex-col selection:bg-cinnabar/15 selection:text-slateaegean">
+
+  <!-- ========================================================= -->
+  <!-- TOP NAVIGATION BAR                                        -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-30 bg-alabaster/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="w-8 h-8 rounded-full border border-hairline bg-marble flex items-center justify-center group-hover:border-cinnabar transition-colors">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 text-cinnabar" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.2c-1.4 0-2.2 1.2-2.2 2.6 0 1 .4 1.8 1 2.3-.9.3-2.6.7-3.3 2-.6 1.1-.2 2.7.6 3.8l.4.6-1.2 4.9c-.2.8.4 1.6 1.2 1.6h.5l1.2-4.3h3.6l1.2 4.3h.5c.8 0 1.4-.8 1.2-1.6l-1.2-4.9.4-.6c.8-1.1 1.2-2.7.6-3.8-.7-1.3-2.4-1.7-3.3-2 .6-.5 1-1.3 1-2.3 0-1.4-.8-2.6-2.2-2.6z"/>
+          </svg>
+        </span>
+        <div class="leading-none">
+          <span class="font-serif text-lg sm:text-xl font-semibold tracking-tight text-slateaegean block">Cycladic Figurines</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-slateMuted">Evolutionary Atlas</span>
+        </div>
+      </a>
+
+      <!-- Jump Navigation -->
+      <nav aria-label="Era Navigation" class="flex items-center gap-1.5 sm:gap-2">
+        <a href="#era-ec1" class="px-3 py-1.5 rounded-full text-xs font-medium text-slateMuted hover:text-slateaegean hover:bg-marble transition-colors">EC I</a>
+        <a href="#era-ec2" class="px-3 py-1.5 rounded-full text-xs font-medium text-slateMuted hover:text-slateaegean hover:bg-marble transition-colors">EC II</a>
+        <a href="#era-ec3" class="px-3 py-1.5 rounded-full text-xs font-medium text-slateMuted hover:text-slateaegean hover:bg-marble transition-colors">EC III</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- 1. MINIMALIST HERO HEADER                                 -->
+  <!-- ========================================================= -->
+  <section id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-14 pb-12 sm:pt-20 sm:pb-16 border-b border-hairline">
+    <div class="max-w-3xl">
+      <div class="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-cinnabar font-medium mb-4">
+        <span class="w-8 h-px bg-cinnabar"></span>
+        Aegean Bronze Age · c. 3200–2000 BCE
+      </div>
+      <h1 class="font-serif text-4xl sm:text-6xl font-medium tracking-tight text-slateaegean leading-[1.08]">
+        Cycladic Figurines: <span class="italic font-normal">An Evolutionary Atlas</span>
+      </h1>
+      <p class="mt-5 text-sm sm:text-base text-slateMuted leading-relaxed max-w-2xl">
+        Over twelve centuries across the marble islands of the Aegean, artisans transformed flat, schematic silhouettes into the iconic Folded-Arm Figurines (FAFs) before the tradition eased into post-canonical abstraction. Explore the unified lineage below—hover to trace ancestry, click any sculpture to rotate its 3D form and reveal mineral pigments, or pin two generations to compare side by side.
+      </p>
+
+      <!-- Subtle Jump Buttons & Legend -->
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="#era-ec1" class="px-4 py-2 rounded-full bg-slateaegean text-alabaster text-xs font-medium tracking-wide hover:bg-cinnabar transition-colors">
+          Jump to EC I (3200 BCE)
+        </a>
+        <a href="#era-ec2" class="px-4 py-2 rounded-full border border-hairline bg-alabaster text-slateaegean text-xs font-medium tracking-wide hover:border-slateaegean transition-colors">
+          Jump to EC II (Canonical)
+        </a>
+        <a href="#era-ec3" class="px-4 py-2 rounded-full border border-hairline bg-alabaster text-slateaegean text-xs font-medium tracking-wide hover:border-slateaegean transition-colors">
+          Jump to EC III (Decline)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 2. UNIFIED CHRONOLOGICAL CANVAS & INTERACTIVE TREE        -->
+  <!-- ========================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14">
+
+    <!-- Legend Strip -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 border-b border-hairline text-xs text-slateMuted">
+      <div class="flex flex-wrap items-center gap-5">
+        <span class="inline-flex items-center gap-2">
+          <span class="w-4 h-0.5 bg-cinnabar inline-block"></span>
+          Primary lineage path (hover to trace)
+        </span>
+        <span class="inline-flex items-center gap-2">
+          <span class="w-4 h-0.5 border-t border-dashed border-azurite inline-block"></span>
+          Special / musical side branch
+        </span>
+      </div>
+      <span class="uppercase tracking-[0.16em] text-[10px] font-medium text-slateaegean">
+        Click any specimen → 3D Drawer &amp; Compare
+      </span>
+    </div>
+
+    <!-- Relative Tree Canvas wrapping all 3 era bands + dynamic SVG connector overlay -->
+    <div id="atlas-canvas" class="relative space-y-14 sm:space-y-20">
+      <!-- Dynamic SVG curved connectors layer -->
+      <svg id="lineage-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></svg>
+
+      <!-- ================= ERA BAND 1: EC I ================= -->
+      <section id="era-ec1" class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start scroll-mt-24">
+        <!-- Narrative Sidebar -->
+        <div class="lg:col-span-4 lg:sticky lg:top-24 bg-alabaster/90 backdrop-blur-sm border border-hairline rounded-3xl p-6 sm:p-7">
+          <div class="text-[10px] uppercase tracking-[0.22em] text-cinnabar font-semibold">Phase I · c. 3200–2800/2700 BCE</div>
+          <h2 class="font-serif text-3xl font-medium text-slateaegean mt-1 leading-tight">Grotta-Pelos Culture</h2>
+          <p class="mt-3 text-sm text-slateMuted leading-relaxed">
+            The earliest marble figurines distill the human body into calm, pebble-like geometry. From the abstract waisted silhouette of the <span class="text-slateaegean font-medium">Violin-Shaped</span> type, sculptors ventured into separated legs and carved faces (<span class="text-slateaegean font-medium">Plastiras</span>), before bridging toward the later canon via the transitional <span class="text-slateaegean font-medium">Louros</span> form.
+          </p>
+          <div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between text-[11px] text-slateMuted">
+            <span>Dominant Form: Schematic &amp; Pre-canonical</span>
+            <span class="font-medium text-slateaegean">3 Nodes</span>
+          </div>
+        </div>
+
+        <!-- Lineage Nodes Column -->
+        <div class="lg:col-span-8 flex flex-col gap-7 sm:gap-8">
+          <div class="flex flex-col sm:flex-row sm:justify-start">
+            <div class="w-full sm:w-[300px]" data-node-slot="violin"></div>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:justify-center">
+            <div class="w-full sm:w-[300px]" data-node-slot="plastiras"></div>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:justify-end">
+            <div class="w-full sm:w-[300px]" data-node-slot="louros"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Era Divider -->
+      <div class="relative z-10 border-t border-hairline/80"></div>
+
+      <!-- ================= ERA BAND 2: EC II ================= -->
+      <section id="era-ec2" class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start scroll-mt-24">
+        <!-- Narrative Sidebar -->
+        <div class="lg:col-span-4 lg:sticky lg:top-24 bg-alabaster/90 backdrop-blur-sm border border-hairline rounded-3xl p-6 sm:p-7">
+          <div class="text-[10px] uppercase tracking-[0.22em] text-azurite font-semibold">Phase II · c. 2800–2300 BCE</div>
+          <h2 class="font-serif text-3xl font-medium text-slateaegean mt-1 leading-tight">Keros-Syros Culture</h2>
+          <p class="mt-3 text-sm text-slateMuted leading-relaxed">
+            The golden age of Cycladic sculpture perfected the <span class="text-slateaegean font-medium">Folded-Arm Figurine (FAF)</span>: arms folded left over right, tilted lyre-shaped head, and gracefully pointed toes. Alongside the canonical progression—<span class="text-slateaegean font-medium">Kapsala</span>, monumental <span class="text-slateaegean font-medium">Spedos</span>, angular <span class="text-slateaegean font-medium">Dokathismata</span>, and compact <span class="text-slateaegean font-medium">Chalandriani</span>—rare three-dimensional musicians emerged.
+          </p>
+          <div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between text-[11px] text-slateMuted">
+            <span>Dominant Form: Canonical FAF &amp; Musicians</span>
+            <span class="font-medium text-slateaegean">5 Nodes</span>
+          </div>
+        </div>
+
+        <!-- Lineage Nodes Grid (Canonical Spine + Musical Side Branch) -->
+        <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <!-- Main Canonical Spine -->
+          <div class="md:col-span-7 flex flex-col gap-6 sm:gap-7">
+            <div data-node-slot="kapsala"></div>
+            <div data-node-slot="spedos"></div>
+            <div data-node-slot="dokathismata"></div>
+            <div data-node-slot="chalandriani"></div>
+          </div>
+
+          <!-- Side Branch: Musicians & Seated Figures -->
+          <div class="md:col-span-5 md:pt-12 flex flex-col gap-4">
+            <div class="text-[10px] uppercase tracking-[0.2em] text-azurite font-semibold px-1 flex items-center gap-2">
+              <span class="w-4 h-px border-t border-dashed border-azurite inline-block"></span>
+              Special Forms Branch
+            </div>
+            <div data-node-slot="harpist"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Era Divider -->
+      <div class="relative z-10 border-t border-hairline/80"></div>
+
+      <!-- ================= ERA BAND 3: EC III ================= -->
+      <section id="era-ec3" class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start scroll-mt-24">
+        <!-- Narrative Sidebar -->
+        <div class="lg:col-span-4 lg:sticky lg:top-24 bg-alabaster/90 backdrop-blur-sm border border-hairline rounded-3xl p-6 sm:p-7">
+          <div class="text-[10px] uppercase tracking-[0.22em] text-cinnabar font-semibold">Phase III · c. 2300–2000 BCE</div>
+          <h2 class="font-serif text-3xl font-medium text-slateaegean mt-1 leading-tight">Phylakopi I Culture</h2>
+          <p class="mt-3 text-sm text-slateMuted leading-relaxed">
+            In the final centuries of the Early Bronze Age, canonical marble carving declined. Settlements grew more fortified and burial customs shifted, returning figurines to compact, flat, post-canonical schematic silhouettes before the 1,200-year tradition concluded around 2000 BCE.
+          </p>
+          <div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between text-[11px] text-slateMuted">
+            <span>Dominant Form: Post-canonical Schematic</span>
+            <span class="font-medium text-slateaegean">1 Node</span>
+          </div>
+        </div>
+
+        <!-- Lineage Node -->
+        <div class="lg:col-span-8 flex flex-col sm:flex-row sm:items-center gap-6">
+          <div class="w-full sm:w-[320px]" data-node-slot="phylakopi"></div>
+          <div class="flex-1 rounded-2xl border border-dashed border-hairline bg-marble/40 p-5 text-xs text-slateMuted leading-relaxed">
+            <span class="font-semibold uppercase tracking-[0.16em] text-[10px] text-slateaegean block mb-1">c. 2000 BCE Horizon</span>
+            Marble figurine carving gives way to Middle Bronze Age painted pottery and rising Minoan cultural influence across the southern Aegean.
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-hairline bg-marble/40 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateMuted">
+      <div>
+        <span class="font-serif text-base font-medium text-slateaegean">Cycladic Figurines Atlas</span>
+        <span class="mx-2 text-hairline">·</span>
+        Single-file static prototype designed for GitHub Pages
+      </div>
+      <div class="flex items-center gap-5">
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cinnabar"></span> Cinnabar Ochre</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-azurite"></span> Azurite Blue</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- 3. SLIDE-OVER SPECIMEN DRAWER                             -->
+  <!-- ========================================================= -->
+  <div id="specimen-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div id="drawer-backdrop" class="drawer-backdrop fixed inset-0 bg-slateaegean/30 backdrop-blur-[2px] opacity-0"></div>
+
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-6 sm:pl-12">
+      <div id="drawer-panel" class="drawer-panel w-screen max-w-xl bg-alabaster border-l border-hairline shadow-2xl flex flex-col h-full translate-x-full">
+        <!-- Drawer Header -->
+        <div class="px-6 py-5 border-b border-hairline bg-marble/40 flex items-start justify-between gap-4">
+          <div>
+            <div id="drawer-era" class="text-[10px] uppercase tracking-[0.22em] text-cinnabar font-semibold"></div>
+            <h3 id="drawer-title" class="font-serif text-2xl sm:text-3xl font-medium text-slateaegean leading-tight mt-0.5"></h3>
+          </div>
+          <button id="drawer-close" class="p-2 rounded-full text-slateMuted hover:text-slateaegean hover:bg-marble transition-colors" aria-label="Close drawer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Drawer Content -->
+        <div class="flex-1 overflow-y-auto">
+          <!-- Interactive 3D Canvas Viewer -->
+          <div class="p-5 sm:p-6 bg-marble/50 border-b border-hairline">
+            <div class="relative rounded-2xl overflow-hidden border border-hairline bg-gradient-to-b from-[#FAF8F4] to-[#E8E2D7]">
+              <canvas id="viewer-3d" class="viewer-canvas w-full h-[290px] sm:h-[330px] block"></canvas>
+
+              <div class="absolute top-3 left-3 pointer-events-none flex items-center gap-1.5 bg-alabaster/90 border border-hairline rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.15em] text-slateMuted">
+                <svg class="w-3.5 h-3.5 text-cinnabar" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0114.93-4M20 12a8 8 0 01-14.93 4" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 4v4h-4M5 20v-4h4" />
+                </svg>
+                Drag to rotate 3D
+              </div>
+
+              <button id="btn-reset-3d" class="absolute top-3 right-3 bg-alabaster/90 hover:bg-alabaster border border-hairline rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.15em] text-slateaegean font-medium transition-colors">
+                Reset
+              </button>
+            </div>
+
+            <!-- Original Mineral Pigment Toggle -->
+            <div class="mt-4 flex items-center justify-between gap-4 bg-alabaster border border-hairline rounded-2xl px-4 py-3">
+              <div>
+                <div class="text-xs font-semibold text-slateaegean">Original Mineral Pigment</div>
+                <div class="text-[11px] text-slateMuted">Apply cinnabar red &amp; azurite blue markings</div>
+              </div>
+              <button
+                id="pigment-switch"
+                type="button"
+                role="switch"
+                aria-checked="false"
+                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-hairline transition-colors duration-200 focus:outline-none"
+              >
+                <span id="pigment-knob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-alabaster shadow transition duration-200 translate-x-0"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Metadata, Notes, Traits & Source Card -->
+          <div class="p-6 space-y-6">
+            <!-- Quick Specs Grid -->
+            <div id="drawer-specs" class="grid grid-cols-2 gap-3"></div>
+
+            <!-- Evolutionary Notes -->
+            <div>
+              <h4 class="text-[10px] uppercase tracking-[0.22em] text-slateMuted font-semibold mb-2">Evolutionary Notes</h4>
+              <p id="drawer-notes" class="text-sm text-slateaegean leading-relaxed"></p>
+            </div>
+
+            <!-- Key Identifiers -->
+            <div>
+              <h4 class="text-[10px] uppercase tracking-[0.22em] text-slateMuted font-semibold mb-2.5">Key Identifiers</h4>
+              <ul id="drawer-traits" class="space-y-2"></ul>
+            </div>
+
+            <!-- Source & Archive Card -->
+            <div class="bg-marble/60 border border-hairline rounded-2xl p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-[10px] uppercase tracking-[0.22em] text-slateaegean font-semibold">Source &amp; Archive</h4>
+                <span id="source-verification" class="text-[10px] uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full font-medium"></span>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div>
+                  <span class="text-slateMuted block text-[10px] uppercase tracking-wider">License Status</span>
+                  <span id="source-license" class="font-medium text-slateaegean"></span>
+                </div>
+                <div>
+                  <span class="text-slateMuted block text-[10px] uppercase tracking-wider">Polycount (Target)</span>
+                  <span id="source-polycount" class="font-medium text-slateaegean"></span>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-hairline flex flex-wrap gap-2">
+                <a href="https://sketchfab.com/tags/cycladic" target="_blank" rel="noopener noreferrer" class="text-[11px] font-medium text-azurite hover:text-cinnabar underline underline-offset-2 transition-colors">
+                  Sketchfab Cycladic Tag ↗
+                </a>
+                <a href="https://sketchfab.com/cycladic_museum" target="_blank" rel="noopener noreferrer" class="text-[11px] font-medium text-azurite hover:text-cinnabar underline underline-offset-2 transition-colors">
+                  Museum of Cycladic Art ↗
+                </a>
+                <a href="https://cycladic.gr/en/experience-category/objects360-en/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-medium text-azurite hover:text-cinnabar underline underline-offset-2 transition-colors">
+                  Objects 360° Archive ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drawer Sticky Footer CTA -->
+        <div class="p-4 sm:px-6 border-t border-hairline bg-alabaster flex items-center justify-between gap-4">
+          <span class="text-xs text-slateMuted">Scale &amp; trait comparison</span>
+          <button
+            id="btn-start-compare"
+            class="px-5 py-2.5 rounded-full bg-slateaegean hover:bg-azurite text-alabaster text-xs font-medium tracking-wide transition-colors flex items-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+            </svg>
+            Compare with another...
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 4. FLOATING COMPARISON DOCK                               -->
+  <!-- ========================================================= -->
+  <div id="compare-dock" class="compare-dock fixed bottom-5 left-1/2 -translate-x-1/2 z-40 translate-y-28 opacity-0 pointer-events-none w-[calc(100%-2rem)] max-w-lg">
+    <div class="bg-slateaegean text-alabaster rounded-2xl shadow-2xl border border-white/10 px-4 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="dock-thumb" class="w-10 h-12 rounded-lg bg-alabaster/10 flex items-center justify-center flex-shrink-0"></div>
+        <div class="min-w-0">
+          <div class="text-[10px] uppercase tracking-[0.18em] text-azuriteSoft font-semibold">Pinned for Comparison</div>
+          <div class="text-sm font-medium truncate">
+            <span id="dock-name"></span>
+            <span class="text-alabaster/60 font-normal ml-1">— Select any second figurine on the tree.</span>
+          </div>
+        </div>
+      </div>
+      <button id="dock-cancel" class="px-3 py-1.5 rounded-full text-[11px] font-medium bg-white/10 hover:bg-white/20 transition-colors flex-shrink-0">
+        Cancel
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 5. SIDE-BY-SIDE COMPARISON MODAL                          -->
+  <!-- ========================================================= -->
+  <div id="compare-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
+    <div id="compare-backdrop" class="fixed inset-0 bg-slateaegean/45 backdrop-blur-sm"></div>
+
+    <div class="relative z-10 w-full max-w-4xl max-h-[90vh] bg-alabaster border border-hairline rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-5 border-b border-hairline bg-marble/50 flex items-center justify-between gap-4">
+        <div>
+          <div class="text-[10px] uppercase tracking-[0.22em] text-azurite font-semibold">Relative Scale &amp; Anatomy</div>
+          <h3 id="compare-modal-title" class="font-serif text-2xl sm:text-3xl font-medium text-slateaegean">Side-by-Side Comparison</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="compare-clear" class="px-3.5 py-1.5 rounded-full border border-hairline bg-alabaster hover:border-cinnabar hover:text-cinnabar text-xs font-medium transition-colors">
+            Clear Comparison
+          </button>
+          <button id="compare-close" class="p-2 rounded-full text-slateMuted hover:text-slateaegean hover:bg-marble transition-colors" aria-label="Close comparison modal">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-6">
+        <!-- Scale Stage -->
+        <div class="bg-marble/40 border border-hairline rounded-2xl p-5 sm:p-7">
+          <div class="grid grid-cols-[1fr_auto_1fr] items-end gap-4 sm:gap-8 min-h-[260px] sm:min-h-[300px] border-b border-slateaegean/30 pb-0">
+            <!-- Specimen A -->
+            <div class="flex flex-col items-center justify-end h-full">
+              <div id="cmp-svg-a" class="flex items-end justify-center"></div>
+            </div>
+
+            <!-- Centimeter Ruler -->
+            <div id="cmp-ruler" class="h-[240px] sm:h-[270px] w-12 flex flex-col justify-between items-center text-[10px] font-mono text-slateMuted border-x border-hairline bg-alabaster/80 rounded-t-md py-1 select-none"></div>
+
+            <!-- Specimen B -->
+            <div class="flex flex-col items-center justify-end h-full">
+              <div id="cmp-svg-b" class="flex items-end justify-center"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-[1fr_auto_1fr] gap-4 sm:gap-8 mt-4 text-center">
+            <div>
+              <div id="cmp-name-a" class="font-serif text-xl font-medium text-slateaegean"></div>
+              <div id="cmp-height-a" class="text-xs font-medium text-cinnabar mt-0.5"></div>
+            </div>
+            <div class="w-12 text-[10px] uppercase tracking-widest text-slateMuted self-center">cm</div>
+            <div>
+              <div id="cmp-name-b" class="font-serif text-xl font-medium text-slateaegean"></div>
+              <div id="cmp-height-b" class="text-xs font-medium text-azurite mt-0.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trait-by-Trait Table -->
+        <div class="border border-hairline rounded-2xl overflow-hidden bg-alabaster">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-marble/60 border-b border-hairline text-[10px] uppercase tracking-[0.2em] text-slateMuted">
+                  <th class="py-3.5 px-5 font-semibold w-1/4">Trait</th>
+                  <th id="cmp-th-a" class="py-3.5 px-5 font-semibold text-cinnabar w-3/8">Specimen A</th>
+                  <th id="cmp-th-b" class="py-3.5 px-5 font-semibold text-azurite w-3/8">Specimen B</th>
+                </tr>
+              </thead>
+              <tbody id="cmp-tbody" class="divide-y divide-hairline"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION DATA & LOGIC                                  -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. ARCHAEOLOGICAL DATASET (9 Figurines across EC I–III)
+    // ---------------------------------------------------------
+    const FIGURINES = [
+      {
+        id: 'violin',
+        name: 'Violin-Shaped',
+        subtitle: 'Schematic',
+        period: 'EC I (Grotta-Pelos)',
+        dates: 'c. 3200–2800 BCE',
+        typicalHeightCm: 12,
+        heightRange: '8–20 cm',
+        findspot: 'Naxos, Paros, Amorgos',
+        material: 'White Parian / Naxian Marble',
+        headShape: 'Tall vertical stalk, no face',
+        arms: 'Absent / merged rounded shoulders',
+        posture: 'Flat plank-like, supine',
+        abstraction: 'Very High (Pure geometry)',
+        parents: [],
+        children: ['plastiras'],
+        isSpecial: false,
+        evolutionNotes: 'One of the earliest marble figurine forms in the Cyclades. The human body is distilled into a flat, waisted oval silhouette reminiscent of a violin, with a tall neck-stalk and occasional incised chevron bands.',
+        traits: [
+          'Flat, pebble-thin profile with no separated legs',
+          'Waisted silhouette with rounded shoulder stumps',
+          'Featureless elongated head-stalk',
+          'Occasionally incised with necklace or pubic triangle lines'
+        ],
+        pigmentNote: 'Subtle ochre neck collar and waist line',
+        license: 'CC-BY / Check listing',
+        polycount: '~25k–50k tris (target)',
+        verification: 'Verify Provenance'
+      },
+      {
+        id: 'plastiras',
+        name: 'Plastiras',
+        subtitle: 'Naturalistic',
+        period: 'EC I (Grotta-Pelos)',
+        dates: 'c. 3100–2800 BCE',
+        typicalHeightCm: 20,
+        heightRange: '12–30 cm',
+        findspot: 'Paros (Plastiras cemetery)',
+        material: 'Coarse-grained Cycladic Marble',
+        headShape: 'Ovoid with carved ears, nose & inlaid eyes',
+        arms: 'Bent at elbows, fingertips meet on abdomen',
+        posture: 'Upright, flat soles, separated legs',
+        abstraction: 'Low–Moderate (Naturalistic)',
+        parents: ['violin'],
+        children: ['louros'],
+        isSpecial: false,
+        evolutionNotes: 'Representing a striking leap toward naturalism, the Plastiras type separates the legs, carves distinct ears and nose ridges, and brings the bent arms symmetrically across the ribcage.',
+        traits: [
+          'Fully separated straight legs with flat feet',
+          'Carved ears, prominent nose, and inlaid pebble eyes',
+          'Hands meet horizontally on the midsection',
+          'Rounded three-dimensional torso and hips'
+        ],
+        pigmentNote: 'Cinnabar cheek dots and azurite hairband',
+        license: 'CC-BY / Open Access',
+        polycount: '~40k–80k tris (target)',
+        verification: 'Confirmed Type'
+      },
+      {
+        id: 'louros',
+        name: 'Louros',
+        subtitle: 'Pre-canonical',
+        period: 'EC I–II Transition',
+        dates: 'c. 2800–2700 BCE',
+        typicalHeightCm: 22,
+        heightRange: '15–26 cm',
+        findspot: 'Naxos (Louros grave)',
+        material: 'Fine-grained White Marble',
+        headShape: 'Smooth featureless ovoid, slight tilt',
+        arms: 'Short horizontal wing-like stumps',
+        posture: 'Balanced standing/supine, separated legs',
+        abstraction: 'Moderate (Transitional)',
+        parents: ['plastiras'],
+        children: ['kapsala', 'harpist'],
+        isSpecial: false,
+        evolutionNotes: 'Bridging Early Cycladic I and the classic Folded-Arm Figurines of EC II, the Louros type keeps a smooth featureless head while refining the elongated torso and separated legs.',
+        traits: [
+          'Featureless ovoid head (originally painted)',
+          'Short horizontal stub arms with no elbows',
+          'Legs carved apart with gentle knee curve',
+          'Transitional canon precursor to Kapsala'
+        ],
+        pigmentNote: 'Painted azurite eyes and red brow stripe',
+        license: 'Open Access / Check listing',
+        polycount: '~30k–60k tris (target)',
+        verification: 'Cross-check Museum'
+      },
+      {
+        id: 'kapsala',
+        name: 'Kapsala',
+        subtitle: 'Early Canonical FAF',
+        period: 'EC II (Keros-Syros)',
+        dates: 'c. 2700–2600 BCE',
+        typicalHeightCm: 28,
+        heightRange: '18–42 cm',
+        findspot: 'Amorgos (Kapsala), Naxos',
+        material: 'Translucent Parian Marble',
+        headShape: 'Rounded lyre-shape tilting gently back',
+        arms: 'Canonical folded (left over right)',
+        posture: 'Slender, gently bent knees, pointed toes',
+        abstraction: 'Moderate–High (Rounded canon)',
+        parents: ['louros'],
+        children: ['spedos'],
+        isSpecial: false,
+        evolutionNotes: 'The earliest variety of the iconic Folded-Arm Figurines (FAFs). Kapsala preserves soft, rounded modeling while establishing the enduring left-over-right folded arm convention.',
+        traits: [
+          'Rounded three-dimensional sculptural planes',
+          'First canonical folded-arm pose (left over right)',
+          'Delicate hips with no incised pubic triangle',
+          'Slightly downward-pointing feet'
+        ],
+        pigmentNote: 'Red ochre brow stripe & cheek dots',
+        license: 'CC0 / CC-BY (Sketchfab)',
+        polycount: '~50k–90k tris (target)',
+        verification: 'Confirmed Type'
+      },
+      {
+        id: 'spedos',
+        name: 'Spedos',
+        subtitle: 'Classic Canonical FAF',
+        period: 'EC II (Keros-Syros)',
+        dates: 'c. 2600–2400 BCE',
+        typicalHeightCm: 45,
+        heightRange: '20–150 cm',
+        findspot: 'Naxos (Spedos), Keros, Syros',
+        material: 'High-grade Parian / Naxian Marble',
+        headShape: 'Classic lyre-shape, strong backward tilt',
+        arms: 'Tightly folded left over right',
+        posture: 'Monumental symmetry, deep leg cleft',
+        abstraction: 'High (Balanced geometry)',
+        parents: ['kapsala'],
+        children: ['dokathismata'],
+        isSpecial: false,
+        evolutionNotes: 'The most abundant and celebrated Cycladic figurine variety. Spedos figures reach monumental scale (up to 1.5 m), balancing harmonious curves with crisp symmetry and rich pigment evidence.',
+        traits: [
+          'Iconic lyre-shaped tilted head with nose ridge',
+          'Deep cleft dividing legs from knee to toe',
+          'Broad sloping shoulders & pointed toes',
+          'Strongest 3D photogrammetry coverage online'
+        ],
+        pigmentNote: 'Cinnabar eyes, necklace dots & azurite haircap',
+        license: 'Museum 360° / CC-BY',
+        polycount: '~60k–120k tris (target)',
+        verification: 'Confirmed Type'
+      },
+      {
+        id: 'dokathismata',
+        name: 'Dokathismata',
+        subtitle: 'Late Angular FAF',
+        period: 'EC II (Keros-Syros)',
+        dates: 'c. 2400–2300 BCE',
+        typicalHeightCm: 36,
+        heightRange: '20–50 cm',
+        findspot: 'Amorgos (Dokathismata)',
+        material: 'Fine Cycladic Marble',
+        headShape: 'Triangular / flat-topped, tilted back',
+        arms: 'Tightly folded with sharp elbows',
+        posture: 'Thin profile, broad angular shoulders',
+        abstraction: 'Very High (Angular planes)',
+        parents: ['spedos'],
+        children: ['chalandriani'],
+        isSpecial: false,
+        evolutionNotes: 'Later in EC II, sculptural softness gave way to razor-sharp geometry. Dokathismata figures are notably thin in profile with broad, squared shoulders and crisp incised lines.',
+        traits: [
+          'Strikingly thin, flat side profile',
+          'Sharp triangular head with crisp nose ridge',
+          'Broad angular shoulders tapering to ankles',
+          'Clean geometric waist & knee incisions'
+        ],
+        pigmentNote: 'Azurite chevron motifs & red brow line',
+        license: 'Check Archive License',
+        polycount: '~45k–85k tris (target)',
+        verification: 'Confirmed Type'
+      },
+      {
+        id: 'chalandriani',
+        name: 'Chalandriani',
+        subtitle: 'Compact Late FAF',
+        period: 'EC II–III Transition',
+        dates: 'c. 2300–2200 BCE',
+        typicalHeightCm: 18,
+        heightRange: '12–25 cm',
+        findspot: 'Syros (Chalandriani)',
+        material: 'Local Cycladic Marble',
+        headShape: 'Triangular, shorter neck, tilted back',
+        arms: 'Shorter folded arms, occasionally reversed',
+        posture: 'Compact, truncated legs, sturdy heels',
+        abstraction: 'High (Squared-off)',
+        parents: ['dokathismata'],
+        children: ['phylakopi'],
+        isSpecial: false,
+        evolutionNotes: 'Compressing the tall elegance of the Spedos variety, Chalandriani figurines feature squared-off shoulders, broad chest plates, and short sturdy legs.',
+        traits: [
+          'Compact proportions with truncated legs',
+          'Squared-off shoulders and flat chest',
+          'Occasional reversal of arm-folding order',
+          'Final canonical variety before EC III decline'
+        ],
+        pigmentNote: 'Linear red ochre bands across shoulders',
+        license: 'CC-BY / Check listing',
+        polycount: '~30k–60k tris (target)',
+        verification: 'Confirmed Type'
+      },
+      {
+        id: 'harpist',
+        name: 'Harpist',
+        subtitle: 'Musicians & Seated Figures',
+        period: 'EC II (Special Forms)',
+        dates: 'c. 2600–2400 BCE',
+        typicalHeightCm: 29,
+        heightRange: '22–35 cm',
+        findspot: 'Keros (Special Deposit)',
+        material: 'Parian Marble',
+        headShape: 'Tilted steeply upward as if singing',
+        arms: 'Extended forward cradling a triangular harp',
+        posture: 'Seated 3D figure on high-backed stool',
+        abstraction: 'Moderate (Narrative 3D)',
+        parents: ['louros'],
+        children: [],
+        isSpecial: true,
+        evolutionNotes: 'Breaking free from the supine folded-arm canon, seated harpists are sculpted in true three-dimensional negative space—among the earliest representations of musicians in Europe.',
+        traits: [
+          'Carved from a single block with open negative space',
+          'Seated on a four-legged high-backed stool',
+          'Head tilted steeply back as if singing',
+          'Associated with ritual feasting & burials'
+        ],
+        pigmentNote: 'Ochre lines outlining harp frame & hair',
+        license: 'Museum Archive / CC-BY',
+        polycount: '~70k–130k tris (target)',
+        verification: 'Confirmed Type'
+      },
+      {
+        id: 'phylakopi',
+        name: 'Phylakopi I',
+        subtitle: 'Post-canonical Schematic',
+        period: 'EC III (Phylakopi I)',
+        dates: 'c. 2300–2000 BCE',
+        typicalHeightCm: 14,
+        heightRange: '8–18 cm',
+        findspot: 'Melos (Phylakopi), Paros',
+        material: 'Local White Marble / Tufa',
+        headShape: 'Simplified stub or flat disc',
+        arms: 'Short horizontal projections',
+        posture: 'Flat, schematic standing silhouette',
+        abstraction: 'Very High (Late schematic)',
+        parents: ['chalandriani'],
+        children: [],
+        isSpecial: false,
+        evolutionNotes: 'In the final Early Cycladic phase, marble carving returned to simple, flat schematic forms echoing EC I before gradually ceasing around 2000 BCE.',
+        traits: [
+          'Return to simplified schematic abstraction',
+          'Thin 3D availability (pair with 2D plates)',
+          'Small portable ritual/domestic scale',
+          'Marks the close of the 1,200-year tradition'
+        ],
+        pigmentNote: 'Minimal ochre markings on collar/brow',
+        license: '2D Plate / Placeholder',
+        polycount: 'N/A (Thin 3D coverage)',
+        verification: 'Verify Provenance'
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 2. INLINE SVG SILHOUETTES (Procedural, Offline-Ready)
+    // ---------------------------------------------------------
+    function getSilhouetteSVG(id, { className = 'w-12 h-20', style = '', pigment = false } = {}) {
+      const fill = '#EAE4D8';
+      const stroke = '#1C232B';
+      const cinnabar = '#B85A43';
+      const azurite = '#2C5E7A';
+
+      const body = {
+        violin: `
+          <path d="M46 28 C46 20 54 20 54 28 L54 58 C68 61 74 69 74 78 C74 87 62 93 60 100 C60 107 76 117 76 135 C76 154 64 166 50 166 C36 166 24 154 24 135 C24 117 40 107 40 100 C38 93 26 87 26 78 C26 69 32 61 46 58 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M40 67 Q50 74 60 67" stroke="${stroke}" stroke-width="0.9" opacity="0.45"/>
+          ${pigment ? `<line x1="44" y1="60" x2="56" y2="60" stroke="${cinnabar}" stroke-width="2.2"/><path d="M35 126 Q50 134 65 126" stroke="${cinnabar}" stroke-width="1.8" stroke-dasharray="3 2"/>` : ''}
+        `,
+        plastiras: `
+          <path d="M50 12 C42 12 39 20 40 28 C41 34 44 38 45 43 L45 48 C34 50 28 57 28 68 L28 88 C28 95 33 98 38 98 L40 98 L36 162 C36 166 43 166 45 162 L48 118 L52 118 L55 162 C57 166 64 166 64 162 L60 98 L62 98 C67 98 72 95 72 88 L72 68 C72 57 66 50 55 48 L55 43 C56 38 59 34 60 28 C61 20 58 12 50 12 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M32 76 L48 76 M68 76 L52 76" stroke="${stroke}" stroke-width="1.1" opacity="0.7"/>
+          <line x1="50" y1="22" x2="50" y2="29" stroke="${stroke}" stroke-width="1.1"/>
+          ${pigment ? `<circle cx="45" cy="24" r="1.9" fill="${azurite}"/><circle cx="55" cy="24" r="1.9" fill="${azurite}"/><line x1="42" y1="16" x2="58" y2="16" stroke="${cinnabar}" stroke-width="2.2"/>` : ''}
+        `,
+        louros: `
+          <path d="M50 10 C42 10 38 18 40 27 C41 34 44 39 45 46 L25 56 C22 58 22 66 28 68 L36 68 L38 104 L34 160 C34 165 42 165 44 160 L48 114 L52 114 L56 160 C58 165 66 165 66 160 L62 104 L64 68 L72 68 C78 66 78 58 75 56 L55 46 C56 39 59 34 60 27 C62 18 58 10 50 10 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round"/>
+          ${pigment ? `<circle cx="45" cy="24" r="1.9" fill="${azurite}"/><circle cx="55" cy="24" r="1.9" fill="${azurite}"/><path d="M41 15 Q50 11 59 15" stroke="${cinnabar}" stroke-width="2.2"/>` : ''}
+        `,
+        kapsala: `
+          <path d="M50 10 C42 10 38 19 40 28 C41 35 44 40 44 47 C35 49 30 55 30 66 L32 88 C32 94 37 100 37 109 L36 161 C36 166 43 166 45 161 L48 112 L52 112 L55 161 C57 166 64 166 64 161 L63 109 C63 100 68 94 68 88 L70 66 C70 55 65 49 56 47 C56 40 59 35 60 28 C62 19 58 10 50 10 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M32 72 L66 72 M32 79 L66 79" stroke="${stroke}" stroke-width="1.1" opacity="0.7"/>
+          <line x1="50" y1="20" x2="50" y2="28" stroke="${stroke}" stroke-width="1.1"/>
+          ${pigment ? `<path d="M41 16 Q50 11 59 16" stroke="${azurite}" stroke-width="3"/><line x1="43" y1="24" x2="47" y2="24" stroke="${cinnabar}" stroke-width="2"/><line x1="53" y1="24" x2="57" y2="24" stroke="${cinnabar}" stroke-width="2"/>` : ''}
+        `,
+        spedos: `
+          <path d="M50 8 C40 8 36 18 38 29 C39 36 43 41 43 48 C30 50 24 58 26 70 L28 89 C28 96 34 101 35 111 L34 163 C34 169 42 169 44 163 L48 114 L52 114 L56 163 C58 169 66 169 66 163 L65 111 C66 101 72 96 72 89 L74 70 C76 58 70 50 57 48 C57 41 61 36 62 29 C64 18 60 8 50 8 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M28 73 L68 73 M28 80 L68 80" stroke="${stroke}" stroke-width="1.2" opacity="0.75"/>
+          <line x1="50" y1="19" x2="50" y2="29" stroke="${stroke}" stroke-width="1.2"/>
+          <path d="M37 104 L50 112 L63 104" stroke="${stroke}" stroke-width="0.9" opacity="0.5"/>
+          ${pigment ? `<path d="M39 14 Q50 8 61 14 L59 20 Q50 16 41 20 Z" fill="${azurite}" opacity="0.9"/><ellipse cx="45" cy="26" rx="2.4" ry="1.4" fill="${cinnabar}"/><ellipse cx="55" cy="26" rx="2.4" ry="1.4" fill="${cinnabar}"/>` : ''}
+        `,
+        dokathismata: `
+          <path d="M38 12 L62 12 L56 38 L55 46 L76 54 L70 86 L62 102 L60 163 C59 167 53 167 52 163 L50 110 L48 163 C47 167 41 167 40 163 L38 102 L30 86 L24 54 L45 46 L44 38 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M29 68 L69 68 M31 76 L67 76" stroke="${stroke}" stroke-width="1.1" opacity="0.75"/>
+          <line x1="50" y1="18" x2="50" y2="30" stroke="${stroke}" stroke-width="1.1"/>
+          ${pigment ? `<path d="M38 14 L62 14 L58 20 L42 20 Z" fill="${azurite}" opacity="0.9"/><line x1="43" y1="26" x2="47" y2="26" stroke="${cinnabar}" stroke-width="2"/><line x1="53" y1="26" x2="57" y2="26" stroke="${cinnabar}" stroke-width="2"/>` : ''}
+        `,
+        chalandriani: `
+          <path d="M36 16 L64 16 L58 40 L57 47 L74 53 L72 90 L64 108 L64 152 L55 152 L52 118 L48 118 L45 152 L36 152 L36 108 L28 90 L26 53 L43 47 L42 40 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M28 70 L70 70 M28 78 L70 78" stroke="${stroke}" stroke-width="1.2" opacity="0.75"/>
+          <line x1="50" y1="22" x2="50" y2="33" stroke="${stroke}" stroke-width="1.2"/>
+          ${pigment ? `<line x1="39" y1="18" x2="61" y2="18" stroke="${cinnabar}" stroke-width="2.4"/><circle cx="45" cy="26" r="1.7" fill="${azurite}"/><circle cx="55" cy="26" r="1.7" fill="${azurite}"/>` : ''}
+        `,
+        harpist: `
+          <path d="M22 104 L54 104 L54 162 L48 162 L48 112 L28 112 L28 162 L22 162 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M22 72 L28 72 L28 104 L22 104 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.4"/>
+          <path d="M37 14 C32 14 30 22 33 30 C35 35 38 39 38 46 L34 62 L34 104 L58 104 L68 158 L75 158 L66 96 L48 92 L48 64 L66 70 L66 62 L46 52 L44 40 C48 34 47 14 37 14 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M62 60 L78 52 L78 92 L62 96 Z" fill="#FAF8F4" stroke="${stroke}" stroke-width="1.4" stroke-linejoin="round"/>
+          <line x1="67" y1="58" x2="67" y2="94" stroke="${stroke}" stroke-width="0.7" opacity="0.5"/>
+          <line x1="72" y1="55" x2="72" y2="93" stroke="${stroke}" stroke-width="0.7" opacity="0.5"/>
+          ${pigment ? `<path d="M32 16 Q40 12 46 18" stroke="${azurite}" stroke-width="3"/><line x1="65" y1="62" x2="77" y2="85" stroke="${cinnabar}" stroke-width="2.2"/>` : ''}
+        `,
+        phylakopi: `
+          <path d="M44 26 C44 18 56 18 56 26 L56 48 L74 56 L72 68 L60 66 L60 158 L40 158 L40 66 L28 68 L26 56 L44 48 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round"/>
+          <line x1="50" y1="100" x2="50" y2="158" stroke="${stroke}" stroke-width="1" opacity="0.5"/>
+          ${pigment ? `<line x1="42" y1="36" x2="58" y2="36" stroke="${cinnabar}" stroke-width="2"/><circle cx="46" cy="28" r="1.5" fill="${azurite}"/><circle cx="54" cy="28" r="1.5" fill="${azurite}"/>` : ''}
+        `
+      };
+
+      return `<svg viewBox="0 0 100 180" class="${className}" style="${style}" fill="none" xmlns="http://www.w3.org/2000/svg">${body[id] || body.spedos}</svg>`;
+    }
+
+    // ---------------------------------------------------------
+    // 3. STATE MANAGEMENT
+    // ---------------------------------------------------------
+    let currentSpecimen = null;
+    let pinnedCompareId = null;
+    let pigmentEnabled = false;
+
+    // ---------------------------------------------------------
+    // 4. RENDER TREE NODES & SVG LINEAGE CONNECTORS
+    // ---------------------------------------------------------
+    function renderTreeNodes() {
+      FIGURINES.forEach((fig) => {
+        const slot = document.querySelector(`[data-node-slot="${fig.id}"]`);
+        if (!slot) return;
+
+        const accentText = fig.isSpecial ? 'text-azurite' : 'text-cinnabar';
+        const borderHover = fig.isSpecial ? 'hover:border-azurite' : 'hover:border-cinnabar';
+
+        slot.innerHTML = `
+          <button
+            data-node-id="${fig.id}"
+            class="tree-node group w-full text-left bg-alabaster border border-hairline ${borderHover} rounded-2xl p-4 flex items-center gap-4 shadow-[0_2px_10px_rgba(28,35,43,0.03)] hover:shadow-[0_12px_26px_rgba(28,35,43,0.08)] focus:outline-none focus:ring-2 focus:ring-cinnabar/40"
+          >
+            <div class="w-16 h-20 rounded-xl bg-marble/70 border border-hairline/70 flex items-center justify-center flex-shrink-0 group-hover:bg-marble transition-colors">
+              ${getSilhouetteSVG(fig.id, { className: 'w-12 h-18' })}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-[10px] uppercase tracking-[0.18em] ${accentText} font-semibold truncate">
+                ${fig.dates}
+              </div>
+              <div class="font-serif text-xl font-medium text-slateaegean leading-tight mt-0.5 truncate">
+                ${fig.name}
+              </div>
+              <div class="text-[11px] text-slateMuted truncate">${fig.subtitle}</div>
+              <div class="mt-1.5 flex items-center justify-between text-[11px]">
+                <span class="text-slateaegean/80 font-medium">Avg. ${fig.typicalHeightCm} cm</span>
+                <span class="node-action text-[10px] uppercase tracking-[0.14em] text-cinnabar opacity-0 group-hover:opacity-100 transition-opacity font-semibold">Inspect →</span>
+              </div>
+            </div>
+          </button>
+        `;
+      });
+
+      document.querySelectorAll('[data-node-id]').forEach((btn) => {
+        const id = btn.dataset.nodeId;
+        btn.addEventListener('mouseenter', () => highlightLineage(id));
+        btn.addEventListener('mouseleave', clearLineageHighlight);
+        btn.addEventListener('click', () => handleNodeClick(id));
+      });
+
+      requestAnimationFrame(drawLineageConnectors);
+    }
+
+    function handleNodeClick(id) {
+      if (pinnedCompareId) {
+        if (id === pinnedCompareId) {
+          // Clicking the same node opens its drawer normally
+          openDrawer(id);
+          return;
+        }
+        openCompareModal(pinnedCompareId, id);
+      } else {
+        openDrawer(id);
+      }
+    }
+
+    function highlightLineage(activeId) {
+      const fig = FIGURINES.find((f) => f.id === activeId);
+      if (!fig) return;
+
+      const related = new Set([activeId, ...fig.parents, ...fig.children]);
+      document.querySelectorAll('[data-node-id]').forEach((el) => {
+        const id = el.dataset.nodeId;
+        if (related.has(id)) {
+          el.style.opacity = '1';
+          if (id !== activeId) el.style.borderColor = '#B85A43';
+        } else {
+          el.style.opacity = '0.35';
+        }
+      });
+
+      document.querySelectorAll('.lineage-path').forEach((path) => {
+        const connected = path.dataset.from === activeId || path.dataset.to === activeId;
+        if (connected) {
+          path.setAttribute('stroke', path.dataset.special === 'true' ? '#2C5E7A' : '#B85A43');
+          path.setAttribute('stroke-width', '2.8');
+          path.style.opacity = '1';
+        } else {
+          path.style.opacity = '0.16';
+        }
+      });
+    }
+
+    function clearLineageHighlight() {
+      document.querySelectorAll('[data-node-id]').forEach((el) => {
+        el.style.opacity = '1';
+        el.style.borderColor = '';
+      });
+      document.querySelectorAll('.lineage-path').forEach((path) => {
+        path.setAttribute('stroke', path.dataset.special === 'true' ? '#88AFC4' : '#CBC3B6');
+        path.setAttribute('stroke-width', '1.7');
+        path.style.opacity = '0.85';
+      });
+    }
+
+    function drawLineageConnectors() {
+      const canvas = document.getElementById('atlas-canvas');
+      const svg = document.getElementById('lineage-svg');
+      if (!canvas || !svg) return;
+
+      const cRect = canvas.getBoundingClientRect();
+      if (cRect.width === 0) return;
+
+      svg.setAttribute('viewBox', `0 0 ${cRect.width} ${cRect.height}`);
+      let html = '';
+
+      FIGURINES.forEach((fig) => {
+        const fromEl = canvas.querySelector(`[data-node-id="${fig.id}"]`);
+        if (!fromEl) return;
+        const fRect = fromEl.getBoundingClientRect();
+
+        fig.children.forEach((childId) => {
+          const toEl = canvas.querySelector(`[data-node-id="${childId}"]`);
+          const child = FIGURINES.find((f) => f.id === childId);
+          if (!toEl || !child) return;
+
+          const tRect = toEl.getBoundingClientRect();
+          const isSpecial = child.isSpecial;
+
+          const x1 = fRect.left + fRect.width / 2 - cRect.left;
+          const y1 = fRect.bottom - cRect.top;
+          const x2 = tRect.left + tRect.width / 2 - cRect.left;
+          const y2 = tRect.top - cRect.top;
+
+          let d = '';
+          if (isSpecial) {
+            // Curved side branch from bottom-right of Louros to top of Harpist
+            const sx = fRect.right - 24 - cRect.left;
+            const sy = fRect.bottom - cRect.top;
+            const cy = sy + (y2 - sy) * 0.55;
+            d = `M ${sx} ${sy} C ${sx} ${cy}, ${x2} ${cy - 20}, ${x2} ${y2}`;
+          } else {
+            const midY = y1 + (y2 - y1) * 0.5;
+            d = `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
+          }
+
+          html += `
+            <path
+              class="lineage-path"
+              data-from="${fig.id}"
+              data-to="${childId}"
+              data-special="${isSpecial}"
+              d="${d}"
+              fill="none"
+              stroke="${isSpecial ? '#88AFC4' : '#CBC3B6'}"
+              stroke-width="1.7"
+              ${isSpecial ? 'stroke-dasharray="5 5"' : ''}
+              opacity="0.85"
+            />
+          `;
+        });
+      });
+
+      svg.innerHTML = html;
+    }
+
+    window.addEventListener('resize', () => {
+      requestAnimationFrame(drawLineageConnectors);
+    });
+
+    // ---------------------------------------------------------
+    // 5. SPECIMEN DRAWER & PROCEDURAL 3D ROTATABLE VIEWER
+    // ---------------------------------------------------------
+    const drawer = document.getElementById('specimen-drawer');
+    const drawerBackdrop = document.getElementById('drawer-backdrop');
+    const drawerPanel = document.getElementById('drawer-panel');
+    const pigmentSwitch = document.getElementById('pigment-switch');
+    const pigmentKnob = document.getElementById('pigment-knob');
+
+    let rotY = 0.28;
+    let rotX = 0.06;
+    let isDragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let rafId = null;
+
+    function openDrawer(id) {
+      const fig = FIGURINES.find((f) => f.id === id);
+      if (!fig) return;
+      currentSpecimen = fig;
+
+      document.getElementById('drawer-era').textContent = `${fig.period} · ${fig.dates}`;
+      document.getElementById('drawer-title').textContent = `${fig.name} (${fig.subtitle})`;
+      document.getElementById('drawer-notes').textContent = fig.evolutionNotes;
+
+      document.getElementById('drawer-specs').innerHTML = [
+        ['Period', fig.period],
+        ['Typical Height', `${fig.typicalHeightCm} cm (${fig.heightRange})`],
+        ['Primary Findspot', fig.findspot],
+        ['Material', fig.material],
+      ].map(([k, v]) => `
+        <div class="bg-marble/50 border border-hairline rounded-xl p-3">
+          <div class="text-[10px] uppercase tracking-[0.16em] text-slateMuted font-semibold">${k}</div>
+          <div class="text-xs font-medium text-slateaegean mt-0.5">${v}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('drawer-traits').innerHTML = fig.traits.map((t) => `
+        <li class="flex items-start gap-2.5 text-sm text-slateaegean">
+          <span class="w-1.5 h-1.5 rounded-full bg-cinnabar mt-2 flex-shrink-0"></span>
+          <span>${t}</span>
+        </li>
+      `).join('');
+
+      // Source & Archive metadata
+      const vBadge = document.getElementById('source-verification');
+      vBadge.textContent = fig.verification;
+      vBadge.className = 'text-[10px] uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full font-medium ' +
+        (fig.verification === 'Confirmed Type'
+          ? 'bg-azuriteSoft text-azurite'
+          : 'bg-cinnabarSoft text-cinnabar');
+
+      document.getElementById('source-license').textContent = fig.license;
+      document.getElementById('source-polycount').textContent = fig.polycount;
+
+      drawer.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        drawerBackdrop.classList.remove('opacity-0');
+        drawerPanel.classList.remove('translate-x-full');
+      });
+
+      rotY = 0.28;
+      rotX = 0.06;
+      start3DLoop();
+    }
+
+    function closeDrawer() {
+      drawerBackdrop.classList.add('opacity-0');
+      drawerPanel.classList.add('translate-x-full');
+      setTimeout(() => {
+        drawer.classList.add('hidden');
+        if (rafId) cancelAnimationFrame(rafId);
+      }, 360);
+    }
+
+    document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+    document.getElementById('btn-reset-3d').addEventListener('click', () => {
+      rotY = 0.28;
+      rotX = 0.06;
+    });
+
+    pigmentSwitch.addEventListener('click', () => {
+      pigmentEnabled = !pigmentEnabled;
+      pigmentSwitch.setAttribute('aria-checked', String(pigmentEnabled));
+      pigmentSwitch.classList.toggle('bg-cinnabar', pigmentEnabled);
+      pigmentSwitch.classList.toggle('bg-hairline', !pigmentEnabled);
+      pigmentKnob.classList.toggle('translate-x-5', pigmentEnabled);
+      pigmentKnob.classList.toggle('translate-x-0', !pigmentEnabled);
+    });
+
+    // Procedural 3D Marble Sculpture Renderer on HTML5 Canvas
+    const viewerCanvas = document.getElementById('viewer-3d');
+    const vCtx = viewerCanvas.getContext('2d');
+
+    function attachDragControls() {
+      const down = (x, y) => { isDragging = true; lastX = x; lastY = y; };
+      const move = (x, y) => {
+        if (!isDragging) return;
+        rotY += (x - lastX) * 0.012;
+        rotX = Math.max(-0.55, Math.min(0.55, rotX + (y - lastY) * 0.008));
+        lastX = x;
+        lastY = y;
+      };
+      const up = () => { isDragging = false; };
+
+      viewerCanvas.addEventListener('mousedown', (e) => down(e.clientX, e.clientY));
+      window.addEventListener('mousemove', (e) => move(e.clientX, e.clientY));
+      window.addEventListener('mouseup', up);
+
+      viewerCanvas.addEventListener('touchstart', (e) => {
+        if (e.touches[0]) down(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (isDragging && e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      window.addEventListener('touchend', up);
+    }
+
+    function getLoftSlices(id) {
+      if (id === 'violin' || id === 'phylakopi') {
+        return [
+          [-108, 7, 4], [-78, 7, 4], [-60, 17, 5], [-44, 27, 6],
+          [-24, 15, 6], [-8, 13, 6], [14, 30, 6], [42, 31, 6], [70, 21, 5], [90, 9, 4]
+        ];
+      }
+      if (id === 'dokathismata' || id === 'chalandriani') {
+        return [
+          [-108, 19, 6], [-80, 14, 7], [-62, 10, 7], [-50, 38, 7],
+          [-18, 30, 8], [8, 22, 7], [38, 19, 6], [76, 14, 5], [96, 10, 4]
+        ];
+      }
+      return [
+        [-112, 16, 10], [-86, 18, 12], [-66, 10, 9], [-50, 32, 11],
+        [-22, 28, 13], [6, 22, 12], [28, 24, 12], [60, 19, 9], [96, 13, 6]
+      ];
+    }
+
+    function project3D(x, y, z, cx, cy) {
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+
+      const fov = 420;
+      const scale = fov / (fov + z2 + 120);
+      return { x: cx + x1 * scale, y: cy + y2 * scale, z: z2 };
+    }
+
+    function draw3DFrame() {
+      if (!currentSpecimen) return;
+      const rect = viewerCanvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      if (viewerCanvas.width !== rect.width * dpr || viewerCanvas.height !== rect.height * dpr) {
+        viewerCanvas.width = rect.width * dpr;
+        viewerCanvas.height = rect.height * dpr;
+      }
+      vCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const w = rect.width;
+      const h = rect.height;
+      vCtx.clearRect(0, 0, w, h);
+
+      if (!isDragging) rotY += 0.0045;
+
+      const cx = w / 2;
+      const cy = h / 2 + 12;
+
+      // Pedestal shadow
+      vCtx.fillStyle = 'rgba(28, 35, 43, 0.08)';
+      vCtx.beginPath();
+      vCtx.ellipse(cx, cy + 124, 48, 10, 0, 0, Math.PI * 2);
+      vCtx.fill();
+
+      const slices = getLoftSlices(currentSpecimen.id);
+      const segs = 16;
+      const quads = [];
+
+      for (let i = 0; i < slices.length - 1; i++) {
+        const [y0, rx0, rz0] = slices[i];
+        const [y1, rx1, rz1] = slices[i + 1];
+
+        for (let j = 0; j < segs; j++) {
+          const a0 = (j / segs) * Math.PI * 2;
+          const a1 = ((j + 1) / segs) * Math.PI * 2;
+
+          const p0 = project3D(Math.cos(a0) * rx0, y0, Math.sin(a0) * rz0, cx, cy);
+          const p1 = project3D(Math.cos(a1) * rx0, y0, Math.sin(a1) * rz0, cx, cy);
+          const p2 = project3D(Math.cos(a1) * rx1, y1, Math.sin(a1) * rz1, cx, cy);
+          const p3 = project3D(Math.cos(a0) * rx1, y1, Math.sin(a0) * rz1, cx, cy);
+
+          const midA = (a0 + a1) / 2 + rotY;
+          const light = Math.max(0.22, Math.cos(midA - 0.55) * 0.48 + 0.62);
+          quads.push({
+            pts: [p0, p1, p2, p3],
+            light,
+            avgZ: (p0.z + p1.z + p2.z + p3.z) / 4,
+            sliceIdx: i,
+            segIdx: j
+          });
+        }
+      }
+
+      quads.sort((a, b) => b.avgZ - a.avgZ);
+
+      quads.forEach(({ pts, light, sliceIdx, segIdx }) => {
+        const r = Math.min(255, Math.round(212 + light * 38));
+        const g = Math.min(255, Math.round(206 + light * 36));
+        const b = Math.min(255, Math.round(194 + light * 34));
+
+        vCtx.beginPath();
+        vCtx.moveTo(pts[0].x, pts[0].y);
+        vCtx.lineTo(pts[1].x, pts[1].y);
+        vCtx.lineTo(pts[2].x, pts[2].y);
+        vCtx.lineTo(pts[3].x, pts[3].y);
+        vCtx.closePath();
+
+        const isFront = Math.sin(((segIdx + 0.5) / segs) * Math.PI * 2) > 0.45;
+        if (pigmentEnabled && sliceIdx === 0 && isFront) {
+          vCtx.fillStyle = `rgba(44, 94, 122, ${0.65 + light * 0.3})`;
+        } else if (pigmentEnabled && sliceIdx === 1 && (segIdx === 3 || segIdx === 5)) {
+          vCtx.fillStyle = '#B85A43';
+        } else if (pigmentEnabled && sliceIdx === 3 && isFront && currentSpecimen.id !== 'violin') {
+          vCtx.fillStyle = `rgba(184, 90, 67, ${0.28 + light * 0.25})`;
+        } else {
+          vCtx.fillStyle = `rgb(${r},${g},${b})`;
+        }
+
+        vCtx.fill();
+        vCtx.strokeStyle = 'rgba(28, 35, 43, 0.045)';
+        vCtx.lineWidth = 0.6;
+        vCtx.stroke();
+      });
+
+      // Nose ridge accent on non-violin types
+      if (currentSpecimen.id !== 'violin' && currentSpecimen.id !== 'phylakopi' && Math.cos(rotY) > -0.2) {
+        const nt = project3D(0, -96, 13, cx, cy);
+        const nb = project3D(0, -80, 15, cx, cy);
+        vCtx.beginPath();
+        vCtx.moveTo(nt.x, nt.y);
+        vCtx.lineTo(nb.x, nb.y);
+        vCtx.strokeStyle = pigmentEnabled ? '#B85A43' : 'rgba(28, 35, 43, 0.45)';
+        vCtx.lineWidth = 2;
+        vCtx.stroke();
+      }
+
+      if (pigmentEnabled) {
+        vCtx.fillStyle = '#B85A43';
+        vCtx.font = '500 11px "Inter", sans-serif';
+        vCtx.textAlign = 'center';
+        vCtx.fillText(currentSpecimen.pigmentNote, cx, h - 14);
+      }
+
+      rafId = requestAnimationFrame(draw3DFrame);
+    }
+
+    function start3DLoop() {
+      if (rafId) cancelAnimationFrame(rafId);
+      draw3DFrame();
+    }
+
+    // ---------------------------------------------------------
+    // 6. CONTEXTUAL COMPARE MODE (DOCK + RELATIVE SCALE MODAL)
+    // ---------------------------------------------------------
+    const compareDock = document.getElementById('compare-dock');
+    const compareModal = document.getElementById('compare-modal');
+
+    document.getElementById('btn-start-compare').addEventListener('click', () => {
+      if (!currentSpecimen) return;
+      pinnedCompareId = currentSpecimen.id;
+      closeDrawer();
+      showCompareDock(currentSpecimen);
+    });
+
+    function showCompareDock(fig) {
+      document.getElementById('dock-thumb').innerHTML = getSilhouetteSVG(fig.id, { className: 'w-7 h-10' });
+      document.getElementById('dock-name').textContent = fig.name;
+      compareDock.classList.remove('translate-y-28', 'opacity-0', 'pointer-events-none');
+
+      // Highlight all other nodes as selectable for comparison
+      document.querySelectorAll('[data-node-id]').forEach((el) => {
+        if (el.dataset.nodeId !== fig.id) {
+          el.classList.add('compare-selectable');
+          const act = el.querySelector('.node-action');
+          if (act) {
+            act.textContent = 'Compare +';
+            act.classList.remove('opacity-0', 'text-cinnabar');
+            act.classList.add('text-azurite', 'opacity-100');
+          }
+        }
+      });
+    }
+
+    function clearCompareMode() {
+      pinnedCompareId = null;
+      compareDock.classList.add('translate-y-28', 'opacity-0', 'pointer-events-none');
+      document.querySelectorAll('[data-node-id]').forEach((el) => {
+        el.classList.remove('compare-selectable');
+        const act = el.querySelector('.node-action');
+        if (act) {
+          act.textContent = 'Inspect →';
+          act.classList.add('opacity-0', 'text-cinnabar');
+          act.classList.remove('text-azurite', 'opacity-100');
+        }
+      });
+    }
+
+    document.getElementById('dock-cancel').addEventListener('click', clearCompareMode);
+
+    function openCompareModal(idA, idB) {
+      const a = FIGURINES.find((f) => f.id === idA);
+      const b = FIGURINES.find((f) => f.id === idB);
+      if (!a || !b) return;
+
+      // Dynamic ruler ceiling scaled nicely to max of the pair (min 50cm)
+      const maxCm = Math.max(50, Math.ceil(Math.max(a.typicalHeightCm, b.typicalHeightCm) / 10) * 10);
+      const maxPx = 250;
+
+      // Build vertical cm ruler
+      const ruler = document.getElementById('cmp-ruler');
+      let ticks = '';
+      for (let cm = maxCm; cm >= 0; cm -= 10) {
+        ticks += `<div class="w-full flex items-center justify-between px-1">
+          <span class="w-1.5 h-px bg-slateMuted/60"></span>
+          <span>${cm}</span>
+          <span class="w-1.5 h-px bg-slateMuted/60"></span>
+        </div>`;
+      }
+      ruler.innerHTML = ticks;
+
+      const hA = Math.max(56, (a.typicalHeightCm / maxCm) * maxPx);
+      const hB = Math.max(56, (b.typicalHeightCm / maxCm) * maxPx);
+
+      document.getElementById('cmp-svg-a').innerHTML = getSilhouetteSVG(a.id, {
+        pigment: pigmentEnabled,
+        className: 'w-auto',
+        style: `height:${hA}px;`
+      });
+      document.getElementById('cmp-svg-b').innerHTML = getSilhouetteSVG(b.id, {
+        pigment: pigmentEnabled,
+        className: 'w-auto',
+        style: `height:${hB}px;`
+      });
+
+      document.getElementById('cmp-name-a').textContent = a.name;
+      document.getElementById('cmp-height-a').textContent = `Typical: ${a.typicalHeightCm} cm (${a.heightRange})`;
+      document.getElementById('cmp-name-b').textContent = b.name;
+      document.getElementById('cmp-height-b').textContent = `Typical: ${b.typicalHeightCm} cm (${b.heightRange})`;
+
+      document.getElementById('cmp-th-a').textContent = a.name;
+      document.getElementById('cmp-th-b').textContent = b.name;
+
+      const rows = [
+        ['Period', a.period, b.period],
+        ['Height', `${a.typicalHeightCm} cm (${a.heightRange})`, `${b.typicalHeightCm} cm (${b.heightRange})`],
+        ['Head Shape', a.headShape, b.headShape],
+        ['Arms', a.arms, b.arms],
+        ['Posture', a.posture, b.posture],
+        ['Abstraction Level', a.abstraction, b.abstraction],
+      ];
+
+      document.getElementById('cmp-tbody').innerHTML = rows.map(([label, va, vb]) => `
+        <tr class="hover:bg-marble/30 transition-colors">
+          <td class="py-3.5 px-5 text-[11px] uppercase tracking-[0.14em] text-slateMuted font-semibold">${label}</td>
+          <td class="py-3.5 px-5 text-slateaegean">${va}</td>
+          <td class="py-3.5 px-5 text-slateaegean">${vb}</td>
+        </tr>
+      `).join('');
+
+      compareModal.classList.remove('hidden');
+    }
+
+    function closeCompareModal() {
+      compareModal.classList.add('hidden');
+    }
+
+    document.getElementById('compare-close').addEventListener('click', closeCompareModal);
+    document.getElementById('compare-backdrop').addEventListener('click', closeCompareModal);
+    document.getElementById('compare-clear').addEventListener('click', () => {
+      closeCompareModal();
+      clearCompareMode();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!compareModal.classList.contains('hidden')) closeCompareModal();
+        else if (!drawer.classList.contains('hidden')) closeDrawer();
+      }
+    });
+
+    // ---------------------------------------------------------
+    // 7. INITIALIZE
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTreeNodes();
+      attachDragControls();
+      setTimeout(drawLineageConnectors, 120);
+    });
+  </script>
+</body>
+</html>
