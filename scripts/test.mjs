@@ -1,0 +1,436 @@
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const STATIC_ONLY = process.argv.includes('--static-only');
+
+const CHROME_CANDIDATES = [
+  process.env.CHROME_PATH,
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/Applications/Chromium.app/Contents/MacOS/Chromium',
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+].filter(Boolean);
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.glb': 'model/gltf-binary',
+  '.woff2': 'font/woff2',
+};
+
+function runStaticAudit() {
+  const readJSON = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+  const atlas = readJSON('data/figurines.json');
+  const islands = readJSON('data/islands.json');
+  const inspirations = readJSON('data/inspirations.json');
+
+  const figIds = new Set(atlas.figurines.map((f) => f.id));
+  const islandIds = new Set(islands.islands.map((i) => i.id));
+  const errors = [];
+
+  for (const p of atlas.periods) {
+    for (const id of p.nodeIds) {
+      if (!figIds.has(id)) errors.push(`Period "${p.id}" references missing figurine "${id}"`);
+    }
+  }
+
+  for (const f of atlas.figurines) {
+    for (const pid of f.parentIds) {
+      if (!figIds.has(pid)) errors.push(`Figurine "${f.id}" references missing parent "${pid}"`);
+    }
+    for (const cid of f.children) {
+      if (!figIds.has(cid)) errors.push(`Figurine "${f.id}" references missing child "${cid}"`);
+    }
+    for (const iid of f.islandIds) {
+      if (!islandIds.has(iid)) errors.push(`Figurine "${f.id}" references missing island "${iid}"`);
+    }
+    for (const m of f.media) {
+      if (m.type === 'image' && typeof m.url === 'string' && m.url.startsWith('./')) {
+        const assetPath = path.join(ROOT, m.url.slice(2));
+        if (!fs.existsSync(assetPath)) {
+          errors.push(`Figurine "${f.id}" missing local image asset "${m.url}"`);
+        }
+      }
+    }
+  }
+
+  for (const isl of islands.islands) {
+    for (const fid of isl.linkedFigurineIds) {
+      if (!figIds.has(fid)) errors.push(`Island "${isl.id}" references missing figurine "${fid}"`);
+    }
+  }
+
+  for (const item of inspirations.items) {
+    for (const fid of item.relatedFigurineIds) {
+      if (!figIds.has(fid)) {
+        errors.push(`Inspiration "${item.id}" references missing figurine "${fid}"`);
+      }
+    }
+  }
+
+  const jsDir = path.join(ROOT, 'js');
+  const dataDir = path.join(ROOT, 'data');
+  const scanFiles = [
+    'index.html',
+    'styles/main.css',
+    ...fs.readdirSync(jsDir).filter((f) => f.endsWith('.js')).map((f) => path.join('js', f)),
+    ...fs.readdirSync(dataDir).filter((f) => f.endsWith('.json')).map((f) => path.join('data', f)),
+  ];
+
+  const rootAbsRe = /["'(\s]\/(data|assets|styles|js)\//g;
+  for (const rel of scanFiles) {
+    const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    let match;
+    while ((match = rootAbsRe.exec(text)) !== null) {
+      errors.push(`Root-absolute path in ${rel}: ${match[0].trim()}`);
+    }
+  }
+
+  if (errors.length > 0) {
+    console.error('STATIC AUDIT FAILED:\n' + errors.map((e) => `  - ${e}`).join('\n'));
+    return false;
+  }
+
+  console.log(
+    `STATIC AUDIT PASSED: ${atlas.figurines.length} figurines, ${atlas.periods.length} periods, ` +
+      `${islands.islands.length} islands, ${inspirations.items.length} inspirations.`,
+  );
+  return true;
+}
+
+function findChrome() {
+  return CHROME_CANDIDATES.find((candidate) => fs.existsSync(candidate)) || null;
+}
+
+function startServer() {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const urlPath = (req.url || '/').split('?')[0];
+      if (urlPath === '/cycladic-atlas') {
+        res.writeHead(301, { Location: '/cycladic-atlas/' });
+        res.end();
+        return;
+      }
+      // Serve both root '/' and simulated GitHub Pages subpath '/cycladic-atlas/'
+      let rel = urlPath.startsWith('/cycladic-atlas/')
+        ? urlPath.slice('/cycladic-atlas'.length)
+        : urlPath;
+      if (rel === '/') rel = '/index.html';
+
+      const filePath = path.join(ROOT, path.normalize(rel).replace(/^(\.\.(\/|\\|$))+/, ''));
+      if (!filePath.startsWith(ROOT) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+        res.writeHead(404);
+        res.end('Not found: ' + rel);
+        return;
+      }
+      const ext = path.extname(filePath);
+      res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+      fs.createReadStream(filePath).pipe(res);
+    });
+
+    server.listen(0, '127.0.0.1', () => {
+      resolve({ server, port: server.address().port });
+    });
+  });
+}
+
+function launchChrome(chromePath) {
+  return new Promise((resolve, reject) => {
+    const proc = spawn(
+      chromePath,
+      [
+        '--headless=new',
+        '--disable-gpu',
+        '--no-sandbox',
+        '--remote-debugging-port=0',
+        '--window-size=1280,900',
+        'about:blank',
+      ],
+      { stdio: ['ignore', 'ignore', 'pipe'] },
+    );
+
+    let stderr = '';
+    const timer = setTimeout(() => reject(new Error('Chrome DevTools startup timed out')), 10000);
+
+    proc.stderr.on('data', (chunk) => {
+      stderr += chunk.toString();
+      const match = stderr.match(/DevTools listening on (ws:\/\/[^\s]+)/);
+      if (match) {
+        clearTimeout(timer);
+        resolve({ proc, wsUrl: match[1] });
+      }
+    });
+
+    proc.on('exit', (code) => {
+      clearTimeout(timer);
+      reject(new Error(`Chrome exited early with code ${code}\n${stderr}`));
+    });
+  });
+}
+
+class CDP {
+  constructor(wsUrl) {
+    this.ws = new WebSocket(wsUrl);
+    this.id = 0;
+    this.pending = new Map();
+    this.handlers = new Map();
+    this.ready = new Promise((resolve, reject) => {
+      this.ws.addEventListener('open', resolve);
+      this.ws.addEventListener('error', reject);
+    });
+    this.ws.addEventListener('message', (event) => {
+      const msg = JSON.parse(event.data);
+      if (msg.id && this.pending.has(msg.id)) {
+        const { resolve, reject } = this.pending.get(msg.id);
+        this.pending.delete(msg.id);
+        if (msg.error) reject(new Error(JSON.stringify(msg.error)));
+        else resolve(msg.result);
+      } else if (msg.method && this.handlers.has(msg.method)) {
+        for (const fn of this.handlers.get(msg.method)) fn(msg.params);
+      }
+    });
+  }
+
+  on(method, fn) {
+    if (!this.handlers.has(method)) this.handlers.set(method, []);
+    this.handlers.get(method).push(fn);
+  }
+
+  off(method, fn) {
+    const list = this.handlers.get(method);
+    if (!list) return;
+    this.handlers.set(method, list.filter((item) => item !== fn));
+  }
+
+  send(method, params = {}) {
+    const id = ++this.id;
+    return new Promise((resolve, reject) => {
+      this.pending.set(id, { resolve, reject });
+      this.ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+
+  async eval(expression) {
+    const { result, exceptionDetails } = await this.send('Runtime.evaluate', {
+      expression,
+      awaitPromise: true,
+      returnByValue: true,
+    });
+    if (exceptionDetails) {
+      throw new Error('Evaluation error: ' + JSON.stringify(exceptionDetails));
+    }
+    return result.value;
+  }
+
+  close() {
+    this.ws.close();
+  }
+}
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function verifyUrl(cdp, url, label, port) {
+  const consoleErrors = [];
+  const exceptions = [];
+  const localFailures = [];
+
+  const onConsole = (p) => {
+    if (p.type === 'error') {
+      consoleErrors.push(p.args.map((a) => a.value ?? a.description).join(' '));
+    }
+  };
+  const onException = (p) => {
+    exceptions.push(`${p.exceptionDetails.text} ${p.exceptionDetails.exception?.description || ''}`.trim());
+  };
+  const onResponse = (p) => {
+    if (p.response.url.startsWith(`http://127.0.0.1:${port}`) && p.response.status >= 400) {
+      localFailures.push(`${p.response.status} ${p.response.url}`);
+    }
+  };
+
+  cdp.on('Runtime.consoleAPICalled', onConsole);
+  cdp.on('Runtime.exceptionThrown', onException);
+  cdp.on('Network.responseReceived', onResponse);
+
+  try {
+    await cdp.send('Page.navigate', { url });
+    await sleep(1000);
+
+    const init = await cdp.eval(`({
+      nodes: document.querySelectorAll('[data-node-id]').length,
+      paths: document.querySelectorAll('.lineage-path').length,
+      hasKastri: Boolean(document.getElementById('era-kastri')),
+    })`);
+
+    // Specimen Drawer: media tabs + pigment toggle + 2D plate
+    await cdp.eval(`document.querySelector('[data-node-id="spedos"]').click()`);
+    await sleep(300);
+    const drawerOpen = await cdp.eval(`document.getElementById('specimen-drawer').open`);
+    await cdp.eval(`document.getElementById('drawer-pigment-switch').click()`);
+    const pigmentState = await cdp.eval(`document.getElementById('drawer-pigment-switch').checked`);
+    await cdp.eval(`document.querySelector('[data-media-idx="1"]').click()`);
+    await sleep(150);
+    const archiveLinkPresent = await cdp.eval(`Boolean(document.querySelector('.viewer-archive-card a'))`);
+    await cdp.eval(`document.querySelector('[data-media-idx="2"]').click()`);
+    await sleep(400);
+    const plateLoaded = await cdp.eval(`(() => {
+      const img = document.querySelector('.viewer-plate img');
+      return Boolean(img && img.complete && img.naturalWidth > 0);
+    })()`);
+
+    // Compare mode: pin Spedos, select Violin-Shaped
+    await cdp.eval(`document.getElementById('btn-start-compare').click()`);
+    await sleep(450);
+    const dockOpen = await cdp.eval(`document.getElementById('compare-dock').classList.contains('is-open')`);
+    await cdp.eval(`document.querySelector('[data-node-id="violin"]').click()`);
+    await sleep(300);
+    const compareOpen = await cdp.eval(`document.getElementById('compare-modal').open`);
+    const compareRows = await cdp.eval(`document.querySelectorAll('#cmp-tbody tr').length`);
+    await cdp.eval(`document.getElementById('compare-clear').click()`);
+    await sleep(400);
+
+    // Context Drawer: Islands, Meaning, Afterlives + category filter
+    await cdp.eval(`document.querySelector('[data-open-context="islands"]').click()`);
+    await sleep(250);
+    const islandCards = await cdp.eval(`document.querySelectorAll('[data-island-card]').length`);
+    await cdp.eval(`document.getElementById('tab-meaning').click()`);
+    await sleep(150);
+    const meaningVisible = await cdp.eval(`!document.getElementById('panel-meaning').hidden`);
+    await cdp.eval(`document.getElementById('tab-inspirations').click()`);
+    await sleep(150);
+    const allInsp = await cdp.eval(`document.querySelectorAll('#inspirations-grid article').length`);
+    await cdp.eval(`document.querySelector('[data-filter-cat="modernist-affinity"]').click()`);
+    const modernistInsp = await cdp.eval(`document.querySelectorAll('#inspirations-grid article').length`);
+    await cdp.eval(`document.querySelector('[data-filter-cat="fashion-living-aegean"]').click()`);
+    const fashionInsp = await cdp.eval(`document.querySelectorAll('#inspirations-grid article').length`);
+    await cdp.eval(`document.getElementById('context-drawer-close').click()`);
+    await sleep(400);
+
+    const passed =
+      init.nodes === 12 &&
+      init.paths >= 10 &&
+      init.hasKastri &&
+      drawerOpen &&
+      pigmentState &&
+      archiveLinkPresent &&
+      plateLoaded &&
+      dockOpen &&
+      compareOpen &&
+      compareRows === 8 &&
+      islandCards === 7 &&
+      meaningVisible &&
+      allInsp === 9 &&
+      modernistInsp === 4 &&
+      fashionInsp === 3 &&
+      consoleErrors.length === 0 &&
+      exceptions.length === 0 &&
+      localFailures.length === 0;
+
+    console.log(
+      JSON.stringify(
+        {
+          label,
+          passed,
+          checks: {
+            ...init,
+            drawerOpen,
+            pigmentState,
+            archiveLinkPresent,
+            plateLoaded,
+            dockOpen,
+            compareOpen,
+            compareRows,
+            islandCards,
+            meaningVisible,
+            allInsp,
+            modernistInsp,
+            fashionInsp,
+          },
+          consoleErrors,
+          exceptions,
+          localFailures,
+        },
+        null,
+        2,
+      ),
+    );
+
+    return passed;
+  } finally {
+    cdp.off('Runtime.consoleAPICalled', onConsole);
+    cdp.off('Runtime.exceptionThrown', onException);
+    cdp.off('Network.responseReceived', onResponse);
+  }
+}
+
+async function runBrowserTests() {
+  if (typeof WebSocket === 'undefined') {
+    console.error('Native WebSocket is required (use Node.js 22+ or run with --static-only).');
+    return false;
+  }
+
+  const chromePath = findChrome();
+  if (!chromePath) {
+    console.error(
+      'Could not find Chrome or Chromium. Set CHROME_PATH=/path/to/chrome or run:\n' +
+        '  node scripts/test.mjs --static-only',
+    );
+    return false;
+  }
+
+  let server;
+  let chrome;
+  try {
+    const srv = await startServer();
+    server = srv.server;
+    const ch = await launchChrome(chromePath);
+    chrome = ch.proc;
+
+    const listUrl = ch.wsUrl.replace(/^ws:/, 'http:').replace(/\/devtools\/browser\/.*/, '/json/list');
+    const targets = await (await fetch(listUrl)).json();
+    const pageTarget = targets.find((t) => t.type === 'page') || targets[0];
+
+    const cdp = new CDP(pageTarget.webSocketDebuggerUrl);
+    await cdp.ready;
+    await cdp.send('Runtime.enable');
+    await cdp.send('Network.enable');
+    await cdp.send('Page.enable');
+
+    const okRoot = await verifyUrl(cdp, `http://127.0.0.1:${srv.port}/`, 'root (/)', srv.port);
+    const okSubpath = await verifyUrl(
+      cdp,
+      `http://127.0.0.1:${srv.port}/cycladic-atlas/`,
+      'subpath (/cycladic-atlas/)',
+      srv.port,
+    );
+
+    cdp.close();
+    return okRoot && okSubpath;
+  } finally {
+    if (chrome) chrome.kill('SIGTERM');
+    if (server) server.close();
+  }
+}
+
+const staticOk = runStaticAudit();
+if (!staticOk) {
+  process.exit(1);
+}
+
+if (!STATIC_ONLY) {
+  const browserOk = await runBrowserTests();
+  if (!browserOk) {
+    console.error('BROWSER VERIFICATION FAILED');
+    process.exit(1);
+  }
+  console.log('ALL TESTS PASSED.');
+}
