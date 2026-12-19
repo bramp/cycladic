@@ -1,0 +1,102 @@
+# Cycladic Figurines Atlas (c. 3200–2000 BCE)
+
+A static, GitHub Pages-ready interactive website exploring the typological evolution of Early Cycladic marble figurines, their Aegean island contexts, mineral pigment evidence, and modern artistic afterlives.
+
+Built with **vanilla HTML, CSS, and ES modules** using relative paths only (`./`), so it works cleanly both at a domain root and under a GitHub Pages subpath (e.g. `https://<user>.github.io/<repo>/`).
+
+## Features
+
+- **Unified Evolutionary Tree:** Interactive SVG branching family tree linking Late Neolithic precursors, **EC I (Grotta-Pelos)**, **EC II (Keros-Syros)** canonical Folded-Arm Figurines (FAFs) and special-form musicians, the **Kastri / Lefkandi I** transition horizon, and **EC III (Phylakopi I & Ayia Irini)**. Hover or focus any node to highlight its lineage.
+- **Specimen Slide-Over Drawer:**
+  - Media switcher supporting procedural 3D rotatable marble studies, lazy-loaded `.glb` scans via `<model-viewer>`, museum iframe / external archive links, and self-hosted 2D archival plates.
+  - **Original Mineral Pigment** toggle illustrating cinnabar ochre (`#B85A43`) and azurite blue (`#2C5E7A`) reconstruction hypotheses.
+  - Metadata card showing provenance tier (`museum-direct`, `verified-cc-scan`, `placeholder/2D-only`), license, polycount target, source URL, and clickable island findspot links.
+- **Side-by-Side Comparison:** Pin any figurine to the bottom dock, select a second node, and compare them in a modal with a dynamic centimeter scale ruler, synced pigment toggle, and 8-row anatomical/provenance table.
+- **Context Wings (off the main tree):**
+  - **Geography & Islands:** Schematic Cycladic archipelago SVG map and cards for Syros, Paros, Naxos, Keros, Amorgos, Melos, and Phylakopi.
+  - **Context & Meaning:** Burial contexts, Keros Special Deposits, mineral pigment evidence, scholarly debate, print/reference-only leads, and bibliography.
+  - **Afterlives / Inspired By:** Clearly labeled non-archaeological post-EC III gallery with filter tags (`Modernist Affinity`, `Contemporary/Critique`, `Fashion & Living Aegean Art`).
+
+## Project Structure
+
+```text
+.
+├── index.html                  # App shell and native <dialog> drawers/modals
+├── styles/
+│   └── main.css                # Self-contained design system (#F7F5F0, #1C232B, #B85A43, #2C5E7A)
+├── js/
+│   ├── app.js                  # Entrypoint (loads JSON and wires modules)
+│   ├── data.js                 # Relative fetch() loader for ./data/*.json
+│   ├── dialog.js               # Native <dialog> animations, light-dismiss fallback & switch helper
+│   ├── silhouettes.js          # Inline SVG silhouettes & 3D loft geometry for all 12 types
+│   ├── tree.js                 # Era bands & dynamic SVG lineage connectors
+│   ├── viewer.js               # Procedural 3D canvas, lazy <model-viewer>, iframe/archive & 2D plates
+│   ├── drawer.js               # Specimen Drawer controller
+│   ├── compare.js              # Floating compare dock & relative-scale modal
+│   └── context.js              # Geography, Meaning & Afterlives tabs
+├── data/
+│   ├── figurines.json          # Periods, 12 specimens, context essays, hubs & print-only leads
+│   ├── islands.json            # 7 Cycladic islands/sites linked to figurine IDs
+│   └── inspirations.json       # Non-archaeological reception gallery & filters
+├── assets/
+│   ├── models/                 # Drop Draco-compressed .glb files here (see assets/models/README.md)
+│   └── img/plates/             # 12 self-hosted archival SVG 2D museum plates
+├── scripts/
+│   └── test.mjs                # Zero-dependency static audit & headless Chrome E2E verifier
+├── docs/
+│   └── cycladic_atlas_research_and_blueprint.md  # Source of truth for periods, types & leads
+└── prototype.html              # Original single-file prototype (kept for reference)
+```
+
+## Build & Run Locally
+
+**No build or compile step is required.** There is no `package.json`, bundler, or `npm install` needed—everything runs directly as standard browser ES modules.
+
+Because the app fetches `./data/figurines.json`, `./data/islands.json`, and `./data/inspirations.json`, it must be served over HTTP rather than opened directly via `file://`:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000/` in your browser. (You can also use `npx serve .` or any static web server.)
+
+## Running Tests
+
+The repository includes a zero-dependency verification script at `scripts/test.mjs` (requires **Node.js 22+** for built-in `WebSocket` during browser tests).
+
+### 1. Static audit (fast, no browser needed)
+
+Validates JSON syntax, all cross-references across `data/*.json`, local `./assets/...` plate existence, and ensures no root-absolute local asset paths (`/data/`, `/assets/`, `/styles/`, `/js/`) exist:
+
+```bash
+node scripts/test.mjs --static-only
+```
+
+### 2. Full verification (static audit + headless Chrome E2E)
+
+Starts a temporary local server on `127.0.0.1`, tests both `/` and a simulated GitHub Pages subpath (`/cycladic-atlas/`), exercises the Specimen Drawer, media tabs, pigment toggle, Compare modal, and Context Drawer tabs/filters, and asserts zero console errors, zero uncaught exceptions, and zero local HTTP 4xx/5xx responses:
+
+```bash
+node scripts/test.mjs
+```
+
+If Chrome or Chromium is installed in a non-standard location, pass it via `CHROME_PATH`:
+
+```bash
+CHROME_PATH="/path/to/chrome" node scripts/test.mjs
+```
+
+## Adding 3D Models (`.glb`)
+
+Place Draco-compressed `.glb` files (recommended **< 5–8 MB**) in `assets/models/` and add a `"type": "glb"` entry with a relative URL (`"./assets/models/<file>.glb"`) in `data/figurines.json`. `<model-viewer>` is lazy-loaded only when a user opens a `glb` tab. See [assets/models/README.md](assets/models/README.md) for the full entry schema and licensing guidelines.
+
+## Deploying to GitHub Pages
+
+1. Push the repository to GitHub.
+2. Go to **Settings → Pages**.
+3. Set **Source** to **Deploy from a branch**, select your default branch, and choose the root folder (`/ (root)`).
+4. Because all paths are relative (`./styles/...`, `./js/...`, `./data/...`, `./assets/...`), the site works on both user pages and project subpaths without configuration.
+
+## Research Source of Truth
+
+Chronological periods, typologies, 3D model leads, provenance rules, and modern reception references are compiled in [docs/cycladic_atlas_research_and_blueprint.md](docs/cycladic_atlas_research_and_blueprint.md).
