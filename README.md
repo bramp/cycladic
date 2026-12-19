@@ -2,6 +2,14 @@
 
 A static, GitHub Pages-ready interactive website exploring the typological evolution of Early Cycladic marble figurines, their Aegean island contexts, mineral pigment evidence, and modern artistic afterlives.
 
+by Andrew Brampton ([bramp.net](https://bramp.net)) (c) 2026
+
+[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/bramp)
+
+[![Test](https://github.com/bramp/cycladic/actions/workflows/test.yml/badge.svg)](https://github.com/bramp/cycladic/actions/workflows/test.yml)
+
+---
+
 Built with **vanilla HTML, CSS, and ES modules** using relative paths only (`./`), so it works cleanly both at a domain root and under a GitHub Pages subpath (e.g. `https://<user>.github.io/<repo>/`).
 
 ## Features
@@ -22,6 +30,8 @@ Built with **vanilla HTML, CSS, and ES modules** using relative paths only (`./`
 ```text
 .
 ├── index.html                  # App shell and native <dialog> drawers/modals
+├── favicon.ico                 # Multi-res 16×16 & 32×32 legacy favicon
+├── site.webmanifest            # Web app manifest (relative ./ paths)
 ├── styles/
 │   └── main.css                # Self-contained design system (#F7F5F0, #1C232B, #B85A43, #2C5E7A)
 ├── js/
@@ -40,11 +50,18 @@ Built with **vanilla HTML, CSS, and ES modules** using relative paths only (`./`
 │   └── inspirations.json       # Non-archaeological reception gallery & filters
 ├── assets/
 │   ├── models/                 # Drop Draco-compressed .glb files here (see assets/models/README.md)
-│   └── img/plates/             # 12 self-hosted archival SVG 2D museum plates
+│   └── img/
+│       ├── cycladic-head.svg   # Primary Cycladic head brand mark (transparent)
+│       ├── favicon.svg         # Medallion-framed SVG favicon
+│       ├── apple-touch-icon.png# 180×180 opaque iOS touch icon
+│       ├── icon-192.png        # 192×192 opaque manifest icon
+│       ├── icon-512.png        # 512×512 opaque manifest icon
+│       └── plates/             # 12 self-hosted archival SVG 2D museum plates
 ├── scripts/
 │   └── test.mjs                # Zero-dependency static audit & headless Chrome E2E verifier
 ├── docs/
-│   └── cycladic_atlas_research_and_blueprint.md  # Source of truth for periods, types & leads
+│   ├── research.md             # Chronological periods, typologies, 3D leads & reception
+│   └── design.md               # Visual design system, UI architecture & schemas
 └── prototype.html              # Original single-file prototype (kept for reference)
 ```
 
@@ -97,6 +114,7 @@ Place Draco-compressed `.glb` files (recommended **< 5–8 MB**) in `assets/mode
 3. Set **Source** to **Deploy from a branch**, select your default branch, and choose the root folder (`/ (root)`).
 4. Because all paths are relative (`./styles/...`, `./js/...`, `./data/...`, `./assets/...`), the site works on both user pages and project subpaths without configuration.
 
-## Research Source of Truth
+## Research & Design Docs
 
-Chronological periods, typologies, 3D model leads, provenance rules, and modern reception references are compiled in [docs/cycladic_atlas_research_and_blueprint.md](docs/cycladic_atlas_research_and_blueprint.md).
+- [Research Notes](docs/research.md) — Chronological periods, typologies, 3D model leads, provenance rules, and modern reception references.
+- [Technical Design & Architecture](docs/design.md) — Aesthetic system, repository layout, UI features, and `figurines.json` schema.

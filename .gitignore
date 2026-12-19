@@ -1,0 +1,12 @@
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Build output
+dist/
+_site/
+
+# Dependencies (when JS tooling is added)
+node_modules/
