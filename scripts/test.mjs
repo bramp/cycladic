@@ -25,6 +25,8 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.glb': 'model/gltf-binary',
   '.woff2': 'font/woff2',
+  '.ico': 'image/x-icon',
+  '.webmanifest': 'application/manifest+json',
 };
 
 function runStaticAudit() {
@@ -77,16 +79,54 @@ function runStaticAudit() {
     }
   }
 
+  const requiredIconAssets = [
+    'favicon.ico',
+    'site.webmanifest',
+    'assets/img/cycladic-head.svg',
+    'assets/img/favicon.svg',
+    'assets/img/apple-touch-icon.png',
+    'assets/img/icon-192.png',
+    'assets/img/icon-512.png',
+  ];
+  for (const rel of requiredIconAssets) {
+    if (!fs.existsSync(path.join(ROOT, rel))) {
+      errors.push(`Missing required icon/manifest asset "${rel}"`);
+    }
+  }
+
+  const manifestPath = path.join(ROOT, 'site.webmanifest');
+  if (fs.existsSync(manifestPath)) {
+    try {
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      if (typeof manifest.start_url === 'string' && manifest.start_url.startsWith('/')) {
+        errors.push(`Root-absolute start_url in site.webmanifest: ${manifest.start_url}`);
+      }
+      for (const icon of manifest.icons || []) {
+        if (typeof icon.src === 'string' && icon.src.startsWith('/')) {
+          errors.push(`Root-absolute icon src in site.webmanifest: ${icon.src}`);
+        } else if (typeof icon.src === 'string' && icon.src.startsWith('./')) {
+          const iconPath = path.join(ROOT, icon.src.slice(2));
+          if (!fs.existsSync(iconPath)) {
+            errors.push(`site.webmanifest references missing icon "${icon.src}"`);
+          }
+        }
+      }
+    } catch (err) {
+      errors.push(`Invalid JSON in site.webmanifest: ${err.message}`);
+    }
+  }
+
   const jsDir = path.join(ROOT, 'js');
   const dataDir = path.join(ROOT, 'data');
   const scanFiles = [
     'index.html',
+    'site.webmanifest',
     'styles/main.css',
     ...fs.readdirSync(jsDir).filter((f) => f.endsWith('.js')).map((f) => path.join('js', f)),
     ...fs.readdirSync(dataDir).filter((f) => f.endsWith('.json')).map((f) => path.join('data', f)),
   ];
 
-  const rootAbsRe = /["'(\s]\/(data|assets|styles|js)\//g;
+  const rootAbsRe = /["'(\s]\/(data|assets|styles|js|favicon\.ico|site\.webmanifest)\/?/g;
   for (const rel of scanFiles) {
     const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     let match;
@@ -269,6 +309,14 @@ async function verifyUrl(cdp, url, label, port) {
       nodes: document.querySelectorAll('[data-node-id]').length,
       paths: document.querySelectorAll('.lineage-path').length,
       hasKastri: Boolean(document.getElementById('era-kastri')),
+      brandMarkLoaded: (() => {
+        const img = document.querySelector('.brand-mark img');
+        return Boolean(img && img.complete && img.naturalWidth > 0);
+      })(),
+      footerMarkLoaded: (() => {
+        const img = document.querySelector('.footer-mark');
+        return Boolean(img && img.complete && img.naturalWidth > 0);
+      })(),
     })`);
 
     // Specimen Drawer: media tabs + pigment toggle + 2D plate
@@ -319,6 +367,8 @@ async function verifyUrl(cdp, url, label, port) {
       init.nodes === 12 &&
       init.paths >= 10 &&
       init.hasKastri &&
+      init.brandMarkLoaded &&
+      init.footerMarkLoaded &&
       drawerOpen &&
       pigmentState &&
       archiveLinkPresent &&

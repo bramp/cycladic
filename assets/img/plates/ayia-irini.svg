@@ -15,8 +15,8 @@
 
       <path d="M45 30 C45 22 55 22 55 30 L55 52 L67 60 L64 70 L58 69 L57 154 C57 159 43 159 43 154 L42 69 L36 70 L33 60 L45 52 Z" fill="#EAE4D8" stroke="#1C232B" stroke-width="1.6" stroke-linejoin="round"/>
       <path d="M41 96 Q50 100 59 96" stroke="#1C232B" stroke-width="0.9" opacity="0.4"/>
-      
-    
+
+
   </g>
   <text x="184" y="360" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" letter-spacing="1.5" fill="#5A636E">PRESENT STATE (MARBLE)</text>
   <!-- Center Scale Bar -->
@@ -31,7 +31,7 @@
       <path d="M45 30 C45 22 55 22 55 30 L55 52 L67 60 L64 70 L58 69 L57 154 C57 159 43 159 43 154 L42 69 L36 70 L33 60 L45 52 Z" fill="#EAE4D8" stroke="#1C232B" stroke-width="1.6" stroke-linejoin="round"/>
       <path d="M41 96 Q50 100 59 96" stroke="#1C232B" stroke-width="0.9" opacity="0.4"/>
       <line x1="43" y1="38" x2="57" y2="38" stroke="#B85A43" stroke-width="1.8" stroke-dasharray="2 2"/>
-    
+
   </g>
   <text x="457" y="360" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" letter-spacing="1.5" fill="#B85A43">PIGMENT HYPOTHESIS</text>
   <!-- Footer Caption -->
