@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Cycladic Figurines Atlas weathered white marble head favicon">
+  <defs>
+    <!-- Head & neck clip paths -->
+    <clipPath id="fHeadClip">
+      <path d="M50 7.6 C61 7.6 70 9.4 73.5 12 C75.5 13.6 75.9 17.8 75.5 23.6 C74.7 36.6 72 51.6 67.2 62.2 C63 71.2 56.8 76 50 76 C43.2 76 37 71.2 32.8 62.2 C28 51.6 25.3 36.6 24.5 23.6 C24.1 17.8 24.5 13.6 26.5 12 C30 9.4 39 7.6 50 7.6 Z"/>
+    </clipPath>
+    <clipPath id="fNeckClip">
+      <path d="M35.8 66 L64.2 66 C64.8 74 65.6 82.8 66.8 90.2 Q50 94.4 33.2 90.2 C34.4 82.8 35.2 74 35.8 66 Z"/>
+    </clipPath>
+
+    <!-- Head Parian marble shading tuned for small favicon sizes -->
+    <linearGradient id="fHeadMarble" x1="16%" y1="6%" x2="88%" y2="88%">
+      <stop offset="0%" stop-color="#FCFBF7"/>
+      <stop offset="32%" stop-color="#EFE9DE"/>
+      <stop offset="68%" stop-color="#D4CBB9"/>
+      <stop offset="100%" stop-color="#BCB2A0"/>
+    </linearGradient>
+
+    <linearGradient id="fMarbleLight" x1="10%" y1="12%" x2="54%" y2="66%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="60%" stop-color="#F7F3EB" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#E2DACB" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="fNeckMarble" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E9E2D5"/>
+      <stop offset="38%" stop-color="#D3C9B7"/>
+      <stop offset="100%" stop-color="#AFA593"/>
+    </linearGradient>
+
+    <linearGradient id="fNoseLit" x1="15%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#F5F0E7" stop-opacity="0.2"/>
+      <stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#F7F3EB"/>
+    </linearGradient>
+
+    <linearGradient id="fNoseRight" x1="0%" y1="0%" x2="100%" y2="90%">
+      <stop offset="0%" stop-color="#CBC1B3"/>
+      <stop offset="100%" stop-color="#A49989"/>
+    </linearGradient>
+
+    <linearGradient id="fNoseCast" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#756D61" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#756D61" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Soft organic eroded pit shading -->
+    <radialGradient id="fPitSoft" cx="34%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#756C5F" stop-opacity="0.82"/>
+      <stop offset="52%" stop-color="#9A9081" stop-opacity="0.56"/>
+      <stop offset="86%" stop-color="#C5BCAE" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#D8D0C2" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="fPitDeep" cx="32%" cy="30%" r="66%">
+      <stop offset="0%" stop-color="#5E564B" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#8A8072" stop-opacity="0.6"/>
+      <stop offset="86%" stop-color="#BEB5A7" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#D6CEC0" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="fMottleWarm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#B7AA98" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#CFC5B5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Unframed head-only favicon filling y ≈ 3 to y ≈ 97 -->
+  <g transform="translate(50 50) scale(1.11) translate(-50 -50)">
+    <!-- Cylindrical neck pedestal with organic stone pit -->
+    <g clip-path="url(#fNeckClip)">
+      <rect x="30" y="64" width="40" height="32" fill="url(#fNeckMarble)"/>
+      <ellipse cx="59" cy="83" rx="9" ry="6" fill="url(#fMottleWarm)"/>
+      <path d="M55.6 80 C55.8 78.8 57.6 78.3 59.1 79 C60.4 79.7 60.1 81.3 58.6 81.8 C57 82.2 55.4 81.2 55.6 80 Z" fill="url(#fPitDeep)"/>
+      <path d="M56.9 81.6 C58 81.9 59.3 81.5 59.8 80.7" fill="none" stroke="#FFFFFF" stroke-width="0.52" stroke-linecap="round" opacity="0.6"/>
+      <path
+        d="M36 66.8 C39.1 75.5 44.3 80.4 50 80.4 C55.7 80.4 60.9 75.5 64 66.8 C60.7 72.4 55.5 75.8 50 75.8 C44.5 75.8 39.3 72.4 36 66.8 Z"
+        fill="#4B4A48"
+        opacity="0.82"
+      />
+    </g>
+    <path
+      d="M35.8 66 L64.2 66 C64.8 74 65.6 82.8 66.8 90.2 Q50 94.4 33.2 90.2 C34.4 82.8 35.2 74 35.8 66 Z"
+      fill="none"
+      stroke="#1C232B"
+      stroke-width="2.2"
+      stroke-linejoin="round"
+    />
+
+    <!-- Main head silhouette with streamlined organic weathered texture -->
+    <g clip-path="url(#fHeadClip)">
+      <path
+        d="M50 7.6 C61 7.6 70 9.4 73.5 12 C75.5 13.6 75.9 17.8 75.5 23.6 C74.7 36.6 72 51.6 67.2 62.2 C63 71.2 56.8 76 50 76 C43.2 76 37 71.2 32.8 62.2 C28 51.6 25.3 36.6 24.5 23.6 C24.1 17.8 24.5 13.6 26.5 12 C30 9.4 39 7.6 50 7.6 Z"
+        fill="url(#fHeadMarble)"
+      />
+      <path
+        d="M50 7.6 C39 7.6 30 9.4 26.5 12 C24.5 13.6 24.1 17.8 24.5 23.6 C25.3 36.6 28 51.6 32.8 62.2 C35.5 68 39 72.2 43.3 74.5 C41.5 62 41.8 43 46.5 18.6 C47.3 14.2 48.5 10.3 50 7.6 Z"
+        fill="url(#fMarbleLight)"
+      />
+
+      <!-- Subtle stone mottling -->
+      <ellipse cx="62" cy="18" rx="11" ry="8" fill="url(#fMottleWarm)"/>
+      <ellipse cx="34" cy="46" rx="9" ry="12" fill="url(#fMottleWarm)"/>
+      <ellipse cx="65" cy="48" rx="11" ry="13" fill="url(#fMottleWarm)"/>
+
+      <!-- Soft shadow cast by raised nose onto right cheek -->
+      <path
+        d="M52.5 20.5 C54.4 31.5 55.9 43.2 56.8 54.4 L63 55 C60.8 42.2 58.1 29.8 54.6 21.2 Z"
+        fill="url(#fNoseCast)"
+      />
+
+      <!-- Sculpted wedge nose: lit left/front plane -->
+      <path
+        d="M46.9 18.6 Q50 17.4 51.2 18.8 L51 53.8 Q47.2 53.8 43.4 54.4 C44.2 43.4 45.4 30.8 46.9 18.6 Z"
+        fill="url(#fNoseLit)"
+      />
+
+      <!-- Sculpted wedge nose: right bevel plane -->
+      <path
+        d="M51.2 18.8 Q52.4 18.2 53.1 19.4 C54.8 30.8 56 43.4 56.8 54.4 Q53.8 53.8 51 53.8 Z"
+        fill="url(#fNoseRight)"
+      />
+
+      <!-- Uninterrupted bright nose crest line -->
+      <path
+        d="M51 22.8 L50.8 52.8"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="1"
+        stroke-linecap="round"
+        opacity="0.9"
+      />
+
+      <!-- Crisp underside cast shadow beneath the flat nose base -->
+      <path
+        d="M43.2 54.4 Q50 53.2 57 54.4 L53.7 58.4 Q50 59.3 46.6 58.4 Z"
+        fill="#2E3238"
+      />
+
+      <!-- Soft organic eroded stone pits (kept bold & sparse so 32px reads weathered and 16px stays clean) -->
+      <g>
+        <!-- Upper-right brow pit -->
+        <path d="M57.2 15.2 C57.3 13.8 59.5 13.2 61.3 14 C62.7 14.7 62.5 16.7 60.8 17.3 C59 17.8 57.1 16.6 57.2 15.2 Z" fill="url(#fPitDeep)"/>
+        <path d="M58.5 17.1 C59.8 17.5 61.4 17 62 16" fill="none" stroke="#FFFFFF" stroke-width="0.55" stroke-linecap="round" opacity="0.68"/>
+
+        <!-- Left cheek pit -->
+        <path d="M31.2 26.2 C31.4 25 33.2 24.5 34.5 25.2 C35.6 25.9 35.3 27.4 33.9 27.8 C32.5 28.2 31 27.3 31.2 26.2 Z" fill="url(#fPitSoft)" opacity="0.86"/>
+        <path d="M32.4 27.6 C33.4 27.9 34.6 27.5 35 26.7" fill="none" stroke="#FFFFFF" stroke-width="0.45" stroke-linecap="round" opacity="0.65"/>
+
+        <!-- Right cheek pit -->
+        <path d="M62 35.2 C62.2 33.8 64.2 33.2 65.8 34 C67.1 34.8 66.8 36.6 65.1 37.2 C63.5 37.7 61.8 36.6 62 35.2 Z" fill="url(#fPitDeep)" opacity="0.9"/>
+        <path d="M63.3 37 C64.5 37.4 66 36.9 66.5 35.9" fill="none" stroke="#FFFFFF" stroke-width="0.52" stroke-linecap="round" opacity="0.64"/>
+
+        <!-- Lower-right jaw pit -->
+        <path d="M59.8 61.4 C60 60 61.9 59.4 63.4 60.2 C64.6 60.9 64.3 62.7 62.7 63.3 C61.2 63.8 59.6 62.7 59.8 61.4 Z" fill="url(#fPitDeep)" opacity="0.92"/>
+        <path d="M61 63.1 C62.1 63.5 63.5 63 64 62" fill="none" stroke="#FFFFFF" stroke-width="0.5" stroke-linecap="round" opacity="0.62"/>
+
+        <!-- Lower-left cheek pit -->
+        <path d="M36.6 59.3 C36.8 58.2 38.4 57.8 39.6 58.5 C40.5 59.1 40.3 60.4 38.9 60.8 C37.6 61.1 36.4 60.3 36.6 59.3 Z" fill="url(#fPitSoft)" opacity="0.88"/>
+      </g>
+    </g>
+
+    <!-- Crisp outer head contour -->
+    <path
+      d="M50 7.6 C61 7.6 70 9.4 73.5 12 C75.5 13.6 75.9 17.8 75.5 23.6 C74.7 36.6 72 51.6 67.2 62.2 C63 71.2 56.8 76 50 76 C43.2 76 37 71.2 32.8 62.2 C28 51.6 25.3 36.6 24.5 23.6 C24.1 17.8 24.5 13.6 26.5 12 C30 9.4 39 7.6 50 7.6 Z"
+      fill="none"
+      stroke="#1C232B"
+      stroke-width="2.2"
+      stroke-linejoin="round"
+    />
+  </g>
+</svg>
