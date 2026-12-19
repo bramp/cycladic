@@ -1,0 +1,98 @@
+{
+  "mapViewBox": "0 0 520 360",
+  "mapNote": "Schematic positioning of key Early Cycladic islands and archaeological sites. Select any island pin or card to highlight its role and jump directly to linked figurine types.",
+  "islands": [
+    {
+      "id": "syros",
+      "name": "Syros",
+      "subtitle": "Chalandriani & Kastri",
+      "mapX": 182,
+      "mapY": 106,
+      "radius": 18,
+      "periodProminence": "EC II & Kastri Transition (c. 2700–2200 BCE)",
+      "geology": "Local white/grey Cycladic marble & schist",
+      "keySites": ["Chalandriani cemetery", "Kastri hilltop settlement"],
+      "summary": "Namesake island of the EC II Keros-Syros culture. The vast cemetery at Chalandriani produced compact, bold-shouldered late canonical figurines, while nearby Kastri anchors the fortified late-third-millennium transition horizon.",
+      "linkedFigurineIds": ["spedos", "chalandriani"]
+    },
+    {
+      "id": "paros",
+      "name": "Paros",
+      "subtitle": "Plastiras & Translucent Marble",
+      "mapX": 236,
+      "mapY": 198,
+      "radius": 20,
+      "periodProminence": "Late Neolithic – EC III",
+      "geology": "Celebrated fine-grained translucent Parian marble (lychnites)",
+      "keySites": ["Plastiras cemetery", "Saliagos (Paros–Antiparos strait)"],
+      "summary": "Renowned since prehistory for luminous white marble quarries. Saliagos illuminates Late Neolithic island life, and the Plastiras cemetery gives its name to EC I’s naturalistic marble figurines with carved ears and separated legs.",
+      "linkedFigurineIds": ["neolithic-precursors", "violin", "plastiras", "kapsala", "spedos", "phylakopi"]
+    },
+    {
+      "id": "naxos",
+      "name": "Naxos",
+      "subtitle": "Grotta, Louros & Spedos",
+      "mapX": 308,
+      "mapY": 184,
+      "radius": 26,
+      "periodProminence": "EC I – EC II (c. 3200–2300 BCE)",
+      "geology": "Abundant white marble & Naxian emery (essential for carving/polishing)",
+      "keySites": ["Grotta", "Louros grave", "Spedos cemetery"],
+      "summary": "Largest of the Cyclades and rich in both marble and abrasive emery stone used to shape and polish figurines. Naxos anchors the entire typological spine from Grotta-Pelos violin figures through transitional Louros to monumental Spedos FAFs.",
+      "linkedFigurineIds": ["violin", "louros", "kapsala", "spedos"]
+    },
+    {
+      "id": "keros",
+      "name": "Keros",
+      "subtitle": "Kavos Special Deposits",
+      "mapX": 344,
+      "mapY": 236,
+      "radius": 13,
+      "periodProminence": "EC II Peak Ritual Center (c. 2600–2300 BCE)",
+      "geology": "Marble imports verified from multiple neighboring Cycladic islands",
+      "keySites": ["Kavos Special Deposits (North & South)", "Dhaskalio islet"],
+      "summary": "An extraordinary pan-Cycladic ritual sanctuary where islanders deposited hundreds of deliberately broken marble figurines, vessels, and rare seated musicians sourced across the central Aegean.",
+      "linkedFigurineIds": ["spedos", "harpist", "flutist"]
+    },
+    {
+      "id": "amorgos",
+      "name": "Amorgos",
+      "subtitle": "Kapsala & Dokathismata",
+      "mapX": 424,
+      "mapY": 266,
+      "radius": 24,
+      "periodProminence": "EC I – EC II",
+      "geology": "Fine-grained white marble & eastern Aegean sea routes",
+      "keySites": ["Kapsala", "Dokathismata", "Kastela / Kapros"],
+      "summary": "Eastern sentinel of the Cyclades along trade routes toward the Dodecanese and Anatolia. Type-site for both the rounded early-canonical Kapsala variety and the razor-thin angular Dokathismata FAFs—and provenance of several near-life-size Spedos works.",
+      "linkedFigurineIds": ["violin", "kapsala", "spedos", "dokathismata"]
+    },
+    {
+      "id": "melos",
+      "name": "Melos",
+      "subtitle": "Pelos Cemetery & Obsidian",
+      "mapX": 102,
+      "mapY": 274,
+      "radius": 21,
+      "periodProminence": "EC I & EC III",
+      "geology": "Volcanic obsidian quarries & local white stone",
+      "keySites": ["Pelos cemetery", "Sta Nychia & Demenegaki obsidian beds"],
+      "summary": "Economic powerhouse of the Early Aegean thanks to prized black obsidian blades traded across Greece. Its Pelos cemetery co-names the earliest Early Cycladic culture (Grotta-Pelos) and its classic violin-shaped schematic idols.",
+      "linkedFigurineIds": ["violin", "phylakopi"]
+    },
+    {
+      "id": "phylakopi",
+      "name": "Phylakopi",
+      "subtitle": "Coastal Site on Melos (EC III)",
+      "mapX": 124,
+      "mapY": 258,
+      "radius": 9,
+      "isSubsite": true,
+      "periodProminence": "EC III (c. 2300–2000 BCE)",
+      "geology": "Coastal volcanic tufa & imported marble",
+      "keySites": ["Phylakopi I settlement & sanctuary horizon"],
+      "summary": "Major northeastern coastal settlement on Melos giving its name to the closing Early Cycladic III culture. Marks the transition from canonical marble figurine workshops to late schematic forms, nucleated towns, and painted pottery traditions.",
+      "linkedFigurineIds": ["phylakopi", "ayia-irini"]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "title": "Afterlives / Inspired By",
+  "disclaimer": "Non-Archaeological Reception Wing — Everything in this gallery post-dates Early Cycladic III (2000 BCE) by nearly four millennia. These modernist affinities, contemporary critiques, and living Aegean designs are artistic responses and visual cousins—not part of the archaeological taxonomy.",
+  "categories": [
+    { "id": "all", "label": "All Works" },
+    { "id": "modernist-affinity", "label": "Modernist Affinity" },
+    { "id": "contemporary-critique", "label": "Contemporary/Critique" },
+    { "id": "fashion-living-aegean", "label": "Fashion & Living Aegean Art" }
+  ],
+  "items": [
+    {
+      "id": "brancusi",
+      "artist": "Constantin Brâncuși",
+      "works": "Sleeping Muse I (1909–1910), The Beginning of the World (c. 1920), Bird series (1923–1947)",
+      "category": "modernist-affinity",
+      "categoryLabel": "Modernist Affinity",
+      "year": "1909–1947",
+      "medium": "Bronze, polished marble, plaster",
+      "summary": "Reduces the human head and form to pure, luminous ovoid geometry—strikingly echoing the silent tilt and distilled planes of Early Cycladic marble idols.",
+      "note": "Formal cousin; reflects early-20th-century modernist convergence with ancient Mediterranean abstraction.",
+      "relatedFigurineIds": ["spedos", "kapsala"]
+    },
+    {
+      "id": "modigliani",
+      "artist": "Amedeo Modigliani",
+      "works": "Woman's Head (1912) & limestone sculptural heads",
+      "category": "modernist-affinity",
+      "categoryLabel": "Modernist Affinity",
+      "year": "1911–1920",
+      "medium": "Limestone, oil on canvas",
+      "summary": "Elongated columnar necks, simplified planar noses, and serene mask-like faces recall the linear poise of Cycladic marble heads alongside African and Khmer sculpture.",
+      "note": "Classic textbook dialogue between Paris modernism and Aegean antiquity.",
+      "relatedFigurineIds": ["dokathismata", "plastiras"]
+    },
+    {
+      "id": "picasso",
+      "artist": "Pablo Picasso",
+      "works": "On the Beach (1937) & MCA 'Picasso and Antiquity' dialogue",
+      "category": "modernist-affinity",
+      "categoryLabel": "Modernist Affinity",
+      "year": "1937",
+      "medium": "Oil on canvas, ceramic & sculpture",
+      "summary": "Paired directly beside prehistoric marble figures in Museum of Cycladic Art exhibitions highlighting shared linear clarity, radical proportion, and mythic Mediterranean form.",
+      "note": "Documented curatorial dialogue at the Museum of Cycladic Art, Athens.",
+      "relatedFigurineIds": ["violin", "spedos"]
+    },
+    {
+      "id": "moore-arp-archipenko",
+      "artist": "Henry Moore, Jean/Hans Arp & Alexander Archipenko",
+      "works": "Family Group (Moore, 1945), Torso-Profile (Arp, 1958), standing figures",
+      "category": "modernist-affinity",
+      "categoryLabel": "Modernist Affinity",
+      "year": "1914–1958",
+      "medium": "Bronze, marble, carved wood",
+      "summary": "Biomorphic abstraction, smooth negative-space openings, and standing monolithic silhouettes resonate strongly with both Cycladic FAFs and special-form musicians.",
+      "note": "Caveat: exact provenance chains linking these artists to specific Cycladic pieces are not always documented.",
+      "relatedFigurineIds": ["harpist", "louros"]
+    },
+    {
+      "id": "ai-weiwei",
+      "artist": "Ai Weiwei",
+      "works": "Standing Figure (2016) — Museum of Cycladic Art, Athens",
+      "category": "contemporary-critique",
+      "categoryLabel": "Contemporary/Critique",
+      "year": "2016",
+      "medium": "Life-sized carved marble",
+      "summary": "Exhibited in Athens with outstretched arms beside prehistoric Cycladic sculpture, the monumental marble figure interrogates cultural authority, preservation, and how antiquity is valued and framed.",
+      "note": "Institutional critique bridging Bronze Age craft and contemporary political art.",
+      "relatedFigurineIds": ["spedos", "phylakopi"]
+    },
+    {
+      "id": "in-conversation",
+      "artist": "Museum 'In Conversation' Exhibitions",
+      "works": "Contemporary dialogues beside prehistoric galleries",
+      "category": "contemporary-critique",
+      "categoryLabel": "Contemporary/Critique",
+      "year": "Ongoing",
+      "medium": "Curatorial installations & mixed media",
+      "summary": "Institutions place Cycladic works alongside contemporary sculpture to surface shared minimalism while raising ethical debates around unprovenanced collecting, mid-century looting, and restitution.",
+      "note": "Explicitly foregrounds the distinction between archaeological context and art-market reception.",
+      "relatedFigurineIds": ["dokathismata", "chalandriani"]
+    },
+    {
+      "id": "xanthi-ioannidou",
+      "artist": "Xanthi Ioannidou",
+      "works": "Cycladicians in Aegean blue & vivid figure canvases",
+      "category": "fashion-living-aegean",
+      "categoryLabel": "Fashion & Living Aegean Art",
+      "year": "Contemporary",
+      "medium": "Acrylic & mixed media on canvas",
+      "summary": "Greek painter reimagining stark Cycladic silhouettes inside luminous Aegean blues, warm ochres, and chromatic surfaces that playfully invert the museum 'bare white marble' myth.",
+      "note": "Living Aegean painting tradition; non-archaeological.",
+      "relatedFigurineIds": ["spedos", "violin"]
+    },
+    {
+      "id": "cycladic-forms-fashion",
+      "artist": "MCA 'Cycladic Forms' Fashion Project",
+      "works": "Zeus + Dione, Apostolos Mitropoulos, Angelos Bratis, Deux Hommes, Di Gaia, Ergon, Danai Sakellari",
+      "category": "fashion-living-aegean",
+      "categoryLabel": "Fashion & Living Aegean Art",
+      "year": "Contemporary",
+      "medium": "Garments, textiles & accessories",
+      "summary": "Museum of Cycladic Art collaborations translating folded-arm geometry, draped linen folds, sharp shoulder lines, and mineral island palettes into contemporary Greek fashion.",
+      "note": "Non-archaeological design collaboration inspired by Bronze Age geometry.",
+      "relatedFigurineIds": ["dokathismata", "chalandriani"]
+    },
+    {
+      "id": "studio-painters-ceramics",
+      "artist": "Contemporary Studios, Ceramics & Editorial Design",
+      "works": "Studio painters (e.g. Lillyanna Walker, Grigorios Paidis), Aegean ceramicists, risograph prints & decor",
+      "category": "fashion-living-aegean",
+      "categoryLabel": "Fashion & Living Aegean Art",
+      "year": "Contemporary",
+      "medium": "Ceramics, painting, jewelry & graphic illustration",
+      "summary": "Across online galleries (Saatchi Art, Singulart) and island studios on Naxos, Paros, and Athens, 'Cycladic' serves as shorthand for matte-white organic minimal silhouettes—occasionally appearing as set dressing in film museum scenes.",
+      "note": "Loose contemporary inspiration; distinct from archaeological chronology.",
+      "relatedFigurineIds": ["violin", "kapsala"]
+    }
+  ],
+  "discoveryQueries": [
+    "Cycladic silhouette",
+    "Cycladic ceramics",
+    "Aegean brutalism",
+    "lyre idol illustration",
+    "kykladiko eidolio"
+  ],
+  "discoveryPlatforms": [
+    "Behance",
+    "Dribbble",
+    "Athens / Naxos / Paros ceramicists (Instagram & TikTok)",
+    "Indie zine & risograph print shops"
+  ],
+  "sources": [
+    {
+      "label": "Museum of Cycladic Art — From Cycladic culture to modern art",
+      "url": "https://cycladic.gr/en/essay/apo-ton-kykladiko-politis-mo-sti-moderna-techni/"
+    },
+    {
+      "label": "Artsy — How Cycladic Sculpture Influenced Modern Art, from Brancusi to Modigliani",
+      "url": "https://www.artsy.net/article/artsy-editorial-5-000-year-old-sculptures-shockingly-modern-art"
+    },
+    {
+      "label": "IDSVA — Cycladic Figurines: In Conversation with Contemporary Art",
+      "url": "https://www.idsva.edu/articles/cycladic-figurines-in-conversation-with-contemporary-art"
+    },
+    {
+      "label": "Mario Naves — Picasso and Antiquity: Line and Clay (MCA)",
+      "url": "https://mnaves.wordpress.com/2019/10/01/picasso-and-antiquity-line-and-clay-the-museum-of-cycladic-art-athens-greece/"
+    }
+  ]
+}

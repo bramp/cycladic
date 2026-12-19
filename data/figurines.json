@@ -1,0 +1,927 @@
+{
+  "meta": {
+    "title": "Cycladic Figurines: An Evolutionary Atlas",
+    "shortTitle": "Cycladic Figurines",
+    "subtitle": "Evolutionary Atlas",
+    "span": "Aegean Bronze Age · c. 3200–2000 BCE",
+    "heroDescription": "Over twelve centuries across the marble islands of the Aegean, artisans transformed flat, schematic silhouettes into the iconic Folded-Arm Figurines (FAFs) before the tradition eased into post-canonical abstraction. Explore the unified lineage below—hover to trace ancestry, click any sculpture to inspect media, 3D studies, and mineral pigments, or pin two generations to compare side by side.",
+    "paletteNote": "Warm Parian marble off-white (#F7F5F0), Aegean slate (#1C232B), cinnabar ochre (#B85A43), and azurite blue (#2C5E7A)."
+  },
+  "periods": [
+    {
+      "id": "neolithic",
+      "eyebrow": "Prologue · c. 4500–3200 BCE",
+      "title": "Late Neolithic Foundations",
+      "shortLabel": "Neolithic",
+      "style": "origins-root",
+      "accent": "slate",
+      "narrative": "Before the classic Early Bronze Age sequence takes shape, islanders were already carving simple stone and marble figures that set early precedents for minimal human representation. Less standardized than later Cycladic works, these precursors frame the shift from raw stone modification toward island-wide marble traditions.",
+      "footerLeft": "Dominant Form: Pre-Cycladic Stone & Marble",
+      "footerRight": "1 Root Node",
+      "jumpLabel": "Origins",
+      "nodeIds": ["neolithic-precursors"]
+    },
+    {
+      "id": "ec1",
+      "eyebrow": "Phase I · c. 3200–2700/2800 BCE",
+      "title": "Grotta-Pelos Culture",
+      "shortLabel": "EC I",
+      "style": "standard",
+      "accent": "cinnabar",
+      "narrative": "Named after key Cycladic burial sites, EC I is defined by a split between stark abstraction and early experimentation with anatomy. Schematic violin-shaped figurines reduce the body to a waisted silhouette, while naturalistic Plastiras-type figures introduce modeled proportions and Louros-type pieces act as pre-canonical bridges toward the next era.",
+      "footerLeft": "Dominant Form: Schematic & Pre-canonical",
+      "footerRight": "3 Nodes",
+      "jumpLabel": "Jump to EC I (3200 BCE)",
+      "nodeIds": ["violin", "plastiras", "louros"]
+    },
+    {
+      "id": "ec2",
+      "eyebrow": "Phase II · c. 2800/2700–2300 BCE",
+      "title": "Keros-Syros Culture",
+      "shortLabel": "EC II",
+      "style": "canonical-with-branch",
+      "accent": "azurite",
+      "narrative": "The canonical golden age of Cycladic sculpture, marked by expanded Aegean trade networks and the dominance of Folded-Arm Figurines (FAFs)—slender, elongated female forms with tilted heads, prominent noses, and arms folded left over right. Sub-varieties trace an arc from Kapsala and scale-spanning Spedos pieces to sharper Dokathismata and Chalandriani expressions, alongside rare seated musicians and clear evidence of mineral pigments.",
+      "footerLeft": "Dominant Form: Canonical FAF & Musicians",
+      "footerRight": "6 Nodes",
+      "jumpLabel": "Jump to EC II (Canonical)",
+      "nodeIds": ["kapsala", "spedos", "dokathismata", "chalandriani", "harpist", "flutist"]
+    },
+    {
+      "id": "kastri",
+      "eyebrow": "Transitional Horizon · c. 2400–2200 BCE (debated)",
+      "title": "Kastri / Lefkandi I Transition",
+      "shortLabel": "Kastri",
+      "style": "transition-band",
+      "accent": "cinnabar",
+      "narrative": "Depending on the scholar or museum chronology, the late third millennium includes a transitional Kastri/Lefkandi I horizon reflecting shifting Aegean contacts, Anatolian-linked metalworking currents, and newly fortified hilltop settlements. Rather than a single headline figurine canon, this zone marks the cultural friction during which the high-craft marble tradition began losing momentum and fragmenting.",
+      "footerLeft": "Status: Debated Chronological Overlap",
+      "footerRight": "Transition Zone",
+      "jumpLabel": "Kastri",
+      "nodeIds": [],
+      "highlights": [
+        "Fortified hilltop sites such as Kastri on Syros signal changing Aegean defense and trade patterns.",
+        "New pottery shapes and tin-bronze metallurgy spread across the eastern and central Aegean.",
+        "Canonical marble sculpting fragments toward smaller, bolder late varieties before returning to schematic forms."
+      ]
+    },
+    {
+      "id": "ec3",
+      "eyebrow": "Phase III · c. 2300–2000 BCE",
+      "title": "Phylakopi I Culture",
+      "shortLabel": "EC III",
+      "style": "decline",
+      "accent": "cinnabar",
+      "narrative": "In the final Early Cycladic phase, monumental marble carving recedes and schematic conventions return—seen in Phylakopi I and Ayia Irini types—before the tradition largely fades out around the end of the third millennium BCE. 3D scan coverage is notably thinner here, paired with archival 2D plates and post-canonical context notes.",
+      "footerLeft": "Dominant Form: Post-canonical Schematic",
+      "footerRight": "2 Nodes",
+      "jumpLabel": "Jump to EC III (Decline)",
+      "nodeIds": ["phylakopi", "ayia-irini"],
+      "horizonNote": {
+        "eyebrow": "c. 2000 BCE Horizon",
+        "text": "Marble figurine carving gives way to Middle Bronze Age painted pottery, urban coastal settlements, and rising Minoan cultural influence across the southern Aegean."
+      }
+    }
+  ],
+  "figurines": [
+    {
+      "id": "neolithic-precursors",
+      "name": "Neolithic Precursors",
+      "subtitle": "Pre-Cycladic Stone & Marble",
+      "periodId": "neolithic",
+      "period": "Late Neolithic (c. 4500–3200 BCE)",
+      "dates": "c. 4500–3200 BCE",
+      "parentIds": [],
+      "children": ["violin", "plastiras"],
+      "isSpecial": false,
+      "layoutSlot": "neolithic-precursors",
+      "typicalHeightCm": 10,
+      "heightCmRange": [5, 22],
+      "heightRange": "5–22 cm",
+      "findspot": "Saliagos (Paros–Antiparos), Cycladic caves & settlements",
+      "islandIds": ["paros"],
+      "material": "Local Marble & Worked Stone",
+      "headShape": "Unstandardized ovoid or simple pinch",
+      "arms": "Minimal stubs or folded close to torso",
+      "posture": "Seated, steatopygous, or simple standing stone",
+      "abstraction": "High (Pre-canonical variety)",
+      "evolutionNotes": "Before island-wide marble canons emerged in EC I, Late Neolithic islanders carved diverse stone and marble figures establishing the earliest Aegean precedents for minimal human representation.",
+      "traits": [
+        "Wide variation with no single standardized canon",
+        "Early experiments in abstracting torso and head from white marble",
+        "Links Saliagos-phase settlements to the Grotta-Pelos tradition",
+        "Treated as an origins prologue rather than a single sculptural school"
+      ],
+      "pigmentNote": "No systematic EC II pigment canon attested; occasional raw ochre staining",
+      "provenanceTier": "placeholder/2D-only",
+      "license": "Archival Reference / 2D Plate",
+      "polycount": "N/A (No verified public .glb)",
+      "verified": false,
+      "verificationLabel": "2D Reference Only",
+      "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
+      "viewerUrl": null,
+      "downloadUrl": null,
+      "archiveNotes": "Represented via procedural study and local archival plate. Add a CC-licensed Late Neolithic Cycladic scan to assets/models/ to enable <model-viewer>.",
+      "media": [
+        {
+          "type": "procedural",
+          "label": "Interactive 3D Study",
+          "caption": "Procedural marble volume study; drag to rotate and toggle mineral pigment notes."
+        },
+        {
+          "type": "image",
+          "label": "2D Archival Plate",
+          "url": "./assets/img/plates/neolithic-precursors.svg",
+          "license": "CC-BY 4.0 (Atlas Plate)",
+          "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
+          "verified": true,
+          "caption": "Schematic reference plate documenting Late Neolithic pre-canonical marble origins."
+        }
+      ]
+    },
+    {
+      "id": "violin",
+      "name": "Violin-Shaped",
+      "subtitle": "Schematic (Pelos Type)",
+      "periodId": "ec1",
+      "period": "EC I (Grotta-Pelos, c. 3200–2800 BCE)",
+      "dates": "c. 3200–2800 BCE",
+      "parentIds": ["neolithic-precursors"],
+      "children": ["louros"],
+      "isSpecial": false,
+      "layoutSlot": "violin",
+      "typicalHeightCm": 12,
+      "heightCmRange": [8, 20],
+      "heightRange": "8–20 cm",
+      "findspot": "Melos (Pelos), Naxos, Paros, Amorgos",
+      "islandIds": ["melos", "naxos", "paros", "amorgos"],
+      "material": "White Parian / Naxian Marble",
+      "headShape": "Tall vertical stalk, no facial features",
+      "arms": "Absent / merged rounded shoulder stumps",
+      "posture": "Flat plank-like, supine",
+      "abstraction": "Very High (Pure geometry)",
+      "evolutionNotes": "Early Cycladic I schematic works—most famously the violin-shaped figurines—reduce the human body to a highly abstracted, waisted silhouette with minimal anatomical carving. Gender is often indeterminate across the group, though rare examples preserve breasts, arms beneath them, or an incised pubic triangle.",
+      "traits": [
+        "Flat, pebble-thin profile with no separated legs",
+        "Waisted silhouette with rounded shoulder stumps",
+        "Featureless elongated head-stalk",
+        "Rarely incised with necklace lines, breasts, or pubic triangle"
+      ],
+      "pigmentNote": "Subtle ochre neck collar and waist line hypothesis",
+      "provenanceTier": "museum-direct",
+      "license": "Verify on Sketchfab listing",
+      "polycount": "~25k–50k tris (target decimated)",
+      "verified": true,
+      "verificationLabel": "Museum Archive Lead",
+      "sourceUrl": "https://sketchfab.com/cycladic_museum",
+      "viewerUrl": "https://sketchfab.com/cycladic_museum",
+      "downloadUrl": null,
+      "archiveNotes": "Anchor for EC I branch. Listed on Museum of Cycladic Art Sketchfab profile as 'Violin-shaped figurine'; verify embed vs. download permissions on listing.",
+      "media": [
+        {
+          "type": "procedural",
+          "label": "Interactive 3D Study",
+          "caption": "Procedural marble volume study; drag to rotate and inspect incised waisted silhouette."
+        },
+        {
+          "type": "iframe",
+          "label": "Museum 3D Archive",
+          "url": "https://sketchfab.com/cycladic_museum",
+          "embeddable": false,
+          "license": "Verify on listing",
+          "sourceUrl": "https://sketchfab.com/cycladic_museum",
+          "verified": true,
+          "caption": "Sketchfab — cycladic_museum ('Violin-shaped figurine'). External archive link shown because profile pages block iframe embedding."
+        },
+        {
+          "type": "image",
+          "label": "2D Archival Plate",
+          "url": "./assets/img/plates/violin.svg",
+          "license": "CC-BY 4.0 (Atlas Plate)",
+          "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
+          "verified": true,
+          "caption": "Archival silhouette & cinnabar collar annotation for EC I Pelos violin-shaped type."
+        }
+      ]
+    },
+    {
+      "id": "plastiras",
+      "name": "Plastiras",
+      "subtitle": "Naturalistic Type",
+      "periodId": "ec1",
+      "period": "EC I (Grotta-Pelos, c. 3100–2800 BCE)",
+      "dates": "c. 3100–2800 BCE",
+      "parentIds": ["neolithic-precursors"],
+      "children": ["louros"],
+      "isSpecial": false,
+      "layoutSlot": "plastiras",
+      "typicalHeightCm": 20,
+      "heightCmRange": [12, 30],
+      "heightRange": "12–30 cm",
+      "findspot": "Paros (Plastiras cemetery)",
+      "islandIds": ["paros"],
+      "material": "Coarse-grained Cycladic Marble",
+      "headShape": "Ovoid with carved ears, nose & inlaid eyes",
+      "arms": "Bent at elbows, fingertips meet on abdomen",
+      "posture": "Separated legs, pointed non-standing feet",
+      "abstraction": "Low–Moderate (Naturalistic)",
+      "evolutionNotes": "Named after a cemetery on Paros, Plastiras figurines stand apart from the minimalist norm through exaggerated, more naturalistic modeling. They feature an ovoid head with carved facial details (including ears), an elongated neck approaching a third of total height, separately carved legs prone to breakage, and pointed feet.",
+      "traits": [
+        "Ovoid head with carved ears, nose, and occasional inlaid eyes",
+        "Elongated neck reaching up to one-third of total height",
+        "Separately carved legs prone to ancient breakage",
+        "Pointed feet preventing free-standing balance"
+      ],
+      "pigmentNote": "Cinnabar cheek/brow accents and azurite hairband hypothesis",
+      "provenanceTier": "museum-direct",
+      "license": "Verify on Sketchfab listing",
+      "polycount": "~40k–80k tris (target decimated)",
+      "verified": true,
+      "verificationLabel": "Museum Archive Lead",
+      "sourceUrl": "https://sketchfab.com/cycladic_museum",
+      "viewerUrl": "https://sketchfab.com/cycladic_museum",
+      "downloadUrl": null,
+      "archiveNotes": "Listed on Museum of Cycladic Art Sketchfab profile as 'Female figurine of the Plastiras type'. Check embed vs. download permission before adding a direct .glb.",
+      "media": [
+        {
+          "type": "procedural",
+          "label": "Interactive 3D Study",
+          "caption": "Procedural volume study highlighting Plastiras ovoid head, long neck, and modeled torso."
+        },
+        {
+          "type": "iframe",
+          "label": "Museum 3D Archive",
+          "url": "https://sketchfab.com/cycladic_museum",
+          "embeddable": false,
+          "license": "Verify on listing",
+          "sourceUrl": "https://sketchfab.com/cycladic_museum",
+          "verified": true,
+          "caption": "Sketchfab — cycladic_museum ('Female figurine of the Plastiras type')."
+        },
+        {
+          "type": "image",
+          "label": "2D Archival Plate",
+          "url": "./assets/img/plates/plastiras.svg",
+          "license": "CC-BY 4.0 (Atlas Plate)",
+          "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
+          "verified": true,
+          "caption": "Archival orthographic plate showing elongated neck and separated legs."
+        }
+      ]
+    },
+    {
+      "id": "louros",
+      "name": "Louros",
+      "subtitle": "Pre-Canonical / Transitional",
+      "periodId": "ec1",
+      "period": "EC I–II Transition (c. 2800–2700 BCE)",
+      "dates": "c. 2800–2700 BCE",
+      "parentIds": ["violin", "plastiras"],
+      "children": ["kapsala", "harpist"],
+      "isSpecial": false,
+      "layoutSlot": "louros",
+      "typicalHeightCm": 22,
+      "heightCmRange": [15, 26],
+      "heightRange": "15–26 cm",
+      "findspot": "Naxos (Louros grave)",
+      "islandIds": ["naxos"],
+      "material": "Fine-grained White Marble",
+      "headShape": "Featureless ovoid, long neck, slight tilt",
+      "arms": "Short horizontal wing-like stumps",
+      "posture": "Legs separated only to knees or mid-calves",
+      "abstraction": "Moderate (Transitional)",
+      "evolutionNotes": "Bridging schematic and naturalistic traditions in the EC I–II transition, Louros figures usually have featureless faces, long necks, and broad shoulders that can extend past the hips. Their legs are carefully shaped but separated only down to around the knees or mid-calves, often with a carved pubic triangle and occasional headgear or belts.",
+      "traits": [
+        "Featureless ovoid face (originally painted with mineral pigments)",
+        "Broad shoulders extending past the hips with stub arms",
+        "Legs shaped carefully, separated only to knees or mid-calves",
+        "Occasional carved pubic triangle, headgear, or belt attributes"
+      ],
+      "pigmentNote": "Painted azurite eyes and cinnabar brow stripe hypothesis",
+      "provenanceTier": "placeholder/2D-only",
+      "license": "2D Plate / Placeholder",
+      "polycount": "N/A (Thin 3D coverage)",
+      "verified": false,
+      "verificationLabel": "Thin 3D Coverage",
+      "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
+      "viewerUrl": null,
+      "downloadUrl": null,
+      "archiveNotes": "Blueprint notes thin public 3D scan coverage for Louros figurines; relies on procedural marble study and 2D archival plate until a verified CC scan is located.",
+      "media": [
+        {
+          "type": "procedural",
+          "label": "Interactive 3D Study",
+          "caption": "Procedural study illustrating broad transitional shoulders bridging EC I and EC II."
+        },
+        {
+          "type": "image",
+          "label": "2D Archival Plate",
+          "url": "./assets/img/plates/louros.svg",
+          "license": "CC-BY 4.0 (Atlas Plate)",
+          "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
+          "verified": true,
+          "caption": "Archival plate showing pre-canonical shoulder span and mid-calf leg separation."
+        }
+      ]
+    },
+    {
+      "id": "kapsala",
+      "name": "Kapsala",
+      "subtitle": "Early Canonical FAF",
+      "periodId": "ec2",
+      "period": "EC II (Keros-Syros, c. 2700–2600 BCE)",
+      "dates": "c. 2700–2600 BCE",
+      "parentIds": ["louros"],
+      "children": ["spedos"],
+      "isSpecial": false,
+      "layoutSlot": "kapsala",
+      "typicalHeightCm": 28,
+      "heightCmRange": [18, 42],
+      "heightRange": "18–42 cm",
+      "findspot": "Amorgos (Kapsala), Naxos, Paros",
+      "islandIds": ["amorgos", "naxos", "paros"],
+      "material": "Translucent Parian Marble",
+      "headShape": "Rounded lyre-shape tilting gently back",
+      "arms": "Canonical folded (left over right)",
+      "posture": "Slender, rounded contours, pointed toes",
+      "abstraction": "Moderate–High (Rounded canon)",
+      "evolutionNotes": "The earliest variety of the iconic Folded-Arm Figurines (FAFs). Kapsala preserves soft, rounded sculptural contours while establishing the enduring left-over-right folded arm convention and gently tilted head.",
+      "traits": [
+        "Early canonical rounded three-dimensional contours",
+        "First folded-arm convention (commonly left over right)",
+        "Delicate hips typically lacking an incised pubic triangle",
+        "Gently angled, downward-pointing feet"
+      ],
+      "pigmentNote": "Red ochre brow stripe and azurite hairline band hypothesis",
+      "provenanceTier": "verified-cc-scan",
+      "license": "Verify per item (@nebulousflynn collection)",
+      "polycount": "~50k–90k tris (target decimated)",
+      "verified": true,
+      "verificationLabel": "Collection Lead",
+      "sourceUrl": "https://sketchfab.com/nebulousflynn/collections/cycladic-4bcdc0be8d0a4e53a8f6ef778abdeef0",
+      "viewerUrl": "https://sketchfab.com/nebulousflynn/collections/cycladic-4bcdc0be8d0a4e53a8f6ef778abdeef0",
+      "downloadUrl": null,
+      "archiveNotes": "Cross-listed in Thomas Flynn's 927-model cultural heritage Cycladic collection on Sketchfab ('Female figure arms folded, Cyclades, 2700-2400BC'). Verify exact license per item before redistributing.",
+      "media": [
+        {
+          "type": "procedural",
+          "label": "Interactive 3D Study",
+          "caption": "Procedural study of early canonical rounded FAF planes."
+        },
+        {
+          "type": "iframe",
+          "label": "Sketchfab Collection",
+          "url": "https://sketchfab.com/nebulousflynn/collections/cycladic-4bcdc0be8d0a4e53a8f6ef778abdeef0",
+          "embeddable": false,
+          "license": "Verify per item",
+          "sourceUrl": "https://sketchfab.com/nebulousflynn/collections/cycladic-4bcdc0be8d0a4e53a8f6ef778abdeef0",
+          "verified": true,
+          "caption": "Thomas Flynn's Cycladic cultural-heritage collection lead on Sketchfab."
+        },
+        {
+          "type": "image",
+          "label": "2D Archival Plate",
+          "url": "./assets/img/plates/kapsala.svg",
+          "license": "CC-BY 4.0 (Atlas Plate)",
+          "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
+          "verified": true,
+          "caption": "Archival plate highlighting Kapsala rounded contours and folded arms."
+        }
+      ]
+    },
+    {
+      "id": "spedos",
+      "name": "Spedos",
+      "subtitle": "Classic Canonical FAF",
+      "periodId": "ec2",
+      "period": "EC II (Keros-Syros, c. 2600–2400 BCE)",
+      "dates": "c. 2600–2400 BCE",
+      "parentIds": ["kapsala"],
+      "children": ["dokathismata"],
+      "isSpecial": false,
+      "layoutSlot": "spedos",
+      "typicalHeightCm": 45,
+      "heightCmRange": [15, 150],
+      "heightRange": "15–150 cm",
+      "findspot": "Naxos (Spedos), Paros, Keros, Syros, Amorgos",
+      "islandIds": ["naxos", "paros", "keros", "syros", "amorgos"],
+      "material": "High-grade Parian / Naxian Marble",
+      "headShape": "Classic lyre-shape, tilted back with nose ridge",
+      "arms": "Tightly folded left over right",
+      "posture": "Scale-spanning symmetry, deep leg cleft",
+      "abstraction": "High (Balanced geometry)",
+      "evolutionNotes": "The most widespread and celebrated Cycladic figurine variety, spanning from miniature works (c. 15 cm) to near life-size monumental sculptures (up to 150 cm). Spedos figures combine harmonious curved planes with strong archaeological evidence for painted mineral pigment decoration.",
+      "traits": [
+        "Most widespread, scale-spanning canonical variety (15–150 cm)",
+        "Classic lyre-shaped tilted head with prominent nose ridge",
+        "Deep cleft dividing legs with angled, pointed toes",
+        "Strongest public 3D photogrammetry and Objects 360° coverage"
+      ],
+      "pigmentNote": "Cinnabar eye/cheek dots, necklace motif & azurite haircap",
+      "provenanceTier": "museum-direct",
+      "license": "Museum 360° / Verify on Sketchfab",
+      "polycount": "~60k–120k tris (target decimated)",
+      "verified": true,
+      "verificationLabel": "Museum Archive Lead",
+      "sourceUrl": "https://sketchfab.com/cycladic_museum",
+      "viewerUrl": "https://cycladic.gr/en/experience-category/objects360-en/",
+      "downloadUrl": null,
+      "archiveNotes": "Two Spedos listings appear on the Museum of Cycladic Art Sketchfab profile ('Female Figurine Of The Spedos Variety'), plus MCA Objects 360° Archive. Ideal candidate for a future self-hosted Draco .glb.",
+      "media": [
+        {
+          "type": "procedural",
+          "label": "Interactive 3D Study",
+          "caption": "Procedural study of canonical Spedos proportions; toggle pigment to preview cinnabar & azurite."
+        },
+        {
+          "type": "iframe",
+          "label": "Museum 360° Archive",
+          "url": "https://cycladic.gr/en/experience-category/objects360-en/",
+          "embeddable": false,
+          "license": "Embed / Archive Only",
+          "sourceUrl": "https://cycladic.gr/en/experience-category/objects360-en/",
+          "verified": true,
+          "caption": "Museum of Cycladic Art Objects 360° Archive & Sketchfab cycladic_museum Spedos entries."
+        },
+        {
+          "type": "image",
+          "label": "Pigment Reconstruction Plate",
+          "url": "./assets/img/plates/spedos.svg",
+          "license": "CC-BY 4.0 (Atlas Plate)",
+          "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
+          "verified": true,
+          "caption": "Cinnabar ochre & azurite reconstruction hypothesis for classic Spedos canon."
+        }
+      ]
+    },
+    {
+      "id": "dokathismata",
+      "name": "Dokathismata",
+      "subtitle": "Refined Angular FAF",
+      "periodId": "ec2",
+      "period": "EC II (Keros-Syros, c. 2400–2300 BCE)",
+      "dates": "c. 2400–2300 BCE",
+      "parentIds": ["spedos"],
+      "children": ["chalandriani"],
+      "isSpecial": false,
+      "layoutSlot": "dokathismata",
+      "typicalHeightCm": 36,
+      "heightCmRange": [20, 50],
+      "heightRange": "20–50 cm",
+      "findspot": "Amorgos (Dokathismata)",
+      "islandIds": ["amorgos"],
+      "material": "Fine Cycladic Marble",
+      "headShape": "Triangular, flat-topped, tilted back",
+      "arms": "Tightly folded with sharp angular elbows",
+      "posture": "Thin elongated profile, broad angular shoulders",
+      "abstraction": "Very High (Angular planes)",
+      "evolutionNotes": "Refined, elongated, and markedly more angular than Spedos, Dokathismata figurines sharpen the canon into crisp geometric planes with a razor-thin profile and broad, tapering shoulders.",
+      "traits": [
+        "Strikingly thin, refined side profile",
+        "Sharp triangular head with crisp nose ridge",
+        "Broad angular shoulders tapering steadily to ankles",
+        "High-visibility museum scan entry on Sketchfab"
+      ],
+      "pigmentNote": "Azurite headband & chevron motifs with cinnabar brow line",
+      "provenanceTier": "museum-direct",
+      "license": "Verify on Sketchfab listing",
+      "polycount": "~45k–85k tris (target decimated)",
+      "verified": true,
+      "verificationLabel": "Museum Archive Lead",
+      "sourceUrl": "https://sketchfab.com/cycladic_museum",
+      "viewerUrl": "https://sketchfab.com/cycladic_museum",
+      "downloadUrl": null,
+      "archiveNotes": "High-visibility listing on Museum of Cycladic Art Sketchfab profile ('Female figurine of the Dokathismata variety').",
+      "media": [
+        {
+          "type": "procedural",
+          "label": "Interactive 3D Study",
+          "caption": "Procedural study emphasizing Dokathismata's thin angular profile and triangular head."
+        },
+        {
+          "type": "iframe",
+          "label": "Museum 3D Archive",
+          "url": "https://sketchfab.com/cycladic_museum",
+          "embeddable": false,
+          "license": "Verify on listing",
+          "sourceUrl": "https://sketchfab.com/cycladic_museum",
+          "verified": true,
+          "caption": "Sketchfab — cycladic_museum ('Female figurine of the Dokathismata variety')."
+        },
+        {
+          "type": "image",
+          "label": "2D Archival Plate",
+          "url": "./assets/img/plates/dokathismata.svg",
+          "license": "CC-BY 4.0 (Atlas Plate)",
+          "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
+          "verified": true,
+          "caption": "Archival plate highlighting angular shoulder span and crisp incised contours."
+        }
+      ]
+    },
+    {
+      "id": "chalandriani",
+      "name": "Chalandriani",
+      "subtitle": "Late Canonical Bold FAF",
+      "periodId": "ec2",
+      "period": "EC II–III Transition (c. 2300–2200 BCE)",
+      "dates": "c. 2300–2200 BCE",
+      "parentIds": ["dokathismata"],
+      "children": ["phylakopi", "ayia-irini"],
+      "isSpecial": false,
+      "layoutSlot": "chalandriani",
+      "typicalHeightCm": 18,
+      "heightCmRange": [12, 25],
+      "heightRange": "12–25 cm",
+      "findspot": "Syros (Chalandriani cemetery)",
+      "islandIds": ["syros"],
+      "material": "Local Cycladic Marble",
+      "headShape": "Triangular, shorter neck, tilted back",
+      "arms": "Short folded arms, occasionally reversed",
+      "posture": "Compact, angular/bold shoulders, truncated legs",
+      "abstraction": "High (Squared-off late canon)",
+      "evolutionNotes": "Marking the late canonical edge adjacent to the Kastri transition, Chalandriani figurines compress tall Spedos proportions into bold, angular shoulders, flat chests, and shorter sturdy legs—occasionally reversing the arm-folding order.",
+      "traits": [
+        "Marked by angular, bold squared-off shoulders",
+        "Compact proportions with truncated lower legs",
+        "Occasional reversal of the left-over-right arm convention",
+        "Final canonical variety before the EC III return to abstraction"
+      ],
+      "pigmentNote": "Linear red ochre bands across shoulders & brow",
+      "provenanceTier": "placeholder/2D-only",
+      "license": "2D Plate / Placeholder",
+      "polycount": "N/A (Thin 3D coverage)",
+      "verified": false,
+      "verificationLabel": "Thin 3D Coverage",
+      "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
+      "viewerUrl": null,
+      "downloadUrl": null,
+      "archiveNotes": "Blueprint notes thinner public 3D availability for Chalandriani; paired with procedural marble study and archival 2D plate.",
+      "media": [
+        {
+          "type": "procedural",
+          "label": "Interactive 3D Study",
+          "caption": "Procedural study showing bold squared shoulders and compact late-canonical torso."
+        },
+        {
+          "type": "image",
+          "label": "2D Archival Plate",
+          "url": "./assets/img/plates/chalandriani.svg",
+          "license": "CC-BY 4.0 (Atlas Plate)",
+          "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
+          "verified": true,
+          "caption": "Archival plate documenting Chalandriani shoulder geometry across the Kastri horizon."
+        }
+      ]
+    },
+    {
+      "id": "harpist",
+      "name": "Seated Harpist",
+      "subtitle": "Special Form · Musician",
+      "periodId": "ec2",
+      "period": "EC II (Special Forms, c. 2600–2400 BCE)",
+      "dates": "c. 2600–2400 BCE",
+      "parentIds": ["louros"],
+      "children": [],
+      "isSpecial": true,
+      "layoutSlot": "harpist",
+      "typicalHeightCm": 29,
+      "heightCmRange": [22, 35],
+      "heightRange": "22–35 cm",
+      "findspot": "Keros (Special Deposit), Cyclades",
+      "islandIds": ["keros"],
+      "material": "Parian Marble",
+      "headShape": "Tilted steeply upward as if singing",
+      "arms": "Extended forward cradling a triangular harp",
+      "posture": "Seated 3D figure on high-backed stool",
+      "abstraction": "Moderate (Narrative 3D)",
+      "evolutionNotes": "Breaking the standard front-facing folded-arm stance, seated harpists are carved in true three-dimensional negative space—among the earliest extant representations of musicians in the Aegean.",
+      "traits": [
+        "Carved from a single marble block with open negative space",
+        "Seated on a four-legged, high-backed chair or stool",
+        "Head tilted steeply back as if singing during ritual performance",
+        "Sketchfab lead: 'Sitzender Harfenspieler' & 'Seated figurine'"
+      ],
+      "pigmentNote": "Ochre lines outlining harp frame and azurite haircap hypothesis",
+      "provenanceTier": "verified-cc-scan",
+      "license": "Verify on Sketchfab listing",
+      "polycount": "~70k–130k tris (target decimated)",
+      "verified": false,
+      "verificationLabel": "Tag Lead · Verify",
+      "sourceUrl": "https://sketchfab.com/tags/cycladic",
+      "viewerUrl": "https://sketchfab.com/tags/cycladic",
+      "downloadUrl": null,
+      "archiveNotes": "Blueprint leads: 'Sitzender Harfenspieler' (German title, Sketchfab cycladic tag) and 'Seated figurine' (cycladic_museum). Confirm exact owner, phase, and license before embedding.",
+      "media": [
+        {
+          "type": "procedural",
+          "label": "Interactive 3D Study",
+          "caption": "Procedural study of seated narrative volume; drag to inspect side profile."
+        },
+        {
+          "type": "iframe",
+          "label": "Sketchfab Tag Lead",
+          "url": "https://sketchfab.com/tags/cycladic",
+          "embeddable": false,
+          "license": "Verify on listing",
+          "sourceUrl": "https://sketchfab.com/tags/cycladic",
+          "verified": false,
+          "caption": "Sketchfab cycladic tag hub lead ('Sitzender Harfenspieler' / 'Seated figurine')."
+        },
+        {
+          "type": "image",
+          "label": "2D Archival Plate",
+          "url": "./assets/img/plates/harpist.svg",
+          "license": "CC-BY 4.0 (Atlas Plate)",
+          "sourceUrl": "https://resources.metmuseum.org/resources/metpublications/pdf/Male_Figure_in_Early_Cycladic_Sculpture_The_Metropolitan_Museum_Journal_v_15_1980.pdf",
+          "verified": true,
+          "caption": "Archival profile plate illustrating stool, singing head tilt, and harp negative space."
+        }
+      ]
+    },
+    {
+      "id": "flutist",
+      "name": "Double-Flute Player",
+      "subtitle": "Special Form · Musician & Hunter",
+      "periodId": "ec2",
+      "period": "EC II (Special Forms, c. 2600–2400 BCE)",
+      "dates": "c. 2600–2400 BCE",
+      "parentIds": ["louros"],
+      "children": [],
+      "isSpecial": true,
+      "layoutSlot": "flutist",
+      "typicalHeightCm": 22,
+      "heightCmRange": [18, 28],
+      "heightRange": "18–28 cm",
+      "findspot": "Keros (Special Deposit)",
+      "islandIds": ["keros"],
+      "material": "Parian Marble",
+      "headShape": "Upright head tilted back toward twin pipes",
+      "arms": "Raised symmetrically holding double flute (aulos)",
+      "posture": "Standing male figure, separated legs",
+      "abstraction": "Moderate (Occupational / Narrative)",
+      "evolutionNotes": "Alongside the seated harpists, rare standing male special forms depict double-flute (pipe) players and occasional armed hunter or warrior figures—broadening the EC II repertoire beyond standing female FAFs.",
+      "traits": [
+        "Rare standing male musician holding twin pipes to the mouth",
+        "Fully separated legs and symmetrical raised arms",
+        "Paired in museum discourse with armed/hunter narrative types",
+        "Referenced in Met Museum Journal v. 15 (1980) male figure study"
+      ],
+      "pigmentNote": "Subtle cinnabar accents along pipe ridges and hairband",
+      "provenanceTier": "verified-cc-scan",
+      "license": "Verify on Sketchfab listing",
+      "polycount": "~55k–110k tris (target decimated)",
+      "verified": false,
+      "verificationLabel": "Tag Lead · Verify",
+      "sourceUrl": "https://sketchfab.com/tags/cycladic",
+      "viewerUrl": "https://sketchfab.com/tags/cycladic",
+      "downloadUrl": null,
+      "archiveNotes": "Blueprint leads: 'Cycladic male figure playing the double flute' (Sketchfab cycladic tag) and 'Figurine of a hunter or warrior' (cycladic_museum). Verify exact attribution and downloadability.",
+      "media": [
+        {
+          "type": "procedural",
+          "label": "Interactive 3D Study",
+          "caption": "Procedural study of standing male musician silhouette and raised arms."
+        },
+        {
+          "type": "iframe",
+          "label": "Sketchfab Tag Lead",
+          "url": "https://sketchfab.com/tags/cycladic",
+          "embeddable": false,
+          "license": "Verify on listing",
+          "sourceUrl": "https://sketchfab.com/tags/cycladic",
+          "verified": false,
+          "caption": "Sketchfab cycladic tag lead ('Cycladic male figure playing the double flute')."
+        },
+        {
+          "type": "image",
+          "label": "2D Archival Plate",
+          "url": "./assets/img/plates/flutist.svg",
+          "license": "CC-BY 4.0 (Atlas Plate)",
+          "sourceUrl": "https://resources.metmuseum.org/resources/metpublications/pdf/Male_Figure_in_Early_Cycladic_Sculpture_The_Metropolitan_Museum_Journal_v_15_1980.pdf",
+          "verified": true,
+          "caption": "Archival plate documenting twin-pipe double-flute posture and male sculptural canon."
+        }
+      ]
+    },
+    {
+      "id": "phylakopi",
+      "name": "Phylakopi I",
+      "subtitle": "Post-Canonical Schematic",
+      "periodId": "ec3",
+      "period": "EC III (Phylakopi I, c. 2300–2000 BCE)",
+      "dates": "c. 2300–2000 BCE",
+      "parentIds": ["chalandriani"],
+      "children": [],
+      "isSpecial": false,
+      "layoutSlot": "phylakopi",
+      "typicalHeightCm": 14,
+      "heightCmRange": [8, 18],
+      "heightRange": "8–18 cm",
+      "findspot": "Melos (Phylakopi), Paros",
+      "islandIds": ["phylakopi", "melos", "paros"],
+      "material": "Local White Marble / Tufa",
+      "headShape": "Simplified stub or flat disc",
+      "arms": "Short horizontal projections",
+      "posture": "Flat, schematic standing silhouette",
+      "abstraction": "Very High (Late schematic)",
+      "evolutionNotes": "In Early Cycladic III, monumental marble carving recedes and schematic conventions return in types such as Phylakopi I—simpler, portable forms marking the winding down of the marble-figurine tradition toward 2000 BCE.",
+      "traits": [
+        "Return to simplified schematic abstraction after EC II canon",
+        "Flat profile with short horizontal arm projections",
+        "Small portable scale suited to domestic or late ritual contexts",
+        "Thin 3D coverage—honestly paired with archival 2D plates"
+      ],
+      "pigmentNote": "Minimal ochre collar/brow markings",
+      "provenanceTier": "placeholder/2D-only",
+      "license": "2D Plate / Placeholder",
+      "polycount": "N/A (Thin 3D coverage)",
+      "verified": false,
+      "verificationLabel": "Post-Canonical 2D",
+      "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
+      "viewerUrl": null,
+      "downloadUrl": null,
+      "archiveNotes": "EC III post-canonical decline type with thin public 3D scan availability. Uses procedural volume study and local 2D archival plate.",
+      "media": [
+        {
+          "type": "procedural",
+          "label": "Interactive 3D Study",
+          "caption": "Procedural study reflecting the return to flat, late-schematic marble forms."
+        },
+        {
+          "type": "image",
+          "label": "2D Archival Plate",
+          "url": "./assets/img/plates/phylakopi.svg",
+          "license": "CC-BY 4.0 (Atlas Plate)",
+          "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
+          "verified": true,
+          "caption": "Archival plate for EC III Phylakopi I schematic figurine type."
+        }
+      ]
+    },
+    {
+      "id": "ayia-irini",
+      "name": "Ayia Irini",
+      "subtitle": "Late Schematic Variant",
+      "periodId": "ec3",
+      "period": "EC III (Phylakopi I, c. 2200–2000 BCE)",
+      "dates": "c. 2200–2000 BCE",
+      "parentIds": ["chalandriani"],
+      "children": [],
+      "isSpecial": false,
+      "layoutSlot": "ayia-irini",
+      "typicalHeightCm": 12,
+      "heightCmRange": [7, 16],
+      "heightRange": "7–16 cm",
+      "findspot": "Kea (Ayia Irini), Melos (Phylakopi)",
+      "islandIds": ["phylakopi"],
+      "material": "Local Marble & Soft Stone",
+      "headShape": "Minimal flat stub, featureless",
+      "arms": "Faint pinched shoulders, no forearms",
+      "posture": "Tapered flat pebble-like slab",
+      "abstraction": "Very High (Terminal schematic)",
+      "evolutionNotes": "Alongside Phylakopi I, the Ayia Irini type illustrates the terminal simplification of Early Cycladic schematic sculpture at the close of the third millennium BCE, before Aegean sculptural traditions pivoted toward Minoan terracotta and bronze.",
+      "traits": [
+        "Terminal EC III schematic silhouette with pinched shoulders",
+        "Echoes early Grotta-Pelos minimalism a millennium later",
+        "No modeled arms or facial relief",
+        "Thin 3D coverage—documented with local 2D archival plate"
+      ],
+      "pigmentNote": "Traces of red ochre wash rare/unconfirmed",
+      "provenanceTier": "placeholder/2D-only",
+      "license": "2D Plate / Placeholder",
+      "polycount": "N/A (Thin 3D coverage)",
+      "verified": false,
+      "verificationLabel": "Post-Canonical 2D",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Cycladic_art",
+      "viewerUrl": null,
+      "downloadUrl": null,
+      "archiveNotes": "Paired with procedural study and archival 2D plate due to limited public photogrammetry scans of Ayia Irini schematic examples.",
+      "media": [
+        {
+          "type": "procedural",
+          "label": "Interactive 3D Study",
+          "caption": "Procedural study of Ayia Irini flat schematic marble slab."
+        },
+        {
+          "type": "image",
+          "label": "2D Archival Plate",
+          "url": "./assets/img/plates/ayia-irini.svg",
+          "license": "CC-BY 4.0 (Atlas Plate)",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Cycladic_art",
+          "verified": true,
+          "caption": "Archival plate documenting the late EC III Ayia Irini schematic form."
+        }
+      ]
+    }
+  ],
+  "contextAndMeaning": {
+    "intro": "Archaeological interpretation separates documented physical evidence—cist graves, Keros ritual deposits, and microscopic mineral pigment traces—from open scholarly debates over identity, function, and display.",
+    "sections": [
+      {
+        "id": "burials",
+        "eyebrow": "Findspots & Practice",
+        "title": "Burial Contexts",
+        "body": "Most complete figurines with documented provenance come from Early Bronze Age cist graves dug into island hillsides (such as Plastiras on Paros, Spedos on Naxos, and Chalandriani on Syros). Because canonical FAFs have downward-pointing toes and cannot stand independently, many scholars note they were suited to lying supine beside the dead—or being held, cradled, or displayed horizontally—though some appear in settlements as well."
+      },
+      {
+        "id": "keros",
+        "eyebrow": "Pan-Cycladic Sanctuary",
+        "title": "Keros Special Deposits",
+        "body": "On the uninhabited island of Keros (opposite Dhaskalio), archaeologists uncovered massive Special Deposits containing hundreds of deliberately broken marble figurines, vessels, and musician fragments. Wear and marble sourcing show these pieces arrived already fragmented from multiple Cycladic islands—indicating Keros functioned as a regional ritual center where broken objects were ritually retired rather than casually discarded."
+      },
+      {
+        "id": "pigments",
+        "eyebrow": "Surface Science",
+        "title": "Original Mineral Pigment Evidence",
+        "body": "What reads to modern eyes as pure, stark white marble was originally painted. Raking light, UV imaging, and pigment spectroscopy reveal traces of cinnabar/red ochre (brows, vertical cheek stripes, dots, necklaces, and anatomical accents) and azurite blue (hair, diadems, and almond-shaped eyes), sometimes leaving raised 'paint ghosts' where covered marble weathered more slowly than exposed stone."
+      },
+      {
+        "id": "debate",
+        "eyebrow": "Open Questions",
+        "title": "Scholarly Debate & Looting Ethics",
+        "body": "No single interpretation is settled: figurines have been proposed as companions for the afterlife, divine or ancestral emblems, fertility/protective figures, or markers of household status and life-stage rites. Modern scholarship also emphasizes provenance transparency—decades of mid-20th-century illicit excavation stripped hundreds of sculptures of their archaeological context, which is why museum 3D archives maintain careful access and attribution boundaries."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Museum of Cycladic Art — The human form in Cycladic Art",
+        "url": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/"
+      },
+      {
+        "label": "Museum of Cycladic Art — The function and meaning of the Cycladic figurines",
+        "url": "https://cycladic.gr/en/essay/i-ermineia-ton-kykladikon-eidolion/"
+      },
+      {
+        "label": "Metropolitan Museum Journal v. 15 (1980) — Male Figure in Early Cycladic Sculpture",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Male_Figure_in_Early_Cycladic_Sculpture_The_Metropolitan_Museum_Journal_v_15_1980.pdf"
+      },
+      {
+        "label": "Wikipedia — Cycladic art",
+        "url": "https://en.wikipedia.org/wiki/Cycladic_art"
+      },
+      {
+        "label": "U3A Oliva — Cycladic Art (PDF)",
+        "url": "https://u3aoliva.org/wp-content/uploads/2020/04/Cycladic-and-Etruscan-Art.pdf"
+      }
+    ]
+  },
+  "archiveHubs": [
+    {
+      "label": "Museum of Cycladic Art (Sketchfab Profile)",
+      "url": "https://sketchfab.com/cycladic_museum",
+      "tier": "museum-direct",
+      "note": "Primary institutional 3D entries (Plastiras, Violin, Spedos, Dokathismata, Hunter/Warrior, Seated)."
+    },
+    {
+      "label": "Museum of Cycladic Art Objects 360° Archive",
+      "url": "https://cycladic.gr/en/experience-category/objects360-en/",
+      "tier": "museum-direct",
+      "note": "Public 360° viewer archive; iframe-locked on many museum domains."
+    },
+    {
+      "label": "Sketchfab Cycladic Tag Hub",
+      "url": "https://sketchfab.com/tags/cycladic",
+      "tier": "verified-cc-scan",
+      "note": "Discovery hub including seated harpist and double-flute musician leads."
+    },
+    {
+      "label": "Thomas Flynn’s Cycladic Collection (Sketchfab)",
+      "url": "https://sketchfab.com/nebulousflynn/collections/cycladic-4bcdc0be8d0a4e53a8f6ef778abdeef0",
+      "tier": "verified-cc-scan",
+      "note": "Part of a 927-model cultural-heritage collection; verify license per item."
+    },
+    {
+      "label": "Yeggi (Cross-site STL Aggregator)",
+      "url": "https://www.yeggi.com/q/cycladic+statue/",
+      "tier": "placeholder/2D-only",
+      "note": "Useful aggregator for print/reference STL discovery only."
+    }
+  ],
+  "printReferenceLeads": [
+    {
+      "name": "Cycladic Statue (thing:361394)",
+      "owner": "elgolem · Thingiverse",
+      "license": "CC BY-NC",
+      "tier": "Print / Reference Only",
+      "note": "Scan-derived STL (ant3dlab.com/scan.html); unconfirmed archaeological type.",
+      "url": "https://www.yeggi.com/q/cycladic+statue/"
+    },
+    {
+      "name": "Cycladic Head (thing:286952)",
+      "owner": "DaniSaez · Thingiverse",
+      "license": "CC BY-NC",
+      "tier": "Print / Reference Only",
+      "note": "3D scan (reprapbcn workflow); STL fragment.",
+      "url": "https://www.yeggi.com/q/cycladic+statue/"
+    },
+    {
+      "name": "Ancient cycladic head (thing:5453737)",
+      "owner": "akalomen76 · Thingiverse",
+      "license": "CC BY",
+      "tier": "Print / Reference Only",
+      "note": "Print-oriented stylized head STL (ancient_head.stl); unconfirmed type.",
+      "url": "https://www.yeggi.com/q/cycladic+statue/"
+    }
+  ]
+}
