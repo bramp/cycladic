@@ -1,77 +1,18 @@
-/* Context Drawer (<dialog>): Geography & Islands, Context & Meaning, Afterlives / Inspired By */
+/* On-page Atlas Context Sections: Geography & Islands, Context & Meaning, Afterlives / Inspired By */
 
 import { escapeHTML } from './data.js';
-import { closeTopLayer, wireDialog } from './dialog.js';
 
-export function initContextDrawer({
-  dialog,
+export function initContextSections({
+  islandsMount,
+  meaningMount,
+  afterlivesMount,
   atlas,
   islands,
   inspirations,
   figurineById,
   onSelectFigurine,
 }) {
-  const closeBtn = dialog.querySelector('#context-drawer-close');
-  const tablist = dialog.querySelector('#context-tablist');
-  const tabs = [...tablist.querySelectorAll('[role="tab"]')];
-  const panels = new Map([
-    ['islands', dialog.querySelector('#panel-islands')],
-    ['meaning', dialog.querySelector('#panel-meaning')],
-    ['inspirations', dialog.querySelector('#panel-inspirations')],
-  ]);
-
-  let activeTabKey = 'islands';
   let activeFilter = 'all';
-
-  wireDialog(dialog);
-  closeBtn.addEventListener('click', () => closeTopLayer(dialog));
-
-  function selectTab(key, { focusTab = false } = {}) {
-    if (!panels.has(key)) return;
-    activeTabKey = key;
-
-    tabs.forEach((tab) => {
-      const selected = tab.dataset.tabKey === key;
-      tab.setAttribute('aria-selected', String(selected));
-      tab.toggleAttribute('focusgroupstart', selected);
-      tab.tabIndex = selected ? 0 : -1;
-      if (selected) {
-        tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-        if (focusTab) tab.focus();
-      }
-    });
-
-    panels.forEach((panel, pKey) => {
-      const selected = pKey === key;
-      if (selected) {
-        panel.removeAttribute('hidden');
-        panel.setAttribute('tabindex', '0');
-      } else {
-        panel.hidden = 'until-found';
-        panel.removeAttribute('tabindex');
-      }
-    });
-  }
-
-  // Wire tab clicks, arrow keys, and find-in-page beforematch
-  tabs.forEach((tab, idx) => {
-    tab.addEventListener('click', () => selectTab(tab.dataset.tabKey));
-    tab.addEventListener('keydown', (e) => {
-      let nextIdx = -1;
-      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
-      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
-      else if (e.key === 'Home') nextIdx = 0;
-      else if (e.key === 'End') nextIdx = tabs.length - 1;
-      if (nextIdx >= 0) {
-        e.preventDefault();
-        selectTab(tabs[nextIdx].dataset.tabKey, { focusTab: true });
-      }
-    });
-  });
-
-  panels.forEach((panel, key) => {
-    panel.addEventListener('beforematch', () => selectTab(key));
-  });
 
   function renderFigurineChips(ids) {
     return (ids || [])
@@ -86,16 +27,14 @@ export function initContextDrawer({
   function bindFigurineChips(container) {
     container.querySelectorAll('[data-jump-figurine]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const id = btn.dataset.jumpFigurine;
-        closeTopLayer(dialog);
-        onSelectFigurine(id);
+        onSelectFigurine(btn.dataset.jumpFigurine);
       });
     });
   }
 
-  // --- Panel 1: Geography & Islands ---
-  function renderIslandsPanel() {
-    const inner = panels.get('islands').querySelector('.tabpanel-inner');
+  // --- Section 1: Geography & Islands ---
+  function renderIslandsSection() {
+    if (!islandsMount) return;
 
     const mapPins = islands.islands
       .map((isl) => {
@@ -127,24 +66,26 @@ export function initContextDrawer({
       )
       .join('');
 
-    inner.innerHTML = `
-      <div class="map-frame">
-        <svg viewBox="${escapeHTML(islands.mapViewBox || '0 0 520 360')}" class="islands-map-svg" role="img" aria-label="Schematic map of the Cycladic islands">
-          <g fill="none" stroke="rgba(44, 94, 122, 0.14)" stroke-width="1" stroke-dasharray="4 6">
-            <circle cx="290" cy="195" r="95" />
-            <circle cx="290" cy="195" r="158" />
-          </g>
-          <text x="18" y="26" font-family="Inter, system-ui, sans-serif" font-size="9.5" letter-spacing="2" fill="#2C5E7A" font-weight="600">AEGEAN SEA · CYCLADIC ARCHIPELAGO</text>
-          <line x1="124" y1="258" x2="102" y2="274" stroke="#B85A43" stroke-width="1" stroke-dasharray="2 2"/>
-          ${mapPins}
-        </svg>
-        <p class="map-note">${escapeHTML(islands.mapNote)}</p>
+    islandsMount.innerHTML = `
+      <div class="islands-layout">
+        <div class="map-frame islands-map-wrap">
+          <svg viewBox="${escapeHTML(islands.mapViewBox || '0 0 520 360')}" class="islands-map-svg" role="img" aria-label="Schematic map of the Cycladic islands">
+            <g fill="none" stroke="rgba(44, 94, 122, 0.14)" stroke-width="1" stroke-dasharray="4 6">
+              <circle cx="290" cy="195" r="95" />
+              <circle cx="290" cy="195" r="158" />
+            </g>
+            <text x="18" y="26" font-family="Inter, system-ui, sans-serif" font-size="9.5" letter-spacing="2" fill="#2C5E7A" font-weight="600">AEGEAN SEA · CYCLADIC ARCHIPELAGO</text>
+            <line x1="124" y1="258" x2="102" y2="274" stroke="#B85A43" stroke-width="1" stroke-dasharray="2 2"/>
+            ${mapPins}
+          </svg>
+          <p class="map-note">${escapeHTML(islands.mapNote)}</p>
+        </div>
+        <div class="cards-grid cards-grid--2 islands-cards">${cards}</div>
       </div>
-      <div class="cards-grid cards-grid--2">${cards}</div>
     `;
 
-    inner.querySelectorAll('[data-map-island]').forEach((pin) => {
-      const activate = () => highlightIsland(pin.dataset.mapIsland, { scroll: true });
+    islandsMount.querySelectorAll('[data-map-island]').forEach((pin) => {
+      const activate = () => focusIsland(pin.dataset.mapIsland);
       pin.addEventListener('click', activate);
       pin.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -154,26 +95,28 @@ export function initContextDrawer({
       });
     });
 
-    bindFigurineChips(inner);
+    bindFigurineChips(islandsMount);
   }
 
-  function highlightIsland(islandId, { scroll = false } = {}) {
-    const panel = panels.get('islands');
-    panel.querySelectorAll('[data-map-island]').forEach((pin) => {
+  function focusIsland(islandId) {
+    if (!islandsMount) return;
+    islandsMount.querySelectorAll('[data-map-island]').forEach((pin) => {
       pin.classList.toggle('is-active', pin.dataset.mapIsland === islandId);
     });
-    panel.querySelectorAll('[data-island-card]').forEach((card) => {
+    let targetCard = null;
+    islandsMount.querySelectorAll('[data-island-card]').forEach((card) => {
       const match = card.dataset.islandCard === islandId;
       card.classList.toggle('is-highlighted', match);
-      if (match && scroll) {
-        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+      if (match) targetCard = card;
     });
+    if (targetCard) {
+      targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   }
 
-  // --- Panel 2: Context & Meaning ---
-  function renderMeaningPanel() {
-    const inner = panels.get('meaning').querySelector('.tabpanel-inner');
+  // --- Section 2: Context & Meaning ---
+  function renderMeaningSection() {
+    if (!meaningMount) return;
     const cm = atlas.contextAndMeaning;
 
     const sectionCards = cm.sections
@@ -212,23 +155,29 @@ export function initContextDrawer({
       )
       .join('');
 
-    inner.innerHTML = `
-      <p class="drawer-notes">${escapeHTML(cm.intro)}</p>
-      <div class="cards-grid cards-grid--2">${sectionCards}</div>
-      <div>
-        <h3 class="section-heading">3D Print &amp; Reference-Only Leads (CC BY-NC / Unconfirmed)</h3>
-        <ul class="source-list">${printLeads}</ul>
-      </div>
-      <div>
-        <h3 class="section-heading">Archaeological &amp; Museum Sources</h3>
-        <ul class="source-list">${sources}</ul>
+    meaningMount.innerHTML = `
+      <div class="section-stack">
+        <p class="section-lead">${escapeHTML(cm.intro)}</p>
+        <div class="cards-grid cards-grid--2">${sectionCards}</div>
+        <div class="meaning-subgrid">
+          <div>
+            <h3 class="section-heading">3D Print &amp; Reference-Only Leads (CC BY-NC / Unconfirmed)</h3>
+            <ul class="source-list">${printLeads}</ul>
+          </div>
+          <div>
+            <h3 class="section-heading">Archaeological &amp; Museum Sources</h3>
+            <ul class="source-list">${sources}</ul>
+          </div>
+        </div>
       </div>
     `;
   }
 
-  // --- Panel 3: Afterlives / Inspired By ---
+  // --- Section 3: Afterlives / Inspired By ---
   function renderInspirationsGrid() {
-    const grid = panels.get('inspirations').querySelector('#inspirations-grid');
+    const grid = afterlivesMount?.querySelector('#inspirations-grid');
+    if (!grid) return;
+
     const items = activeFilter === 'all'
       ? inspirations.items
       : inspirations.items.filter((item) => item.category === activeFilter);
@@ -252,8 +201,8 @@ export function initContextDrawer({
     bindFigurineChips(grid);
   }
 
-  function renderInspirationsPanel() {
-    const inner = panels.get('inspirations').querySelector('.tabpanel-inner');
+  function renderAfterlivesSection() {
+    if (!afterlivesMount) return;
 
     const filters = inspirations.categories
       .map(
@@ -284,30 +233,34 @@ export function initContextDrawer({
       )
       .join('');
 
-    inner.innerHTML = `
-      <div class="disclaimer-banner" role="note">
-        <strong>Non-Archaeological Reception Wing</strong>
-        ${escapeHTML(inspirations.disclaimer)}
-      </div>
-      <div class="filter-row" role="group" aria-label="Filter inspirations by category">
-        ${filters}
-      </div>
-      <div id="inspirations-grid" class="cards-grid cards-grid--2"></div>
-      <div class="meta-card">
-        <h3 class="section-heading" style="margin:0;">Discovery Queries &amp; Platforms</h3>
-        <div class="query-pills">${queries}</div>
-        <p class="meta-note">Platforms: ${escapeHTML((inspirations.discoveryPlatforms || []).join(' · '))}</p>
-      </div>
-      <div>
-        <h3 class="section-heading">Reception &amp; Modern Art Sources</h3>
-        <ul class="source-list">${sources}</ul>
+    afterlivesMount.innerHTML = `
+      <div class="section-stack">
+        <div class="disclaimer-banner" role="note">
+          <strong>Non-Archaeological Reception Wing</strong>
+          ${escapeHTML(inspirations.disclaimer)}
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter inspirations by category">
+          ${filters}
+        </div>
+        <div id="inspirations-grid" class="cards-grid cards-grid--3"></div>
+        <div class="meaning-subgrid">
+          <div class="meta-card">
+            <h3 class="section-heading" style="margin:0;">Discovery Queries &amp; Platforms</h3>
+            <div class="query-pills">${queries}</div>
+            <p class="meta-note">Platforms: ${escapeHTML((inspirations.discoveryPlatforms || []).join(' · '))}</p>
+          </div>
+          <div>
+            <h3 class="section-heading">Reception &amp; Modern Art Sources</h3>
+            <ul class="source-list">${sources}</ul>
+          </div>
+        </div>
       </div>
     `;
 
-    inner.querySelectorAll('[data-filter-cat]').forEach((btn) => {
+    afterlivesMount.querySelectorAll('[data-filter-cat]').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeFilter = btn.dataset.filterCat;
-        inner.querySelectorAll('[data-filter-cat]').forEach((b) => {
+        afterlivesMount.querySelectorAll('[data-filter-cat]').forEach((b) => {
           b.setAttribute('aria-pressed', String(b.dataset.filterCat === activeFilter));
         });
         renderInspirationsGrid();
@@ -317,20 +270,9 @@ export function initContextDrawer({
     renderInspirationsGrid();
   }
 
-  renderIslandsPanel();
-  renderMeaningPanel();
-  renderInspirationsPanel();
+  renderIslandsSection();
+  renderMeaningSection();
+  renderAfterlivesSection();
 
-  return {
-    open(tabKey = 'islands', { islandId = null } = {}) {
-      selectTab(tabKey);
-      if (!dialog.open) {
-        dialog.showModal();
-      }
-      if (tabKey === 'islands' && islandId) {
-        requestAnimationFrame(() => highlightIsland(islandId, { scroll: true }));
-      }
-    },
-    getActiveTab: () => activeTabKey,
-  };
+  return { focusIsland };
 }

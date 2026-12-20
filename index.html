@@ -29,16 +29,17 @@
 <body>
 
   <!-- ========================================================= -->
-  <!-- TOP NAVIGATION BAR                                        -->
+  <!-- SHRINKING HERO HEADER & STICKY TITLE BANNER               -->
   <!-- ========================================================= -->
-  <header class="site-header">
+  <header id="site-header" class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <img src="./assets/img/cycladic-head.svg" alt="" width="28" height="28" />
+        <span class="brand-mark">
+          <img src="./assets/img/cycladic-head.svg" alt="Cycladic marble head" width="156" height="156" />
         </span>
         <span class="brand-text">
-          <span class="brand-title">Cycladic Figurines</span>
+          <span id="hero-span" class="brand-eyebrow">Aegean Bronze Age · c. 3200–2000 BCE</span>
+          <h1 class="brand-title">Cycladic Figurines<span class="brand-title-rest">: <em>An Evolutionary Atlas</em></span></h1>
           <span class="brand-sub">Evolutionary Atlas</span>
         </span>
       </a>
@@ -53,37 +54,21 @@
 
         <span class="nav-divider" aria-hidden="true"></span>
 
-        <div class="nav-group" aria-label="Context Drawers">
-          <button type="button" class="context-trigger" data-open-context="islands">
-            <span class="context-trigger-dot" aria-hidden="true"></span>
-            Geography &amp; Islands
-          </button>
-          <button type="button" class="context-trigger" data-open-context="meaning">
-            <span class="context-trigger-dot" aria-hidden="true"></span>
-            Context &amp; Meaning
-          </button>
-          <button type="button" class="context-trigger context-trigger--afterlives" data-open-context="inspirations">
-            <span class="context-trigger-dot" aria-hidden="true"></span>
-            Afterlives / Inspired By
-          </button>
+        <div class="nav-group" aria-label="Atlas Sections">
+          <a href="#section-islands" class="nav-link nav-link--section">Geography &amp; Islands</a>
+          <a href="#section-meaning" class="nav-link nav-link--section">Context &amp; Meaning</a>
+          <a href="#section-afterlives" class="nav-link nav-link--section nav-link--afterlives">Afterlives</a>
         </div>
       </nav>
     </div>
   </header>
 
   <!-- ========================================================= -->
-  <!-- HERO HEADER                                               -->
+  <!-- HERO INTRO & QUICK JUMP ACTIONS                           -->
   <!-- ========================================================= -->
-  <section id="top" class="hero">
+  <section id="top" class="hero-intro">
     <div class="container">
       <div class="hero-inner">
-        <div id="hero-span" class="eyebrow">
-          <span class="eyebrow-rule"></span>
-          Aegean Bronze Age · c. 3200–2000 BCE
-        </div>
-        <h1 class="hero-title">
-          Cycladic Figurines: <em>An Evolutionary Atlas</em>
-        </h1>
         <p id="hero-description" class="hero-copy">
           Over twelve centuries across the marble islands of the Aegean, artisans transformed flat, schematic silhouettes into the iconic Folded-Arm Figurines (FAFs) before the tradition eased into post-canonical abstraction. Explore the unified lineage below—hover to trace ancestry, click any sculpture to inspect media, 3D studies, and mineral pigments, or pin two generations to compare side by side.
         </p>
@@ -98,7 +83,7 @@
   </section>
 
   <!-- ========================================================= -->
-  <!-- UNIFIED CHRONOLOGICAL TREE CANVAS                         -->
+  <!-- UNIFIED CHRONOLOGICAL TREE CANVAS & ON-PAGE SECTIONS      -->
   <!-- ========================================================= -->
   <main class="container atlas-main">
     <div class="legend-strip">
@@ -130,6 +115,48 @@
     <div id="atlas-canvas" class="atlas-canvas" aria-live="polite">
       <svg id="lineage-svg" class="lineage-svg" aria-hidden="true"></svg>
     </div>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- Geography & Islands -->
+    <section id="section-islands" class="atlas-section" aria-labelledby="heading-islands">
+      <div class="atlas-section-header">
+        <div class="eyebrow">
+          <span class="eyebrow-rule"></span>
+          Aegean Archipelago
+        </div>
+        <h2 id="heading-islands" class="atlas-section-title">Geography &amp; Islands</h2>
+      </div>
+      <div id="islands-mount"></div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- Context & Meaning -->
+    <section id="section-meaning" class="atlas-section" aria-labelledby="heading-meaning">
+      <div class="atlas-section-header">
+        <div class="eyebrow">
+          <span class="eyebrow-rule"></span>
+          Archaeological Evidence &amp; Debate
+        </div>
+        <h2 id="heading-meaning" class="atlas-section-title">Context &amp; Meaning</h2>
+      </div>
+      <div id="meaning-mount"></div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- Afterlives / Inspired By -->
+    <section id="section-afterlives" class="atlas-section atlas-section--afterlives" aria-labelledby="heading-afterlives">
+      <div class="atlas-section-header">
+        <div class="eyebrow eyebrow--cinnabar">
+          <span class="eyebrow-rule"></span>
+          Post-EC III Reception · Non-Archaeological
+        </div>
+        <h2 id="heading-afterlives" class="atlas-section-title">Afterlives / Inspired By</h2>
+      </div>
+      <div id="afterlives-mount"></div>
+    </section>
   </main>
 
   <!-- ========================================================= -->
@@ -140,17 +167,11 @@
       <div class="footer-brand-wrap">
         <img class="footer-mark" src="./assets/img/cycladic-head.svg" alt="" width="18" height="18" aria-hidden="true" />
         <span class="footer-brand">Cycladic Figurines Atlas</span>
-        <span> · Static GitHub Pages edition loaded from <code>./data/*.json</code></span>
+        <span aria-hidden="true"> · </span>
+        <span>Copyright <a class="footer-link" href="https://bramp.net" rel="noopener noreferrer">bramp.net</a></span>
       </div>
-      <div class="footer-swatches">
-        <span class="swatch">
-          <span class="swatch-dot" style="background:#B85A43;" aria-hidden="true"></span>
-          Cinnabar Ochre
-        </span>
-        <span class="swatch">
-          <span class="swatch-dot" style="background:#2C5E7A;" aria-hidden="true"></span>
-          Azurite Blue
-        </span>
+      <div class="footer-citations">
+        <a class="footer-link" href="#section-meaning">Sources &amp; Citations</a>
       </div>
     </div>
   </footer>
@@ -300,49 +321,6 @@
           <tbody id="cmp-tbody"></tbody>
         </table>
       </div>
-    </div>
-  </dialog>
-
-  <!-- ========================================================= -->
-  <!-- CONTEXT DRAWER (<dialog>): Islands, Meaning, Afterlives   -->
-  <!-- ========================================================= -->
-  <dialog id="context-drawer" class="drawer-dialog drawer-dialog--wide" closedby="any" aria-labelledby="context-drawer-title">
-    <div class="dialog-header">
-      <div>
-        <div class="dialog-eyebrow dialog-eyebrow--azurite">Atlas Context Wings</div>
-        <h1 id="context-drawer-title" class="dialog-title">Geography, Meaning &amp; Afterlives</h1>
-      </div>
-      <div class="dialog-header-actions">
-        <button type="button" id="context-drawer-close" class="icon-btn" aria-label="Close context drawer">
-          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="context-tablist" class="tablist" role="tablist" aria-label="Context sections">
-      <button type="button" role="tab" class="tab-btn" id="tab-islands" data-tab-key="islands" aria-selected="true" tabindex="0">
-        Geography &amp; Islands
-      </button>
-      <button type="button" role="tab" class="tab-btn" id="tab-meaning" data-tab-key="meaning" aria-selected="false" tabindex="-1">
-        Context &amp; Meaning
-      </button>
-      <button type="button" role="tab" class="tab-btn" id="tab-inspirations" data-tab-key="inspirations" aria-selected="false" tabindex="-1">
-        Afterlives / Inspired By
-      </button>
-    </div>
-
-    <div class="dialog-body">
-      <section id="panel-islands" role="tabpanel" aria-labelledby="tab-islands" tabindex="0">
-        <div class="tabpanel-inner"></div>
-      </section>
-      <section id="panel-meaning" role="tabpanel" aria-labelledby="tab-meaning" hidden="until-found">
-        <div class="tabpanel-inner"></div>
-      </section>
-      <section id="panel-inspirations" role="tabpanel" aria-labelledby="tab-inspirations" hidden="until-found">
-        <div class="tabpanel-inner"></div>
-      </section>
     </div>
   </dialog>
 

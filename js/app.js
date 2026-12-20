@@ -2,11 +2,33 @@
 
 import { escapeHTML, loadAtlasData } from './data.js';
 import { initCompare } from './compare.js';
-import { initContextDrawer } from './context.js';
+import { initContextSections } from './context.js';
 import { initSpecimenDrawer } from './drawer.js';
 import { initTree } from './tree.js';
 
+function initShrinkingHeaderFallback() {
+  const header = document.getElementById('site-header');
+  if (!header) return;
+
+  const supportsScrollDriven =
+    window.CSS?.supports?.('(animation-timeline: scroll()) and (animation-range: 0% 100%)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (supportsScrollDriven || reducedMotion.matches) return;
+
+  const updateShrink = () => {
+    const dist = window.innerWidth < 768 ? 132 : 184;
+    const progress = Math.min(1, Math.max(0, window.scrollY / dist));
+    header.style.setProperty('--shrink', progress.toFixed(4));
+  };
+
+  window.addEventListener('scroll', updateShrink, { passive: true });
+  window.addEventListener('resize', updateShrink, { passive: true });
+  updateShrink();
+}
+
 async function bootstrap() {
+  initShrinkingHeaderFallback();
+
   const canvas = document.getElementById('atlas-canvas');
   let pigmentEnabled = false;
 
@@ -17,7 +39,7 @@ async function bootstrap() {
     const spanEl = document.getElementById('hero-span');
     const descEl = document.getElementById('hero-description');
     if (spanEl && atlas.meta?.span) {
-      spanEl.innerHTML = `<span class="eyebrow-rule"></span>${escapeHTML(atlas.meta.span)}`;
+      spanEl.textContent = atlas.meta.span;
     }
     if (descEl && atlas.meta?.heroDescription) {
       descEl.textContent = atlas.meta.heroDescription;
@@ -27,8 +49,10 @@ async function bootstrap() {
     let compare;
     let tree;
 
-    const contextDrawer = initContextDrawer({
-      dialog: document.getElementById('context-drawer'),
+    const contextSections = initContextSections({
+      islandsMount: document.getElementById('islands-mount'),
+      meaningMount: document.getElementById('meaning-mount'),
+      afterlivesMount: document.getElementById('afterlives-mount'),
       atlas,
       islands,
       inspirations,
@@ -60,7 +84,7 @@ async function bootstrap() {
       getPigment,
       setPigment,
       onStartCompare: (specimen) => compare.pin(specimen),
-      onOpenIsland: (islandId) => contextDrawer.open('islands', { islandId }),
+      onOpenIsland: (islandId) => contextSections.focusIsland(islandId),
     });
 
     tree = initTree({
@@ -75,13 +99,6 @@ async function bootstrap() {
           drawer.open(id);
         }
       },
-    });
-
-    // Wire header & footer context drawer triggers
-    document.querySelectorAll('[data-open-context]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        contextDrawer.open(btn.dataset.openContext);
-      });
     });
   } catch (err) {
     console.error('Failed to initialize Cycladic Figurines Atlas:', err);
