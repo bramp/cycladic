@@ -322,6 +322,45 @@ async function verifyUrl(cdp, url, label, port) {
       })(),
     })`);
 
+    // Hero shrinking Cycladic head check (expanded at y=0, mid-scroll at y=92, compact at y=350)
+    const measureHeader = async (scrollY) => {
+      await cdp.eval(`window.scrollTo({ top: ${scrollY}, behavior: 'instant' })`);
+      await sleep(250);
+      return cdp.eval(`(() => {
+        const header = document.getElementById('site-header');
+        const brand = document.querySelector('.brand');
+        const nav = document.querySelector('.header-nav');
+        const img = document.querySelector('.brand-mark img');
+        const b = brand.getBoundingClientRect();
+        const n = nav.getBoundingClientRect();
+        const overlaps = !(b.right <= n.left || b.left >= n.right || b.bottom <= n.top || b.top >= n.bottom);
+        return {
+          headerHeight: header ? Math.round(header.getBoundingClientRect().height) : 0,
+          headWidth: img ? Math.round(img.getBoundingClientRect().width) : 0,
+          overlaps,
+          brandRect: { left: Math.round(b.left), right: Math.round(b.right), top: Math.round(b.top), bottom: Math.round(b.bottom) },
+          navRect: { left: Math.round(n.left), right: Math.round(n.right), top: Math.round(n.top), bottom: Math.round(n.bottom) },
+        };
+      })()`);
+    };
+
+    const heroTop = await measureHeader(0);
+    const heroMid = await measureHeader(92);
+    const heroScrolled = await measureHeader(350);
+    await cdp.eval(`window.scrollTo({ top: 0, behavior: 'instant' })`);
+    await sleep(150);
+    const noHeaderOverlap = !heroTop.overlaps && !heroMid.overlaps && !heroScrolled.overlaps;
+
+    // Footer copyright & swatch removal check
+    const footerCheck = await cdp.eval(`(() => {
+      const footer = document.querySelector('.site-footer');
+      const text = footer ? footer.textContent : '';
+      return {
+        hasCopyright: text.includes('Copyright bramp.net'),
+        hasRemovedSwatches: text.includes('Cinnabar Ochre') || text.includes('Azurite Blue'),
+      };
+    })()`);
+
     // Specimen Drawer: media tabs + pigment toggle + 2D plate
     await cdp.eval(`document.querySelector('[data-node-id="spedos"]').click()`);
     await sleep(300);
@@ -349,22 +388,22 @@ async function verifyUrl(cdp, url, label, port) {
     await cdp.eval(`document.getElementById('compare-clear').click()`);
     await sleep(400);
 
-    // Context Drawer: Islands, Meaning, Afterlives + category filter
-    await cdp.eval(`document.querySelector('[data-open-context="islands"]').click()`);
-    await sleep(250);
-    const islandCards = await cdp.eval(`document.querySelectorAll('[data-island-card]').length`);
-    await cdp.eval(`document.getElementById('tab-meaning').click()`);
-    await sleep(150);
-    const meaningVisible = await cdp.eval(`!document.getElementById('panel-meaning').hidden`);
-    await cdp.eval(`document.getElementById('tab-inspirations').click()`);
-    await sleep(150);
-    const allInsp = await cdp.eval(`document.querySelectorAll('#inspirations-grid article').length`);
+    // On-page Context Sections: verify drawer removed, sections visible, filters work
+    const contextDrawerRemoved = await cdp.eval(`!document.getElementById('context-drawer')`);
+    const islandCards = await cdp.eval(`document.querySelectorAll('#section-islands [data-island-card]').length`);
+    const meaningVisible = await cdp.eval(`Boolean(document.querySelector('#section-meaning .info-card'))`);
+    const allInsp = await cdp.eval(`document.querySelectorAll('#section-afterlives #inspirations-grid article').length`);
     await cdp.eval(`document.querySelector('[data-filter-cat="modernist-affinity"]').click()`);
-    const modernistInsp = await cdp.eval(`document.querySelectorAll('#inspirations-grid article').length`);
+    const modernistInsp = await cdp.eval(`document.querySelectorAll('#section-afterlives #inspirations-grid article').length`);
     await cdp.eval(`document.querySelector('[data-filter-cat="fashion-living-aegean"]').click()`);
-    const fashionInsp = await cdp.eval(`document.querySelectorAll('#inspirations-grid article').length`);
-    await cdp.eval(`document.getElementById('context-drawer-close').click()`);
-    await sleep(400);
+    const fashionInsp = await cdp.eval(`document.querySelectorAll('#section-afterlives #inspirations-grid article').length`);
+
+    const heroShrinkOk =
+      heroTop.headerHeight >= 180 &&
+      heroTop.headWidth >= 100 &&
+      heroScrolled.headerHeight <= 80 &&
+      heroScrolled.headWidth <= 48 &&
+      noHeaderOverlap;
 
     const passed =
       init.nodes === 12 &&
@@ -372,6 +411,9 @@ async function verifyUrl(cdp, url, label, port) {
       init.hasKastri &&
       init.brandMarkLoaded &&
       init.footerMarkLoaded &&
+      heroShrinkOk &&
+      footerCheck.hasCopyright &&
+      !footerCheck.hasRemovedSwatches &&
       drawerOpen &&
       pigmentState &&
       archiveLinkPresent &&
@@ -379,6 +421,7 @@ async function verifyUrl(cdp, url, label, port) {
       dockOpen &&
       compareOpen &&
       compareRows === 8 &&
+      contextDrawerRemoved &&
       islandCards === 7 &&
       meaningVisible &&
       allInsp === 9 &&
@@ -395,6 +438,12 @@ async function verifyUrl(cdp, url, label, port) {
           passed,
           checks: {
             ...init,
+            heroTop,
+            heroMid,
+            heroScrolled,
+            noHeaderOverlap,
+            heroShrinkOk,
+            footerCheck,
             drawerOpen,
             pigmentState,
             archiveLinkPresent,
@@ -402,6 +451,7 @@ async function verifyUrl(cdp, url, label, port) {
             dockOpen,
             compareOpen,
             compareRows,
+            contextDrawerRemoved,
             islandCards,
             meaningVisible,
             allInsp,
