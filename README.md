@@ -51,17 +51,22 @@ Built with **vanilla HTML, CSS, and ES modules** using relative paths only (`./`
 ├── assets/
 │   ├── models/                 # Drop Draco-compressed .glb files here (see assets/models/README.md)
 │   └── img/
-│       ├── cycladic-head.svg   # Primary Cycladic head brand mark (transparent)
-│       ├── favicon.svg         # Medallion-framed SVG favicon
+│       ├── cycladic-head.svg   # Canonical Cycladic head brand mark & SVG favicon (subtle marble grain)
+│       ├── favicon-32.svg      # Custom pixel-hinted 32×32 SVG favicon
+│       ├── favicon-16.svg      # Custom pixel-hinted 16×16 SVG favicon
+│       ├── favicon-32x32.png   # 32×32 transparent PNG favicon (from Chrome)
+│       ├── favicon-16x16.png   # 16×16 transparent PNG favicon (from Chrome)
 │       ├── apple-touch-icon.png# 180×180 opaque iOS touch icon
 │       ├── icon-192.png        # 192×192 opaque manifest icon
 │       ├── icon-512.png        # 512×512 opaque manifest icon
 │       └── plates/             # 12 self-hosted archival SVG 2D museum plates
 ├── scripts/
+│   ├── build-icons.mjs         # Rebuilds PNGs, favicon.ico & preview sheet via Chrome + ImageMagick
 │   └── test.mjs                # Zero-dependency static audit & headless Chrome E2E verifier
 ├── docs/
 │   ├── research.md             # Chronological periods, typologies, 3D leads & reception
-│   └── design.md               # Visual design system, UI architecture & schemas
+│   ├── design.md               # Visual design system, UI architecture & schemas
+│   └── icon-preview-chrome.png # Multi-size icon preview sheet (light & dark strips)
 └── prototype.html              # Original single-file prototype (kept for reference)
 ```
 
@@ -102,6 +107,16 @@ If Chrome or Chromium is installed in a non-standard location, pass it via `CHRO
 ```bash
 CHROME_PATH="/path/to/chrome" node scripts/test.mjs
 ```
+
+## Regenerating Icons
+
+To rebuild `favicon.ico`, `assets/img/favicon-16x16.png`, `assets/img/favicon-32x32.png`, `assets/img/apple-touch-icon.png`, `assets/img/icon-192.png`, `assets/img/icon-512.png`, and `docs/icon-preview-chrome.png` from the SVG sources (requires **Node.js 22+**, **Chrome/Chromium**, and **ImageMagick** `magick`):
+
+```bash
+make icons
+```
+
+Or run `node scripts/build-icons.mjs` directly.
 
 ## Adding 3D Models (`.glb`)
 
