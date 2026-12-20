@@ -14,13 +14,14 @@ Built with **vanilla HTML, CSS, and ES modules** using relative paths only (`./`
 
 ## Features
 
+- **Shrinking Cycladic Head Hero:** Large Parian marble Cycladic head at the top of the page that smoothly shrinks into the sticky title banner as you scroll down (CSS scroll-driven animation with a JS fallback and reduced-motion support).
 - **Unified Evolutionary Tree:** Interactive SVG branching family tree linking Late Neolithic precursors, **EC I (Grotta-Pelos)**, **EC II (Keros-Syros)** canonical Folded-Arm Figurines (FAFs) and special-form musicians, the **Kastri / Lefkandi I** transition horizon, and **EC III (Phylakopi I & Ayia Irini)**. Hover or focus any node to highlight its lineage.
 - **Specimen Slide-Over Drawer:**
   - Media switcher supporting procedural 3D rotatable marble studies, lazy-loaded `.glb` scans via `<model-viewer>`, museum iframe / external archive links, and self-hosted 2D archival plates.
   - **Original Mineral Pigment** toggle illustrating cinnabar ochre (`#B85A43`) and azurite blue (`#2C5E7A`) reconstruction hypotheses.
   - Metadata card showing provenance tier (`museum-direct`, `verified-cc-scan`, `placeholder/2D-only`), license, polycount target, source URL, and clickable island findspot links.
 - **Side-by-Side Comparison:** Pin any figurine to the bottom dock, select a second node, and compare them in a modal with a dynamic centimeter scale ruler, synced pigment toggle, and 8-row anatomical/provenance table.
-- **Context Wings (off the main tree):**
+- **On-Page Atlas Sections (below the tree):**
   - **Geography & Islands:** Schematic Cycladic archipelago SVG map and cards for Syros, Paros, Naxos, Keros, Amorgos, Melos, and Phylakopi.
   - **Context & Meaning:** Burial contexts, Keros Special Deposits, mineral pigment evidence, scholarly debate, print/reference-only leads, and bibliography.
   - **Afterlives / Inspired By:** Clearly labeled non-archaeological post-EC III gallery with filter tags (`Modernist Affinity`, `Contemporary/Critique`, `Fashion & Living Aegean Art`).
@@ -43,7 +44,7 @@ Built with **vanilla HTML, CSS, and ES modules** using relative paths only (`./`
 │   ├── viewer.js               # Procedural 3D canvas, lazy <model-viewer>, iframe/archive & 2D plates
 │   ├── drawer.js               # Specimen Drawer controller
 │   ├── compare.js              # Floating compare dock & relative-scale modal
-│   └── context.js              # Geography, Meaning & Afterlives tabs
+│   └── context.js              # On-page Geography, Meaning & Afterlives sections
 ├── data/
 │   ├── figurines.json          # Periods, 12 specimens, context essays, hubs & print-only leads
 │   ├── islands.json            # 7 Cycladic islands/sites linked to figurine IDs
@@ -96,7 +97,7 @@ node scripts/test.mjs --static-only
 
 ### 2. Full verification (static audit + headless Chrome E2E)
 
-Starts a temporary local server on `127.0.0.1`, tests both `/` and a simulated GitHub Pages subpath (`/cycladic-atlas/`), exercises the Specimen Drawer, media tabs, pigment toggle, Compare modal, and Context Drawer tabs/filters, and asserts zero console errors, zero uncaught exceptions, and zero local HTTP 4xx/5xx responses:
+Starts a temporary local server on `127.0.0.1`, tests both `/` and a simulated GitHub Pages subpath (`/cycladic-atlas/`), exercises the shrinking hero header, Specimen Drawer, media tabs, pigment toggle, Compare modal, and on-page Geography/Meaning/Afterlives sections and filters, and asserts zero console errors, zero uncaught exceptions, and zero local HTTP 4xx/5xx responses:
 
 ```bash
 node scripts/test.mjs
