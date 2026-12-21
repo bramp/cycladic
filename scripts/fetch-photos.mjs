@@ -84,6 +84,23 @@ export const PHOTOS = [
   // 12. Ayia Irini (EC III)
   { slug: 'ayia-irini-thera-schematic', source: 'wikimedia', title: 'File:EC I-III schematic figurine from Thera - Φηρά ΜΠΘ.jpg' },
   { slug: 'ayia-irini-nama-8530', source: 'wikimedia', title: 'File:EC I schematic female figurine - Αθήνα EAM 8530.jpg' },
+
+  // Afterlives / Inspired By (open-license modern & museum reception)
+  { slug: 'afterlife-brancusi', source: 'wikimedia', title: 'File:Constantin Brancusi, Portrait of Mlle Pogany, 1912, Philadelphia Museum of Modern Art, Philadelphia.jpg' },
+  { slug: 'afterlife-modigliani', source: 'wikimedia', title: "File:Woman's Head MET DT203050.jpg" },
+  { slug: 'afterlife-moore', source: 'wikimedia', title: 'File:Moon Head by Henry Moore, Tate Liverpool.jpg' },
+  { slug: 'afterlife-mca-gallery', source: 'wikimedia', title: 'File:Atene, Museo di arte cicladica, lato nuovo, interno 00.jpg' },
+  { slug: 'afterlife-aegean-minimalism', source: 'wikimedia', title: 'File:Santorini 82.jpg' },
+  {
+    slug: 'afterlife-xanthi-ioannidou',
+    source: 'google-sites',
+    pageUrl: 'https://sites.google.com/view/ioannidouartgallery',
+    imageIndex: 2,
+    sourceUrl: 'https://sites.google.com/view/ioannidouartgallery',
+    license: 'With permission',
+    licenseUrl: '',
+    artist: 'Xanthi Ioannidou',
+  },
 ];
 
 export function loadCrops() {
@@ -187,6 +204,24 @@ async function resolveMet(entry) {
   };
 }
 
+async function resolveGoogleSites(entry) {
+  const res = await fetch(entry.pageUrl, { headers: { 'User-Agent': UA } });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${entry.pageUrl}`);
+  const html = await res.text();
+  const urls = [...new Set(html.match(/https:\/\/sites\.google\.com\/sitesv-images-rt\/[^"'\s<>)]+/g) || [])];
+  const imgUrl = urls[entry.imageIndex];
+  if (!imgUrl) {
+    throw new Error(`Image index ${entry.imageIndex} not found on ${entry.pageUrl} (${urls.length} found)`);
+  }
+  return {
+    imgUrl,
+    sourceUrl: entry.sourceUrl,
+    license: entry.license,
+    licenseUrl: entry.licenseUrl || '',
+    artist: entry.artist || '',
+  };
+}
+
 async function resolveWikimediaMap(titles) {
   const map = new Map();
   const url =
@@ -241,8 +276,20 @@ async function main() {
       const needDownload = !OPTIMIZE_ONLY && (FORCE_FETCH || !fs.existsSync(rawFile) || !cachedMeta[entry.slug]);
       if (needDownload) {
         const info =
-          entry.source === 'met' ? await resolveMet(entry) : wikiInfo.get(entry.title);
-        if (!info) throw new Error(`No API metadata for ${entry.title || entry.objectId}`);
+          entry.source === 'met'
+            ? await resolveMet(entry)
+            : entry.source === 'google-sites'
+              ? await resolveGoogleSites(entry)
+              : entry.source === 'url'
+                ? {
+                    imgUrl: entry.imgUrl,
+                    sourceUrl: entry.sourceUrl,
+                    license: entry.license,
+                    licenseUrl: entry.licenseUrl || '',
+                    artist: entry.artist || '',
+                  }
+                : wikiInfo.get(entry.title);
+        if (!info) throw new Error(`No API metadata for ${entry.title || entry.objectId || entry.slug}`);
 
         await sleep(300);
         const buf = await downloadBuffer(info.imgUrl);
