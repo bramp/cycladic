@@ -23,6 +23,7 @@ const MIME = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.glb': 'model/gltf-binary',
   '.woff2': 'font/woff2',
   '.ico': 'image/x-icon',
@@ -45,6 +46,10 @@ function runStaticAudit() {
     }
   }
 
+  const MAX_PHOTO_BYTES = 500 * 1024;
+  const referencedPhotos = new Set();
+  let photoCount = 0;
+
   for (const f of atlas.figurines) {
     for (const pid of f.parentIds) {
       if (!figIds.has(pid)) errors.push(`Figurine "${f.id}" references missing parent "${pid}"`);
@@ -55,12 +60,39 @@ function runStaticAudit() {
     for (const iid of f.islandIds) {
       if (!islandIds.has(iid)) errors.push(`Figurine "${f.id}" references missing island "${iid}"`);
     }
+    if (f.thumbnail && f.thumbnail.startsWith('./')) {
+      const thumbPath = path.join(ROOT, f.thumbnail.slice(2));
+      if (!fs.existsSync(thumbPath)) {
+        errors.push(`Figurine "${f.id}" missing thumbnail "${f.thumbnail}"`);
+      }
+    }
     for (const m of f.media) {
-      if (m.type === 'image' && typeof m.url === 'string' && m.url.startsWith('./')) {
+      if ((m.type === 'image' || m.type === 'photo') && typeof m.url === 'string' && m.url.startsWith('./')) {
         const assetPath = path.join(ROOT, m.url.slice(2));
         if (!fs.existsSync(assetPath)) {
-          errors.push(`Figurine "${f.id}" missing local image asset "${m.url}"`);
+          errors.push(`Figurine "${f.id}" missing local media asset "${m.url}"`);
+        } else if (m.type === 'photo') {
+          referencedPhotos.add(path.basename(assetPath));
+          const size = fs.statSync(assetPath).size;
+          if (size > MAX_PHOTO_BYTES) {
+            errors.push(`Figurine "${f.id}" photo "${m.url}" exceeds 500 KB (${size} bytes)`);
+          }
         }
+      }
+      if (m.type === 'photo') {
+        photoCount += 1;
+        if (!m.museum || !m.license || !m.sourceUrl) {
+          errors.push(`Figurine "${f.id}" photo "${m.label}" missing required attribution (museum/license/sourceUrl)`);
+        }
+      }
+    }
+  }
+
+  const photosDir = path.join(ROOT, 'assets', 'img', 'photos');
+  if (fs.existsSync(photosDir)) {
+    for (const file of fs.readdirSync(photosDir)) {
+      if (file.endsWith('.webp') && !referencedPhotos.has(file)) {
+        errors.push(`Orphaned unreferenced photo in assets/img/photos/: ${file}`);
       }
     }
   }
@@ -144,8 +176,8 @@ function runStaticAudit() {
   }
 
   console.log(
-    `STATIC AUDIT PASSED: ${atlas.figurines.length} figurines, ${atlas.periods.length} periods, ` +
-      `${islands.islands.length} islands, ${inspirations.items.length} inspirations.`,
+    `STATIC AUDIT PASSED: ${atlas.figurines.length} figurines, ${photoCount} photos, ` +
+      `${atlas.periods.length} periods, ${islands.islands.length} islands, ${inspirations.items.length} inspirations.`,
   );
   return true;
 }
@@ -361,16 +393,39 @@ async function verifyUrl(cdp, url, label, port) {
       };
     })()`);
 
-    // Specimen Drawer: media tabs + pigment toggle + 2D plate
+    // Force lazy tree photos to load and verify all 12 render cleanly
+    await cdp.eval(`Promise.all([...document.querySelectorAll('.node-photo')].map(img => {
+      img.loading = 'eager';
+      return img.complete ? Promise.resolve() : new Promise(r => { img.onload = r; img.onerror = r; });
+    }))`);
+    const treePhotosLoaded = await cdp.eval(`(() => {
+      const imgs = [...document.querySelectorAll('.node-photo')];
+      return { count: imgs.length, loaded: imgs.filter(i => i.complete && i.naturalWidth > 0).length };
+    })()`);
+
+    // Specimen Drawer: default museum photo, 2nd photo variant, 3D study + pigment toggle, archive link, 2D plate
     await cdp.eval(`document.querySelector('[data-node-id="spedos"]').click()`);
-    await sleep(300);
+    await sleep(450);
     const drawerOpen = await cdp.eval(`document.getElementById('specimen-drawer').open`);
+    const photo1 = await cdp.eval(`(() => {
+      const img = document.querySelector('.viewer-photo img');
+      return { src: img?.getAttribute('src') || '', loaded: Boolean(img && img.complete && img.naturalWidth > 0), hasCredit: Boolean(document.querySelector('.photo-credit-bar')) };
+    })()`);
+    await cdp.eval(`document.querySelector('[data-media-idx="1"]').click()`);
+    await sleep(350);
+    const photo2 = await cdp.eval(`(() => {
+      const img = document.querySelector('.viewer-photo img');
+      return { src: img?.getAttribute('src') || '', loaded: Boolean(img && img.complete && img.naturalWidth > 0) };
+    })()`);
+    const photoVariantSwitched = photo1.loaded && photo2.loaded && photo1.hasCredit && photo1.src !== photo2.src;
+    await cdp.eval(`document.querySelector('[data-media-idx="4"]').click()`);
+    await sleep(150);
     await cdp.eval(`document.getElementById('drawer-pigment-switch').click()`);
     const pigmentState = await cdp.eval(`document.getElementById('drawer-pigment-switch').checked`);
-    await cdp.eval(`document.querySelector('[data-media-idx="1"]').click()`);
+    await cdp.eval(`document.querySelector('[data-media-idx="5"]').click()`);
     await sleep(150);
     const archiveLinkPresent = await cdp.eval(`Boolean(document.querySelector('.viewer-archive-card a'))`);
-    await cdp.eval(`document.querySelector('[data-media-idx="2"]').click()`);
+    await cdp.eval(`document.querySelector('[data-media-idx="6"]').click()`);
     await sleep(400);
     const plateLoaded = await cdp.eval(`(() => {
       const img = document.querySelector('.viewer-plate img');
@@ -392,6 +447,7 @@ async function verifyUrl(cdp, url, label, port) {
     const contextDrawerRemoved = await cdp.eval(`!document.getElementById('context-drawer')`);
     const islandCards = await cdp.eval(`document.querySelectorAll('#section-islands [data-island-card]').length`);
     const meaningVisible = await cdp.eval(`Boolean(document.querySelector('#section-meaning .info-card'))`);
+    const photoCreditCount = await cdp.eval(`document.querySelectorAll('#photo-credits li').length`);
     const allInsp = await cdp.eval(`document.querySelectorAll('#section-afterlives #inspirations-grid article').length`);
     await cdp.eval(`document.querySelector('[data-filter-cat="modernist-affinity"]').click()`);
     const modernistInsp = await cdp.eval(`document.querySelectorAll('#section-afterlives #inspirations-grid article').length`);
@@ -414,7 +470,10 @@ async function verifyUrl(cdp, url, label, port) {
       heroShrinkOk &&
       footerCheck.hasCopyright &&
       !footerCheck.hasRemovedSwatches &&
+      treePhotosLoaded.count === 12 &&
+      treePhotosLoaded.loaded === 12 &&
       drawerOpen &&
+      photoVariantSwitched &&
       pigmentState &&
       archiveLinkPresent &&
       plateLoaded &&
@@ -424,6 +483,7 @@ async function verifyUrl(cdp, url, label, port) {
       contextDrawerRemoved &&
       islandCards === 7 &&
       meaningVisible &&
+      photoCreditCount === 32 &&
       allInsp === 9 &&
       modernistInsp === 4 &&
       fashionInsp === 3 &&
@@ -444,7 +504,9 @@ async function verifyUrl(cdp, url, label, port) {
             noHeaderOverlap,
             heroShrinkOk,
             footerCheck,
+            treePhotosLoaded,
             drawerOpen,
+            photoVariantSwitched,
             pigmentState,
             archiveLinkPresent,
             plateLoaded,
@@ -454,6 +516,7 @@ async function verifyUrl(cdp, url, label, port) {
             contextDrawerRemoved,
             islandCards,
             meaningVisible,
+            photoCreditCount,
             allInsp,
             modernistInsp,
             fashionInsp,
