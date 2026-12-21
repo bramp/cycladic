@@ -1024,6 +1024,8 @@ input:focus-visible {
 }
 
 .node-foot {
+  position: relative;
+  container-type: inline-size;
   margin-top: 0.45rem;
   display: flex;
   align-items: center;
@@ -1038,6 +1040,9 @@ input:focus-visible {
   gap: 0.35rem;
   color: rgba(28, 35, 43, 0.82);
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease;
 }
 
 .tier-dot {
@@ -1059,6 +1064,8 @@ input:focus-visible {
   opacity: 0;
   transition: opacity 0.2s ease;
   white-space: nowrap;
+  flex-shrink: 0;
+  pointer-events: none;
 }
 
 .tree-node:hover .node-action,
@@ -1074,6 +1081,22 @@ input:focus-visible {
 .tree-node.compare-selectable .node-action {
   opacity: 1;
   color: var(--azurite);
+}
+
+@container (max-width: 11.5rem) {
+  .node-action {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block: 0;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .tree-node:hover .node-height,
+  .tree-node:focus-visible .node-height,
+  .tree-node.compare-selectable .node-height {
+    opacity: 0;
+  }
 }
 
 @keyframes comparePulse {

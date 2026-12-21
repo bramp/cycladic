@@ -441,6 +441,55 @@ async function verifyUrl(cdp, url, label, port) {
       return { count: imgs.length, loaded: imgs.filter(i => i.complete && i.naturalWidth > 0).length };
     })()`);
 
+    // Verify .node-height stays on one line without overflow or overlapping .node-action
+    const checkNodeHeights = async (viewportLabel) => cdp.eval(`(() => {
+      const issues = [];
+      for (const foot of document.querySelectorAll('.node-foot')) {
+        const node = foot.closest('[data-node-id]');
+        const id = node?.dataset.nodeId || 'unknown';
+        const heightEl = foot.querySelector('.node-height');
+        const actionEl = foot.querySelector('.node-action');
+        if (!heightEl) continue;
+        const footRect = foot.getBoundingClientRect();
+        const heightRect = heightEl.getBoundingClientRect();
+        const lineHeight = parseFloat(getComputedStyle(heightEl).lineHeight);
+        const maxSingleLine = Number.isFinite(lineHeight) ? lineHeight * 1.35 : 24;
+        if (heightRect.height > maxSingleLine) {
+          issues.push({ viewport: '${viewportLabel}', id, reason: 'wrapped', height: heightRect.height, maxSingleLine });
+        }
+        if (heightRect.right > footRect.right + 1) {
+          issues.push({ viewport: '${viewportLabel}', id, reason: 'overflow', heightRight: heightRect.right, footRight: footRect.right });
+        }
+        if (actionEl) {
+          const heightOpacity = parseFloat(getComputedStyle(heightEl).opacity);
+          const actionOpacity = parseFloat(getComputedStyle(actionEl).opacity);
+          if (heightOpacity > 0.1 && actionOpacity > 0.1) {
+            const actionRect = actionEl.getBoundingClientRect();
+            if (heightRect.right > actionRect.left + 1) {
+              issues.push({ viewport: '${viewportLabel}', id, reason: 'overlap', heightRight: heightRect.right, actionLeft: actionRect.left });
+            }
+          }
+        }
+      }
+      return issues;
+    })()`);
+
+    const nodeHeightIssues = [];
+    nodeHeightIssues.push(...(await checkNodeHeights('1280x900')));
+    try {
+      await cdp.send('Emulation.setDeviceMetricsOverride', {
+        width: 1050,
+        height: 900,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+      await sleep(150);
+      nodeHeightIssues.push(...(await checkNodeHeights('1050x900')));
+    } finally {
+      await cdp.send('Emulation.clearDeviceMetricsOverride');
+      await sleep(150);
+    }
+
     // Specimen Drawer: default museum photo, 2nd photo variant, 3D study + pigment toggle, archive link, 2D plate
     await cdp.eval(`document.querySelector('[data-node-id="spedos"]').click()`);
     await sleep(450);
@@ -478,6 +527,21 @@ async function verifyUrl(cdp, url, label, port) {
     await cdp.eval(`document.getElementById('btn-start-compare').click()`);
     await sleep(450);
     const dockOpen = await cdp.eval(`document.getElementById('compare-dock').classList.contains('is-open')`);
+    nodeHeightIssues.push(...(await checkNodeHeights('1280x900 compare')));
+    try {
+      await cdp.send('Emulation.setDeviceMetricsOverride', {
+        width: 1050,
+        height: 900,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+      await sleep(300);
+      nodeHeightIssues.push(...(await checkNodeHeights('1050x900 compare')));
+    } finally {
+      await cdp.send('Emulation.clearDeviceMetricsOverride');
+      await sleep(150);
+    }
+    const nodeHeightSingleLineOk = nodeHeightIssues.length === 0;
     await cdp.eval(`document.querySelector('[data-node-id="violin"]').click()`);
     await sleep(300);
     const compareOpen = await cdp.eval(`document.getElementById('compare-modal').open`);
@@ -546,6 +610,7 @@ async function verifyUrl(cdp, url, label, port) {
       !footerCheck.hasRemovedSwatches &&
       treePhotosLoaded.count === 12 &&
       treePhotosLoaded.loaded === 12 &&
+      nodeHeightSingleLineOk &&
       drawerOpen &&
       specimenFullPage &&
       photoVariantSwitched &&
@@ -586,6 +651,8 @@ async function verifyUrl(cdp, url, label, port) {
             heroShrinkOk,
             footerCheck,
             treePhotosLoaded,
+            nodeHeightSingleLineOk,
+            nodeHeightIssues,
             drawerOpen,
             specimenFullPage,
             photoVariantSwitched,
