@@ -18,6 +18,7 @@
   --slate: #1C232B;
   --slate-muted: #5A636E;
   --cinnabar: #B85A43;
+  --cinnabar-text: #9C422C;
   --cinnabar-soft: #E9D3CC;
   --azurite: #2C5E7A;
   --azurite-soft: #D1DFE8;
@@ -254,7 +255,7 @@ input:focus-visible {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: var(--cinnabar);
+  color: var(--cinnabar-text);
   opacity: max(0, calc(1 - var(--shrink) * 2.2));
   max-height: calc(1.5rem * max(0, calc(1 - var(--shrink) * 1.6)));
   margin-bottom: calc(0.35rem * max(0, calc(1 - var(--shrink) * 1.6)));
@@ -369,7 +370,7 @@ input:focus-visible {
 }
 
 .nav-link--afterlives:hover {
-  color: var(--cinnabar);
+  color: var(--cinnabar-text);
 }
 
 /* Reduced motion: static hero banner with zero scroll animation */
@@ -437,7 +438,7 @@ input:focus-visible {
 }
 
 .eyebrow--cinnabar {
-  color: var(--cinnabar);
+  color: var(--cinnabar-text);
 }
 
 .eyebrow-rule {
@@ -663,7 +664,7 @@ input:focus-visible {
   text-transform: uppercase;
   letter-spacing: 0.22em;
   font-weight: 600;
-  color: var(--cinnabar);
+  color: var(--cinnabar-text);
 }
 
 .era-eyebrow--azurite {
@@ -695,7 +696,7 @@ input:focus-visible {
   margin-top: 0.85rem;
   font-size: 0.76rem;
   font-weight: 500;
-  color: var(--cinnabar);
+  color: var(--cinnabar-text);
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 0.2s ease;
@@ -996,7 +997,7 @@ input:focus-visible {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: var(--cinnabar);
+  color: var(--cinnabar-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1060,7 +1061,7 @@ input:focus-visible {
   text-transform: uppercase;
   letter-spacing: 0.14em;
   font-weight: 600;
-  color: var(--cinnabar);
+  color: var(--cinnabar-text);
   opacity: 0;
   transition: opacity 0.2s ease;
   white-space: nowrap;
@@ -1166,7 +1167,7 @@ input:focus-visible {
 }
 
 .footer-link:hover {
-  color: var(--cinnabar);
+  color: var(--cinnabar-text);
 }
 
 #meaning-sources {
@@ -1299,7 +1300,7 @@ dialog[open][data-closing] {
   text-transform: uppercase;
   letter-spacing: 0.22em;
   font-weight: 600;
-  color: var(--cinnabar);
+  color: var(--cinnabar-text);
 }
 
 .dialog-eyebrow--azurite {
@@ -1525,7 +1526,7 @@ dialog[open][data-closing] {
 .viewer-pill svg {
   width: 0.85rem;
   height: 0.85rem;
-  color: var(--cinnabar);
+  color: var(--cinnabar-text);
 }
 
 .viewer-reset {
@@ -1946,7 +1947,7 @@ input[type="checkbox"].switch-fallback:checked::after {
 }
 .tier-badge--verified-cc-scan {
   background: var(--cinnabar-soft);
-  color: var(--cinnabar);
+  color: var(--cinnabar-text);
 }
 .tier-badge--placeholder {
   background: var(--marble-deep);
@@ -1999,7 +2000,7 @@ input[type="checkbox"].switch-fallback:checked::after {
 }
 
 .ext-link:hover {
-  color: var(--cinnabar);
+  color: var(--cinnabar-text);
 }
 
 .island-chip {
@@ -2043,8 +2044,8 @@ input[type="checkbox"].switch-fallback:checked::after {
 }
 
 .island-inline-link:hover {
-  color: var(--cinnabar);
-  text-decoration-color: var(--cinnabar);
+  color: var(--cinnabar-text);
+  text-decoration-color: var(--cinnabar-text);
 }
 
 /* ==========================================================================
@@ -2275,7 +2276,7 @@ input[type="checkbox"].switch-fallback:checked::after {
 .compare-height-a {
   font-size: 0.74rem;
   font-weight: 500;
-  color: var(--cinnabar);
+  color: var(--cinnabar-text);
 }
 
 .compare-height-b {
@@ -2319,7 +2320,7 @@ input[type="checkbox"].switch-fallback:checked::after {
   color: var(--slate-muted);
 }
 
-.compare-table th.col-a { color: var(--cinnabar); }
+.compare-table th.col-a { color: var(--cinnabar-text); }
 .compare-table th.col-b { color: var(--azurite); }
 
 .compare-table td {
@@ -2480,7 +2481,7 @@ input[type="checkbox"].switch-fallback:checked::after {
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.1em;
-  color: var(--cinnabar);
+  color: var(--cinnabar-text);
   flex-shrink: 0;
 }
 
@@ -2742,7 +2743,7 @@ input[type="checkbox"].switch-fallback:checked::after {
 }
 
 .info-card-eyebrow--cinnabar {
-  color: var(--cinnabar);
+  color: var(--cinnabar-text);
 }
 
 .info-card-title {
@@ -2931,7 +2932,7 @@ input[type="checkbox"].switch-fallback:checked::after {
 }
 
 .disclaimer-banner strong {
-  color: var(--cinnabar);
+  color: var(--cinnabar-text);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-size: 0.68rem;
@@ -2988,7 +2989,7 @@ input[type="checkbox"].switch-fallback:checked::after {
 }
 .tag-badge--contemporary-critique {
   background: var(--cinnabar-soft);
-  color: var(--cinnabar);
+  color: var(--cinnabar-text);
 }
 .tag-badge--fashion-living-aegean {
   background: #E5E8DC;

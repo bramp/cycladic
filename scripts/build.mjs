@@ -17,10 +17,55 @@ function readJSON(rel) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 }
 
+// Zero-dependency WebP dimension parser (supports VP8X, VP8, and VP8L chunks)
+const webpDimCache = new Map();
+function readWebpDimensions(relUrl) {
+  if (typeof relUrl !== 'string' || !relUrl.startsWith('./') || !relUrl.toLowerCase().endsWith('.webp')) {
+    return null;
+  }
+  if (webpDimCache.has(relUrl)) return webpDimCache.get(relUrl);
+  const fullPath = path.join(ROOT, relUrl.slice(2));
+  if (!fs.existsSync(fullPath)) {
+    webpDimCache.set(relUrl, null);
+    return null;
+  }
+  const buf = fs.readFileSync(fullPath);
+  if (buf.length < 30 || buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP') {
+    webpDimCache.set(relUrl, null);
+    return null;
+  }
+  const chunk = buf.toString('ascii', 12, 16);
+  let dims = null;
+  if (chunk === 'VP8X' && buf.length >= 30) {
+    dims = {
+      width: 1 + (buf[24] | (buf[25] << 8) | (buf[26] << 16)),
+      height: 1 + (buf[27] | (buf[28] << 8) | (buf[29] << 16)),
+    };
+  } else if (chunk === 'VP8 ' && buf.length >= 30) {
+    dims = {
+      width: buf.readUInt16LE(26) & 0x3fff,
+      height: buf.readUInt16LE(28) & 0x3fff,
+    };
+  } else if (chunk === 'VP8L' && buf.length >= 25) {
+    const bits = buf.readUInt32LE(21);
+    dims = {
+      width: 1 + (bits & 0x3fff),
+      height: 1 + ((bits >> 14) & 0x3fff),
+    };
+  }
+  webpDimCache.set(relUrl, dims);
+  return dims;
+}
+
+function imgDimAttrs(relUrl) {
+  const dims = readWebpDimensions(relUrl);
+  return dims ? ` width="${dims.width}" height="${dims.height}"` : '';
+}
+
 function renderNodeHTML(fig) {
   const specialCls = fig.isSpecial ? ' tree-node--special' : '';
   const thumb = fig.thumbnail
-    ? `<img class="node-photo" src="${escapeHTML(fig.thumbnail)}" alt="" loading="lazy" decoding="async" />`
+    ? `<img class="node-photo" src="${escapeHTML(fig.thumbnail)}" alt=""${imgDimAttrs(fig.thumbnail)} loading="lazy" decoding="async" />`
     : getSilhouetteSVG(fig.id);
   return `
     <button
@@ -413,7 +458,7 @@ function renderInspirationMedia(item) {
         <img
           class="inspiration-photo${fitClass}"
           src="${escapeHTML(p.url)}"
-          alt="${escapeHTML(p.alt || p.caption || item.artist)}"
+          alt="${escapeHTML(p.alt || p.caption || item.artist)}"${imgDimAttrs(p.url)}
           loading="lazy"
           decoding="async"
         />

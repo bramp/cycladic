@@ -17,7 +17,7 @@
 [x] On the modal I think there should be clearer / easier next/prev buttons to cycle though the photos
 [x] There is a "Relative cm scale & trait table" which I don't know what it refers to?
 
-[ ] Can we do a review of the site, using some Web framework / benchmark to determine how accessible, performant, and well designed it is.
+[x] Can we do a review of the site, using some Web framework / benchmark to determine how accessible, performant, and well designed it is.
 
 [x] What is a Provenance Tier? I don't think we need that?
 [x] What is a Verification?
