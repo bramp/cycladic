@@ -468,7 +468,9 @@ async function verifyUrl(cdp, url, label, port) {
     const contextDrawerRemoved = await cdp.eval(`!document.getElementById('context-drawer')`);
     const islandCards = await cdp.eval(`document.querySelectorAll('#section-islands [data-island-card]').length`);
     const meaningVisible = await cdp.eval(`Boolean(document.querySelector('#section-meaning .info-card'))`);
-    const photoCreditCount = await cdp.eval(`document.querySelectorAll('#photo-credits li').length`);
+    const photoCreditListsRemoved = await cdp.eval(
+      `!document.getElementById('photo-credits') && !document.getElementById('afterlives-photo-credits')`,
+    );
     // Force lazy Afterlives photos to load and verify all 6 images + 3 rights-reserved plaques
     await cdp.eval(`Promise.all([...document.querySelectorAll('#section-afterlives .inspiration-photo')].map(img => {
       img.loading = 'eager';
@@ -479,7 +481,6 @@ async function verifyUrl(cdp, url, label, port) {
       return { count: imgs.length, loaded: imgs.filter(i => i.complete && i.naturalWidth > 0).length };
     })()`);
     const rightsPlaques = await cdp.eval(`document.querySelectorAll('#section-afterlives .inspiration-media--rights').length`);
-    const afterlifeCreditCount = await cdp.eval(`document.querySelectorAll('#afterlives-photo-credits li').length`);
 
     const allInsp = await cdp.eval(`document.querySelectorAll('#section-afterlives #inspirations-grid article').length`);
     await cdp.eval(`document.querySelector('[data-filter-cat="modernist-affinity"]').click()`);
@@ -516,11 +517,10 @@ async function verifyUrl(cdp, url, label, port) {
       contextDrawerRemoved &&
       islandCards === 7 &&
       meaningVisible &&
-      photoCreditCount === 32 &&
+      photoCreditListsRemoved &&
       afterlifePhotosLoaded.count === 6 &&
       afterlifePhotosLoaded.loaded === 6 &&
       rightsPlaques === 3 &&
-      afterlifeCreditCount === 6 &&
       allInsp === 9 &&
       modernistInsp === 4 &&
       fashionInsp === 3 &&
@@ -553,10 +553,9 @@ async function verifyUrl(cdp, url, label, port) {
             contextDrawerRemoved,
             islandCards,
             meaningVisible,
-            photoCreditCount,
+            photoCreditListsRemoved,
             afterlifePhotosLoaded,
             rightsPlaques,
-            afterlifeCreditCount,
             allInsp,
             modernistInsp,
             fashionInsp,
