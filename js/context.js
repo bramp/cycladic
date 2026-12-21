@@ -1,6 +1,7 @@
 /* On-page Atlas Context Sections: Geography & Islands, Context & Meaning, Afterlives / Inspired By */
 
 import { escapeHTML } from './data.js';
+import { getSilhouetteSVG } from './silhouettes.js';
 
 export function initContextSections({
   islandsMount,
@@ -200,6 +201,54 @@ export function initContextSections({
   }
 
   // --- Section 3: Afterlives / Inspired By ---
+  function renderLicenseBadge(license, licenseUrl) {
+    if (licenseUrl) {
+      return `<a class="photo-license-badge" href="${escapeHTML(licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(license)}</a>`;
+    }
+    return `<span class="photo-license-badge">${escapeHTML(license)}</span>`;
+  }
+
+  function renderInspirationMedia(item) {
+    if (item.photo) {
+      const p = item.photo;
+      const fitClass = p.fit === 'contain' ? ' inspiration-photo--contain' : '';
+      return `
+        <div class="inspiration-media${fitClass ? ' inspiration-media--gallery' : ''}">
+          <img
+            class="inspiration-photo${fitClass}"
+            src="${escapeHTML(p.url)}"
+            alt="${escapeHTML(p.alt || p.caption || item.artist)}"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="inspiration-photo-credit">
+          <span class="inspiration-credit-text" title="${escapeHTML(p.credit)}">${escapeHTML(p.credit)}</span>
+          <span class="photo-credit-actions">
+            ${renderLicenseBadge(p.license, p.licenseUrl)}
+            <a class="ext-link" href="${escapeHTML(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(p.sourceLabel || 'Source')} ↗</a>
+          </span>
+        </div>
+      `;
+    }
+
+    const ref = item.referenceLink || {};
+    const silId = item.relatedFigurineIds?.[0] || 'spedos';
+    return `
+      <div class="inspiration-media inspiration-media--rights">
+        <div class="rights-plaque-silhouette">${getSilhouetteSVG(silId)}</div>
+        <div class="rights-plaque-copy">
+          <span class="rights-plaque-badge">Rights-Reserved Work</span>
+          <p class="rights-plaque-note">${escapeHTML(ref.rightsNote || 'Protected by copyright; view via the external reference link.')}</p>
+        </div>
+      </div>
+      <div class="inspiration-photo-credit">
+        <span class="inspiration-credit-text">External reference</span>
+        ${ref.url ? `<a class="ext-link" href="${escapeHTML(ref.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(ref.label || 'View Work')} ↗</a>` : ''}
+      </div>
+    `;
+  }
+
   function renderInspirationsGrid() {
     const grid = afterlivesMount?.querySelector('#inspirations-grid');
     if (!grid) return;
@@ -211,14 +260,17 @@ export function initContextSections({
     grid.innerHTML = items
       .map(
         (item) => `
-          <article class="info-card" data-inspiration-cat="${escapeHTML(item.category)}">
-            <span class="tag-badge tag-badge--${escapeHTML(item.category)}">${escapeHTML(item.categoryLabel)}</span>
-            <h3 class="info-card-title">${escapeHTML(item.artist)}</h3>
-            <div class="info-card-sub">${escapeHTML(item.works)} · ${escapeHTML(item.year)}</div>
-            <p class="info-card-body">${escapeHTML(item.summary)}</p>
-            <div class="info-card-meta"><strong>Medium:</strong> ${escapeHTML(item.medium)}</div>
-            <div class="info-card-meta">${escapeHTML(item.note)}</div>
-            <div class="island-chips-row">${renderFigurineChips(item.relatedFigurineIds)}</div>
+          <article class="info-card inspiration-card" data-inspiration-cat="${escapeHTML(item.category)}">
+            ${renderInspirationMedia(item)}
+            <div class="inspiration-card-body">
+              <span class="tag-badge tag-badge--${escapeHTML(item.category)}">${escapeHTML(item.categoryLabel)}</span>
+              <h3 class="info-card-title">${escapeHTML(item.artist)}</h3>
+              <div class="info-card-sub">${escapeHTML(item.works)} · ${escapeHTML(item.year)}</div>
+              <p class="info-card-body">${escapeHTML(item.summary)}</p>
+              <div class="info-card-meta"><strong>Medium:</strong> ${escapeHTML(item.medium)}</div>
+              <div class="info-card-meta">${escapeHTML(item.note)}</div>
+              <div class="island-chips-row">${renderFigurineChips(item.relatedFigurineIds)}</div>
+            </div>
           </article>
         `,
       )
@@ -259,6 +311,24 @@ export function initContextSections({
       )
       .join('');
 
+    const afterlifePhotoCredits = inspirations.items
+      .filter((item) => item.photo)
+      .map((item) => {
+        const p = item.photo;
+        return `
+          <li>
+            <div>
+              <strong>${escapeHTML(item.artist)}</strong> — ${escapeHTML(p.caption || item.works)}
+              <div class="info-card-sub">${escapeHTML(p.credit)}</div>
+            </div>
+            <div class="photo-credit-actions">
+              ${renderLicenseBadge(p.license, p.licenseUrl)}
+              <a class="ext-link" href="${escapeHTML(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(p.sourceLabel || 'Source')} ↗</a>
+            </div>
+          </li>
+        `;
+      });
+
     afterlivesMount.innerHTML = `
       <div class="section-stack">
         <div class="disclaimer-banner" role="note">
@@ -279,6 +349,10 @@ export function initContextSections({
             <h3 class="section-heading">Reception &amp; Modern Art Sources</h3>
             <ul class="source-list">${sources}</ul>
           </div>
+        </div>
+        <div>
+          <h3 class="section-heading">Afterlives Image Credits &amp; Permissions (${afterlifePhotoCredits.length} Self-Hosted Images)</h3>
+          <ul id="afterlives-photo-credits" class="source-list photo-credits-list">${afterlifePhotoCredits.join('')}</ul>
         </div>
       </div>
     `;

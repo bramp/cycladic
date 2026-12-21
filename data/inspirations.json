@@ -18,7 +18,17 @@
       "medium": "Bronze, polished marble, plaster",
       "summary": "Reduces the human head and form to pure, luminous ovoid geometry—strikingly echoing the silent tilt and distilled planes of Early Cycladic marble idols.",
       "note": "Formal cousin; reflects early-20th-century modernist convergence with ancient Mediterranean abstraction.",
-      "relatedFigurineIds": ["spedos", "kapsala"]
+      "relatedFigurineIds": ["spedos", "kapsala"],
+      "photo": {
+        "url": "./assets/img/photos/afterlife-brancusi.webp",
+        "fit": "contain",
+        "alt": "Constantin Brâncuși, Portrait of Mlle Pogany (1912), archival photograph",
+        "caption": "Constantin Brâncuși, Portrait of Mlle Pogany (1912), Philadelphia Museum of Art",
+        "credit": "Archival photograph (1912) via Wikimedia Commons",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Constantin_Brancusi,_Portrait_of_Mlle_Pogany,_1912,_Philadelphia_Museum_of_Modern_Art,_Philadelphia.jpg"
+      }
     },
     {
       "id": "modigliani",
@@ -30,7 +40,17 @@
       "medium": "Limestone, oil on canvas",
       "summary": "Elongated columnar necks, simplified planar noses, and serene mask-like faces recall the linear poise of Cycladic marble heads alongside African and Khmer sculpture.",
       "note": "Classic textbook dialogue between Paris modernism and Aegean antiquity.",
-      "relatedFigurineIds": ["dokathismata", "plastiras"]
+      "relatedFigurineIds": ["dokathismata", "plastiras"],
+      "photo": {
+        "url": "./assets/img/photos/afterlife-modigliani.webp",
+        "fit": "contain",
+        "alt": "Amedeo Modigliani, Woman's Head (1912), carved limestone sculpture at The Metropolitan Museum of Art",
+        "caption": "Amedeo Modigliani, Woman's Head (1912), The Metropolitan Museum of Art",
+        "credit": "The Metropolitan Museum of Art (DT203050)",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman%27s_Head_MET_DT203050.jpg"
+      }
     },
     {
       "id": "picasso",
@@ -42,7 +62,12 @@
       "medium": "Oil on canvas, ceramic & sculpture",
       "summary": "Paired directly beside prehistoric marble figures in Museum of Cycladic Art exhibitions highlighting shared linear clarity, radical proportion, and mythic Mediterranean form.",
       "note": "Documented curatorial dialogue at the Museum of Cycladic Art, Athens.",
-      "relatedFigurineIds": ["violin", "spedos"]
+      "relatedFigurineIds": ["violin", "spedos"],
+      "referenceLink": {
+        "label": "Picasso & Antiquity (MCA Review)",
+        "url": "https://mnaves.wordpress.com/2019/10/01/picasso-and-antiquity-line-and-clay-the-museum-of-cycladic-art-athens-greece/",
+        "rightsNote": "© Estate of Pablo Picasso. No open-license photo available."
+      }
     },
     {
       "id": "moore-arp-archipenko",
@@ -54,7 +79,16 @@
       "medium": "Bronze, marble, carved wood",
       "summary": "Biomorphic abstraction, smooth negative-space openings, and standing monolithic silhouettes resonate strongly with both Cycladic FAFs and special-form musicians.",
       "note": "Caveat: exact provenance chains linking these artists to specific Cycladic pieces are not always documented.",
-      "relatedFigurineIds": ["harpist", "louros"]
+      "relatedFigurineIds": ["harpist", "louros"],
+      "photo": {
+        "url": "./assets/img/photos/afterlife-moore.webp",
+        "alt": "Henry Moore, Moon Head bronze sculpture displayed at Tate Liverpool",
+        "caption": "Henry Moore, Moon Head, Tate Liverpool",
+        "credit": "Photo: Rept0n1x · Tate Liverpool",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moon_Head_by_Henry_Moore,_Tate_Liverpool.jpg"
+      }
     },
     {
       "id": "ai-weiwei",
@@ -66,7 +100,12 @@
       "medium": "Life-sized carved marble",
       "summary": "Exhibited in Athens with outstretched arms beside prehistoric Cycladic sculpture, the monumental marble figure interrogates cultural authority, preservation, and how antiquity is valued and framed.",
       "note": "Institutional critique bridging Bronze Age craft and contemporary political art.",
-      "relatedFigurineIds": ["spedos", "phylakopi"]
+      "relatedFigurineIds": ["spedos", "phylakopi"],
+      "referenceLink": {
+        "label": "Contemporary Dialogue Essay",
+        "url": "https://www.idsva.edu/articles/cycladic-figurines-in-conversation-with-contemporary-art",
+        "rightsNote": "© Ai Weiwei Studio. No open-license exhibition photo available."
+      }
     },
     {
       "id": "in-conversation",
@@ -78,7 +117,16 @@
       "medium": "Curatorial installations & mixed media",
       "summary": "Institutions place Cycladic works alongside contemporary sculpture to surface shared minimalism while raising ethical debates around unprovenanced collecting, mid-century looting, and restitution.",
       "note": "Explicitly foregrounds the distinction between archaeological context and art-market reception.",
-      "relatedFigurineIds": ["dokathismata", "chalandriani"]
+      "relatedFigurineIds": ["dokathismata", "chalandriani"],
+      "photo": {
+        "url": "./assets/img/photos/afterlife-mca-gallery.webp",
+        "alt": "Interior gallery of the Museum of Cycladic Art in Athens",
+        "caption": "Museum of Cycladic Art, Athens — gallery interior",
+        "credit": "Photo: Francesco Bini · Museum of Cycladic Art",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atene,_Museo_di_arte_cicladica,_lato_nuovo,_interno_00.jpg"
+      }
     },
     {
       "id": "xanthi-ioannidou",
@@ -90,7 +138,18 @@
       "medium": "Acrylic & mixed media on canvas",
       "summary": "Greek painter reimagining stark Cycladic silhouettes inside luminous Aegean blues, warm ochres, and chromatic surfaces that playfully invert the museum 'bare white marble' myth.",
       "note": "Living Aegean painting tradition; non-archaeological.",
-      "relatedFigurineIds": ["spedos", "violin"]
+      "relatedFigurineIds": ["spedos", "violin"],
+      "photo": {
+        "url": "./assets/img/photos/afterlife-xanthi-ioannidou.webp",
+        "fit": "contain",
+        "alt": "Painting by Xanthi Ioannidou depicting two luminous white Cycladic heads against deep Aegean blue",
+        "caption": "Xanthi Ioannidou — Cycladic heads in Aegean blue (Ioannidou Art Gallery)",
+        "credit": "© Xanthi Ioannidou",
+        "license": "With permission",
+        "licenseUrl": "",
+        "sourceUrl": "https://sites.google.com/view/ioannidouartgallery",
+        "sourceLabel": "Artist Site"
+      }
     },
     {
       "id": "cycladic-forms-fashion",
@@ -102,7 +161,12 @@
       "medium": "Garments, textiles & accessories",
       "summary": "Museum of Cycladic Art collaborations translating folded-arm geometry, draped linen folds, sharp shoulder lines, and mineral island palettes into contemporary Greek fashion.",
       "note": "Non-archaeological design collaboration inspired by Bronze Age geometry.",
-      "relatedFigurineIds": ["dokathismata", "chalandriani"]
+      "relatedFigurineIds": ["dokathismata", "chalandriani"],
+      "referenceLink": {
+        "label": "Museum of Cycladic Art",
+        "url": "https://cycladic.gr/en/essay/apo-ton-kykladiko-politis-mo-sti-moderna-techni/",
+        "rightsNote": "© Museum of Cycladic Art & designers. Editorial imagery under copyright."
+      }
     },
     {
       "id": "studio-painters-ceramics",
@@ -114,7 +178,16 @@
       "medium": "Ceramics, painting, jewelry & graphic illustration",
       "summary": "Across online galleries (Saatchi Art, Singulart) and island studios on Naxos, Paros, and Athens, 'Cycladic' serves as shorthand for matte-white organic minimal silhouettes—occasionally appearing as set dressing in film museum scenes.",
       "note": "Loose contemporary inspiration; distinct from archaeological chronology.",
-      "relatedFigurineIds": ["violin", "kapsala"]
+      "relatedFigurineIds": ["violin", "kapsala"],
+      "photo": {
+        "url": "./assets/img/photos/afterlife-aegean-minimalism.webp",
+        "alt": "Sculptural whitewashed Cycladic roofline and arch against a deep Aegean blue sky",
+        "caption": "Whitewashed Cycladic organic minimalism, Santorini",
+        "credit": "Photo: LBM1948 · Cyclades",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santorini_82.jpg"
+      }
     }
   ],
   "discoveryQueries": [
@@ -146,6 +219,10 @@
     {
       "label": "Mario Naves — Picasso and Antiquity: Line and Clay (MCA)",
       "url": "https://mnaves.wordpress.com/2019/10/01/picasso-and-antiquity-line-and-clay-the-museum-of-cycladic-art-athens-greece/"
+    },
+    {
+      "label": "Xanthi Ioannidou — Ioannidou Art Gallery",
+      "url": "https://sites.google.com/view/ioannidouartgallery"
     }
   ]
 }
