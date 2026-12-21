@@ -5,13 +5,13 @@
 all: format-check analyze test
 
 install:
-	@true
+	npm ci
 
 format:
 	@true
 
 format-check:
-	@python3 -c "import pathlib, sys; exts={'.md','.html','.yml','.yaml','.json','.js','.mjs','.css','.py','.svg'}; files=[p for p in pathlib.Path('.').rglob('*') if p.is_file() and '.git' not in p.parts and p.suffix in exts]; bad_crlf=[str(p) for p in files if b'\r\n' in p.read_bytes()]; bad_ws=[str(p) for p in files if any(line.endswith((' ', '\t')) for line in p.read_text(encoding='utf-8').splitlines())]; msgs=[]; bad_crlf and msgs.append('CRLF line endings: '+', '.join(bad_crlf)); bad_ws and msgs.append('Trailing whitespace: '+', '.join(bad_ws)); sys.exit('\n'.join(msgs) if msgs else 0)"
+	@python3 -c "import pathlib, sys; exts={'.md','.html','.yml','.yaml','.json','.js','.mjs','.css','.py','.svg'}; skip={'.git','node_modules','dist','.cache'}; files=[p for p in pathlib.Path('.').rglob('*') if p.is_file() and not skip.intersection(p.parts) and p.suffix in exts]; bad_crlf=[str(p) for p in files if b'\r\n' in p.read_bytes()]; bad_ws=[str(p) for p in files if any(line.endswith((' ', '\t')) for line in p.read_text(encoding='utf-8').splitlines())]; msgs=[]; bad_crlf and msgs.append('CRLF line endings: '+', '.join(bad_crlf)); bad_ws and msgs.append('Trailing whitespace: '+', '.join(bad_ws)); sys.exit('\n'.join(msgs) if msgs else 0)"
 
 analyze:
 	node scripts/test.mjs --static-only
@@ -23,7 +23,7 @@ test-ci: format-check analyze
 	node scripts/test.mjs --static-only
 
 fix:
-	@python3 -c "import pathlib; exts={'.md','.html','.yml','.yaml','.json','.js','.mjs','.css','.py','.svg'}; [p.write_text('\n'.join(line.rstrip() for line in p.read_text(encoding='utf-8').replace('\r\n','\n').splitlines())+'\n', encoding='utf-8') for p in pathlib.Path('.').rglob('*') if p.is_file() and '.git' not in p.parts and p.suffix in exts]"
+	@python3 -c "import pathlib; exts={'.md','.html','.yml','.yaml','.json','.js','.mjs','.css','.py','.svg'}; skip={'.git','node_modules','dist','.cache'}; [p.write_text('\n'.join(line.rstrip() for line in p.read_text(encoding='utf-8').replace('\r\n','\n').splitlines())+'\n', encoding='utf-8') for p in pathlib.Path('.').rglob('*') if p.is_file() and not skip.intersection(p.parts) and p.suffix in exts]"
 
 build:
 	node scripts/build.mjs

@@ -32,4 +32,4 @@
 [x] We may want to rethink the compare UX a little. Make it easier to switch models - and fix when we click X, it drops us back into compare.
 
 [x] The modal should not be fullscreen, and should show a little of the background - so users know to click the X.
-[ ] Add cache busting with minified, content-hashed JS/CSS filenames (e.g. app-<hash>.js, main-<hash>.css)
+[x] Add cache busting with minified, content-hashed JS/CSS filenames (e.g. app-<hash>.js, main-<hash>.css)

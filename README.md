@@ -82,23 +82,27 @@ Built with **vanilla HTML, CSS, and ES modules** using relative paths only (`./`
 
 ## Build & Run Locally
 
-**No external npm dependencies or bundler are required.** There is no `package.json` or `npm install`—`index.html` is pre-rendered static HTML with **zero runtime JSON fetches**, and everything runs directly as standard browser ES modules.
+Install `esbuild` (the single dev dependency used to bundle, minify, and content-hash JS/CSS into `dist/`):
 
-After editing `src/index.template.html` or any file in `data/*.json`, rebuild `index.html`:
+```bash
+npm install
+```
+
+Build the static site into `dist/` (`dist/index.html`, `dist/main-<hash>.css`, `dist/app-<hash>.js`, plus `assets/`, `favicon.ico`, and `site.webmanifest`):
 
 ```bash
 node scripts/build.mjs   # or: make build
 ```
 
-Use `node scripts/build.mjs --check` to verify that `index.html` is up to date without modifying it.
+Use `node scripts/build.mjs --check` to verify that `dist/` is up to date without modifying it.
 
-Serve the repository over HTTP so ES module scripts load cleanly:
+Serve `dist/` over HTTP so ES module scripts load cleanly:
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 -d dist
 ```
 
-Then open `http://localhost:8000/` in your browser. (You can also use `npx serve .` or any static web server.)
+Then open `http://localhost:8000/` in your browser. (You can also use `npx serve dist` or any static web server.)
 
 ## Running Tests
 
@@ -174,7 +178,7 @@ Place Draco-compressed `.glb` files (recommended **< 5–8 MB**) in `assets/mode
 
 ## Deploying to GitHub Pages
 
-The `.github/workflows/deploy.yml` workflow builds `index.html` with `node scripts/build.mjs` and deploys a static artifact (`index.html`, `styles/`, `js/`, `assets/`, `favicon.ico`, and `site.webmanifest` — no `data/` files are needed at runtime). Because all asset paths are relative (`./styles/...`, `./js/...`, `./assets/...`), the site works cleanly on both user pages and project subpaths without configuration.
+The `.github/workflows/deploy.yml` workflow runs `npm ci` and `node scripts/build.mjs`, then deploys the generated `dist/` artifact (`index.html`, `main-<hash>.css`, `app-<hash>.js`, `assets/`, `favicon.ico`, and `site.webmanifest` — no `data/` files are needed at runtime). Because all asset paths are relative (`./main-<hash>.css`, `./app-<hash>.js`, `./assets/...`), the site works cleanly on both user pages and project subpaths without configuration.
 
 ## Research & Design Docs
 

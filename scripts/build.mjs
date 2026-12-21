@@ -1,17 +1,18 @@
-// Zero-dependency static site generator for Cycladic Figurines Atlas.
-// Compiles src/index.template.html + data/*.json into a fully pre-rendered index.html
-// with a slim embedded <script id="atlas-data" type="application/json"> payload for modals.
+// Static site generator for Cycladic Figurines Atlas.
+// Compiles src/index.template.html + data/*.json + bundled/minified/hashed JS & CSS into dist/.
 // Usage: node scripts/build.mjs [--check]
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import esbuild from 'esbuild';
 import { escapeHTML } from '../js/data.js';
 import { getSilhouetteSVG } from '../js/silhouettes.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const TEMPLATE_PATH = path.join(ROOT, 'src', 'index.template.html');
-const OUTPUT_PATH = path.join(ROOT, 'index.html');
+const DIST_DIR = path.join(ROOT, 'dist');
 
 function readJSON(rel) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -591,7 +592,45 @@ function normalizeOutput(html) {
     .replace(/\n*$/, '\n');
 }
 
-export function renderSiteHTML() {
+async function bundleAssets() {
+  const result = await esbuild.build({
+    entryPoints: {
+      app: path.join(ROOT, 'js', 'app.js'),
+      main: path.join(ROOT, 'styles', 'main.css'),
+    },
+    bundle: true,
+    minify: true,
+    format: 'esm',
+    target: ['es2022'],
+    outdir: DIST_DIR,
+    write: false,
+  });
+
+  let cssFile = '';
+  let cssBytes = null;
+  let jsFile = '';
+  let jsBytes = null;
+
+  for (const file of result.outputFiles) {
+    const base = path.basename(file.path);
+    const hash = crypto.createHash('sha256').update(file.contents).digest('hex').slice(0, 8);
+    if (base === 'main.css') {
+      cssFile = `main-${hash}.css`;
+      cssBytes = Buffer.from(file.contents);
+    } else if (base === 'app.js') {
+      jsFile = `app-${hash}.js`;
+      jsBytes = Buffer.from(file.contents);
+    }
+  }
+
+  if (!cssFile || !jsFile) {
+    throw new Error('Expected esbuild to produce both main.css and app.js outputs.');
+  }
+
+  return { cssFile, cssBytes, jsFile, jsBytes };
+}
+
+export function renderSiteHTML({ cssFile, jsFile }) {
   const template = fs.readFileSync(TEMPLATE_PATH, 'utf8');
   const atlas = readJSON('data/figurines.json');
   const islands = readJSON('data/islands.json');
@@ -613,6 +652,8 @@ export function renderSiteHTML() {
     .join('');
 
   const replacements = {
+    '<!-- @MAIN_CSS -->': `./${cssFile}`,
+    '<!-- @APP_JS -->': `./${jsFile}`,
     '<!-- @HERO_SPAN -->': escapeHTML(atlas.meta?.span || ''),
     '<!-- @HERO_DESCRIPTION -->': escapeHTML(atlas.meta?.heroDescription || ''),
     '<!-- @TREE_HTML -->': renderTreeHTML(atlas, figurineById),
@@ -634,18 +675,51 @@ export function renderSiteHTML() {
   return normalizeOutput(html);
 }
 
+export async function buildSite({ write = true } = {}) {
+  const { cssFile, cssBytes, jsFile, jsBytes } = await bundleAssets();
+  const html = renderSiteHTML({ cssFile, jsFile });
+
+  if (write) {
+    fs.rmSync(DIST_DIR, { recursive: true, force: true });
+    fs.mkdirSync(DIST_DIR, { recursive: true });
+    fs.writeFileSync(path.join(DIST_DIR, 'index.html'), html, 'utf8');
+    fs.writeFileSync(path.join(DIST_DIR, cssFile), cssBytes);
+    fs.writeFileSync(path.join(DIST_DIR, jsFile), jsBytes);
+    fs.copyFileSync(path.join(ROOT, 'favicon.ico'), path.join(DIST_DIR, 'favicon.ico'));
+    fs.copyFileSync(path.join(ROOT, 'site.webmanifest'), path.join(DIST_DIR, 'site.webmanifest'));
+    fs.cpSync(path.join(ROOT, 'assets'), path.join(DIST_DIR, 'assets'), { recursive: true });
+  }
+
+  return { html, cssFile, cssBytes, jsFile, jsBytes };
+}
+
 const isDirectRun = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isDirectRun) {
-  const html = renderSiteHTML();
   if (process.argv.includes('--check')) {
-    const existing = fs.existsSync(OUTPUT_PATH) ? fs.readFileSync(OUTPUT_PATH, 'utf8') : '';
-    if (existing !== html) {
-      console.error('index.html is out of date. Run `node scripts/build.mjs` (or `make build`).');
+    const expected = await buildSite({ write: false });
+    const checks = [
+      ['index.html', Buffer.from(expected.html, 'utf8')],
+      [expected.cssFile, expected.cssBytes],
+      [expected.jsFile, expected.jsBytes],
+    ];
+    const stale = [];
+    for (const [rel, expectedBuf] of checks) {
+      const target = path.join(DIST_DIR, rel);
+      if (!fs.existsSync(target) || !fs.readFileSync(target).equals(expectedBuf)) {
+        stale.push(`dist/${rel}`);
+      }
+    }
+    if (stale.length > 0) {
+      console.error(`Build output is out of date or missing (${stale.join(', ')}). Run \`node scripts/build.mjs\` (or \`make build\`).`);
       process.exit(1);
     }
-    console.log('BUILD CHECK PASSED: index.html is up to date.');
+    console.log(`BUILD CHECK PASSED: dist/index.html, dist/${expected.cssFile}, dist/${expected.jsFile} are up to date.`);
   } else {
-    fs.writeFileSync(OUTPUT_PATH, html, 'utf8');
-    console.log(`BUILT index.html (${(Buffer.byteLength(html, 'utf8') / 1024).toFixed(1)} KB).`);
+    const { html, cssFile, cssBytes, jsFile, jsBytes } = await buildSite({ write: true });
+    console.log(
+      `BUILT dist/index.html (${(Buffer.byteLength(html, 'utf8') / 1024).toFixed(1)} KB), ` +
+        `dist/${cssFile} (${(cssBytes.length / 1024).toFixed(1)} KB), ` +
+        `dist/${jsFile} (${(jsBytes.length / 1024).toFixed(1)} KB).`,
+    );
   }
 }

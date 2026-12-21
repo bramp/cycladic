@@ -2,9 +2,10 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { renderSiteHTML } from './build.mjs';
+import { buildSite } from './build.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
+const DIST_DIR = path.join(ROOT, 'dist');
 const STATIC_ONLY = process.argv.includes('--static-only');
 
 const CHROME_CANDIDATES = [
@@ -31,7 +32,7 @@ const MIME = {
   '.webmanifest': 'application/manifest+json',
 };
 
-function runStaticAudit() {
+async function runStaticAudit() {
   const readJSON = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
   const atlas = readJSON('data/figurines.json');
   const islands = readJSON('data/islands.json');
@@ -204,7 +205,7 @@ function runStaticAudit() {
   const jsDir = path.join(ROOT, 'js');
   const dataDir = path.join(ROOT, 'data');
   const scanFiles = [
-    'index.html',
+    'dist/index.html',
     'site.webmanifest',
     'styles/main.css',
     ...fs.readdirSync(jsDir).filter((f) => f.endsWith('.js')).map((f) => path.join('js', f)),
@@ -213,21 +214,57 @@ function runStaticAudit() {
 
   const rootAbsRe = /["'(\s]\/(data|assets|styles|js|favicon\.ico|site\.webmanifest)\/?/g;
   for (const rel of scanFiles) {
-    const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    const full = path.join(ROOT, rel);
+    if (!fs.existsSync(full)) {
+      errors.push(`Missing file for static audit: ${rel} — run \`node scripts/build.mjs\`.`);
+      continue;
+    }
+    const text = fs.readFileSync(full, 'utf8');
     let match;
     while ((match = rootAbsRe.exec(text)) !== null) {
       errors.push(`Root-absolute path in ${rel}: ${match[0].trim()}`);
     }
   }
 
-  const indexPath = path.join(ROOT, 'index.html');
-  const existingIndex = fs.readFileSync(indexPath, 'utf8');
-  const expectedIndex = renderSiteHTML();
-  if (existingIndex !== expectedIndex) {
-    errors.push('index.html is out of date with src/index.template.html and data/*.json — run `node scripts/build.mjs`.');
+  const expected = await buildSite({ write: false });
+  const distIndexPath = path.join(DIST_DIR, 'index.html');
+  const distCssPath = path.join(DIST_DIR, expected.cssFile);
+  const distJsPath = path.join(DIST_DIR, expected.jsFile);
+  const distFaviconPath = path.join(DIST_DIR, 'favicon.ico');
+  const distManifestPath = path.join(DIST_DIR, 'site.webmanifest');
+
+  for (const [label, p] of [
+    ['dist/index.html', distIndexPath],
+    [`dist/${expected.cssFile}`, distCssPath],
+    [`dist/${expected.jsFile}`, distJsPath],
+    ['dist/favicon.ico', distFaviconPath],
+    ['dist/site.webmanifest', distManifestPath],
+  ]) {
+    if (!fs.existsSync(p)) {
+      errors.push(`Missing built asset ${label} — run \`node scripts/build.mjs\`.`);
+    }
   }
-  if (!existingIndex.includes('id="atlas-data"')) {
-    errors.push('index.html is missing embedded #atlas-data payload.');
+
+  if (fs.existsSync(distIndexPath)) {
+    const existingIndex = fs.readFileSync(distIndexPath, 'utf8');
+    if (existingIndex !== expected.html) {
+      errors.push('dist/index.html is out of date with src/index.template.html and data/*.json — run `node scripts/build.mjs`.');
+    }
+    if (!existingIndex.includes('id="atlas-data"')) {
+      errors.push('dist/index.html is missing embedded #atlas-data payload.');
+    }
+    if (!existingIndex.includes(`./${expected.cssFile}`)) {
+      errors.push(`dist/index.html is missing reference to ./${expected.cssFile}.`);
+    }
+    if (!existingIndex.includes(`./${expected.jsFile}`)) {
+      errors.push(`dist/index.html is missing reference to ./${expected.jsFile}.`);
+    }
+  }
+  if (fs.existsSync(distCssPath) && !fs.readFileSync(distCssPath).equals(expected.cssBytes)) {
+    errors.push(`dist/${expected.cssFile} does not match expected minified bundle — run \`node scripts/build.mjs\`.`);
+  }
+  if (fs.existsSync(distJsPath) && !fs.readFileSync(distJsPath).equals(expected.jsBytes)) {
+    errors.push(`dist/${expected.jsFile} does not match expected minified bundle — run \`node scripts/build.mjs\`.`);
   }
 
   if (errors.length > 0) {
@@ -262,8 +299,8 @@ function startServer() {
         : urlPath;
       if (rel === '/') rel = '/index.html';
 
-      const filePath = path.join(ROOT, path.normalize(rel).replace(/^(\.\.(\/|\\|$))+/, ''));
-      if (!filePath.startsWith(ROOT) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+      const filePath = path.join(DIST_DIR, path.normalize(rel).replace(/^(\.\.(\/|\\|$))+/, ''));
+      if (!filePath.startsWith(DIST_DIR) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
         res.writeHead(404);
         res.end('Not found: ' + rel);
         return;
@@ -381,6 +418,7 @@ async function verifyUrl(cdp, url, label, port) {
   const exceptions = [];
   const localFailures = [];
   const jsonFetches = [];
+  const unminifiedAssets = [];
 
   const onConsole = (p) => {
     if (p.type === 'error') {
@@ -396,6 +434,9 @@ async function verifyUrl(cdp, url, label, port) {
     }
     if (/\/data\/.*\.json(\?|$)/.test(p.response.url)) {
       jsonFetches.push(p.response.url);
+    }
+    if (/(\/styles\/main\.css|\/js\/[^/]+\.js)(\?|$)/.test(p.response.url)) {
+      unminifiedAssets.push(p.response.url);
     }
   };
 
@@ -672,6 +713,12 @@ async function verifyUrl(cdp, url, label, port) {
     await cdp.eval(`document.querySelector('[data-filter-cat="fashion-living-aegean"]').click()`);
     const fashionInsp = await cdp.eval(`document.querySelectorAll('#section-afterlives #inspirations-grid article:not([hidden])').length`);
     const noRuntimeJsonFetch = jsonFetches.length === 0;
+    const cacheBustedAssetsOk = await cdp.eval(`(() => {
+      const cssHref = document.querySelector('link[rel="stylesheet"][href^="./main-"]')?.getAttribute('href') || '';
+      const jsSrc = document.querySelector('script[type="module"][src^="./app-"]')?.getAttribute('src') || '';
+      return /^\\.\\/main-[0-9a-f]{8}\\.css$/.test(cssHref) && /^\\.\\/app-[0-9a-f]{8}\\.js$/.test(jsSrc);
+    })()`);
+    const noUnminifiedAssets = unminifiedAssets.length === 0;
 
     const heroShrinkOk =
       heroTop.headerHeight >= 180 &&
@@ -721,6 +768,8 @@ async function verifyUrl(cdp, url, label, port) {
       modernistInsp === 4 &&
       fashionInsp === 3 &&
       noRuntimeJsonFetch &&
+      cacheBustedAssetsOk &&
+      noUnminifiedAssets &&
       consoleErrors.length === 0 &&
       exceptions.length === 0 &&
       localFailures.length === 0;
@@ -769,6 +818,9 @@ async function verifyUrl(cdp, url, label, port) {
             modernistInsp,
             fashionInsp,
             noRuntimeJsonFetch,
+            cacheBustedAssetsOk,
+            noUnminifiedAssets,
+            unminifiedAssets,
             jsonFetches,
           },
           consoleErrors,
@@ -837,7 +889,7 @@ async function runBrowserTests() {
   }
 }
 
-const staticOk = runStaticAudit();
+const staticOk = await runStaticAudit();
 if (!staticOk) {
   process.exit(1);
 }

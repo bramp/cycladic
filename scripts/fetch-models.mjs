@@ -21,14 +21,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { renderSiteHTML } from './build.mjs';
+import { buildSite } from './build.mjs';
 
 export const ROOT = path.resolve(import.meta.dirname, '..');
 export const RAW_DIR = path.join(ROOT, '.cache', 'models-raw');
 export const OUT_DIR = path.join(ROOT, 'assets', 'models');
 export const META_CACHE = path.join(RAW_DIR, 'metadata.json');
 const FIGURINES_PATH = path.join(ROOT, 'data', 'figurines.json');
-const INDEX_PATH = path.join(ROOT, 'index.html');
 
 const MAX_MODEL_BYTES = 8 * 1024 * 1024;
 const TOKEN = process.env.SKETCHFAB_TOKEN || '';
@@ -243,7 +242,7 @@ function optimizeGlb(rawPath, outPath, slug) {
   }
 }
 
-function syncFigurineData() {
+async function syncFigurineData() {
   const atlas = JSON.parse(fs.readFileSync(FIGURINES_PATH, 'utf8'));
   const byFigId = new Map(atlas.figurines.map((f) => [f.id, f]));
   let wired = 0;
@@ -286,10 +285,9 @@ function syncFigurineData() {
 
   fs.writeFileSync(FIGURINES_PATH, JSON.stringify(atlas, null, 2) + '\n', 'utf8');
   if (wired > 0) {
-    const html = renderSiteHTML();
-    fs.writeFileSync(INDEX_PATH, html, 'utf8');
+    await buildSite();
   }
-  console.log(`Synced ${wired} local .glb model(s) into data/figurines.json${wired > 0 ? ' and rebuilt index.html' : ''}.`);
+  console.log(`Synced ${wired} local .glb model(s) into data/figurines.json${wired > 0 ? ' and rebuilt dist/' : ''}.`);
 }
 
 async function main() {
@@ -335,7 +333,7 @@ async function main() {
   }
 
   if (SYNC) {
-    syncFigurineData();
+    await syncFigurineData();
   }
 }
 

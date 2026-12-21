@@ -1,0 +1,13 @@
+{
+  "name": "cycladic-figurines-atlas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs",
+    "test:static": "node scripts/test.mjs --static-only"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
