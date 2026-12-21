@@ -552,6 +552,15 @@ async function verifyUrl(cdp, url, label, port) {
     // On-page Context Sections: verify drawer removed, sections visible, filters work
     const contextDrawerRemoved = await cdp.eval(`!document.getElementById('context-drawer')`);
     const islandCards = await cdp.eval(`document.querySelectorAll('#section-islands [data-island-card]').length`);
+    const mapStats = await cdp.eval(`(() => ({
+      shapes: document.querySelectorAll('#section-islands .islands-map-svg path.island-shape').length,
+      pins: document.querySelectorAll('#section-islands .islands-map-svg [data-map-island]').length,
+      context: document.querySelectorAll('#section-islands .islands-map-svg path.map-land-context').length,
+    }))()`);
+    await cdp.eval(`document.querySelector('#section-islands [data-map-island="naxos"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+    await sleep(100);
+    const naxosActive = await cdp.eval(`document.querySelector('#section-islands [data-map-island="naxos"]').classList.contains('is-active') && document.getElementById('island-card-naxos').classList.contains('is-highlighted')`);
+    const mapVectorCheck = mapStats.shapes === 6 && mapStats.pins === 7 && mapStats.context >= 12 && naxosActive;
     const meaningVisible = await cdp.eval(`Boolean(document.querySelector('#section-meaning .info-card'))`);
     const ec3DeepDiveLink = await cdp.eval(
       `Boolean(document.querySelector('#era-ec3 .era-deep-link[href="#meaning-post-canonical"]'))`,
@@ -622,6 +631,7 @@ async function verifyUrl(cdp, url, label, port) {
       compareRows === 8 &&
       contextDrawerRemoved &&
       islandCards === 7 &&
+      mapVectorCheck &&
       meaningVisible &&
       ec3DeepDiveLink &&
       postCanonicalFactors === 4 &&
@@ -664,6 +674,7 @@ async function verifyUrl(cdp, url, label, port) {
             compareRows,
             contextDrawerRemoved,
             islandCards,
+            mapVectorCheck,
             meaningVisible,
             ec3DeepDiveLink,
             postCanonicalFactors,

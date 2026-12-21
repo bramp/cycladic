@@ -2428,8 +2428,7 @@ input[type="checkbox"].switch-fallback:checked::after {
 .map-frame {
   border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
-  background:
-    radial-gradient(circle at 48% 50%, rgba(44, 94, 122, 0.09) 0%, rgba(44, 94, 122, 0.03) 60%, rgba(239, 236, 230, 0.35) 100%);
+  background: var(--surface-card);
   padding: 0.75rem;
 }
 
@@ -2437,20 +2436,162 @@ input[type="checkbox"].switch-fallback:checked::after {
   width: 100%;
   height: auto;
   display: block;
+  border-radius: calc(var(--radius-lg) - 0.35rem);
+  border: 1px solid rgba(44, 94, 122, 0.14);
+}
+
+.map-graticule line {
+  stroke: rgba(44, 94, 122, 0.12);
+  stroke-width: 0.75;
+  stroke-dasharray: 3 4;
+}
+
+.map-graticule-labels text {
+  font-family: var(--font-sans);
+  font-size: 7.5px;
+  fill: rgba(44, 94, 122, 0.72);
+  letter-spacing: 0.04em;
+  paint-order: stroke;
+  stroke: rgba(235, 241, 244, 0.85);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.map-water-label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  fill: rgba(44, 94, 122, 0.36);
+  pointer-events: none;
+}
+
+.map-land-context {
+  fill: #EDE8DF;
+  stroke: rgba(44, 94, 122, 0.32);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+
+.map-context-label {
+  font-family: var(--font-sans);
+  font-size: 7.5px;
+  fill: rgba(28, 35, 43, 0.5);
+  pointer-events: none;
+}
+
+.map-context-label--region {
+  font-size: 8.5px;
+  font-style: italic;
+  letter-spacing: 0.18em;
+  fill: rgba(28, 35, 43, 0.42);
 }
 
 .map-pin {
   cursor: pointer;
 }
 
-.map-pin circle.pin-body {
-  transition: fill 0.2s ease, stroke 0.2s ease, r 0.2s ease;
+.map-pin:focus-visible {
+  outline: none;
 }
 
-.map-pin:hover circle.pin-body,
-.map-pin.is-active circle.pin-body {
+.map-pin .island-shape {
+  fill: #FAF8F4;
+  stroke: var(--azurite);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  transition: fill 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
+}
+
+.map-pin:hover .island-shape,
+.map-pin:focus-visible .island-shape,
+.map-pin.is-active .island-shape {
   fill: var(--cinnabar);
   stroke: var(--slate);
+  stroke-width: 1.8;
+}
+
+.map-pin .pin-dot {
+  fill: var(--azurite);
+  transition: fill 0.2s ease;
+  pointer-events: none;
+}
+
+.map-pin:hover .pin-dot,
+.map-pin:focus-visible .pin-dot,
+.map-pin.is-active .pin-dot {
+  fill: var(--alabaster);
+}
+
+.map-pin .pin-subsite-ring {
+  fill: rgba(184, 90, 67, 0.18);
+  stroke: rgba(184, 90, 67, 0.55);
+  stroke-width: 1;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.map-pin .pin-subsite {
+  fill: var(--cinnabar);
+  stroke: var(--slate);
+  stroke-width: 1.4;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.map-pin:hover .pin-subsite,
+.map-pin:focus-visible .pin-subsite,
+.map-pin.is-active .pin-subsite {
+  fill: var(--slate);
+  stroke: var(--alabaster);
+}
+
+.map-label {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--slate);
+  paint-order: stroke;
+  stroke: rgba(247, 245, 240, 0.9);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  transition: fill 0.2s ease;
+  pointer-events: none;
+}
+
+.map-pin:hover .map-label,
+.map-pin:focus-visible .map-label,
+.map-pin.is-active .map-label {
+  fill: var(--cinnabar);
+}
+
+.map-compass circle {
+  fill: rgba(247, 245, 240, 0.72);
+  stroke: rgba(44, 94, 122, 0.4);
+  stroke-width: 1;
+}
+
+.map-compass polygon {
+  fill: var(--slate);
+}
+
+.map-compass text {
+  font-family: var(--font-sans);
+  font-size: 8px;
+  font-weight: 600;
+  fill: var(--slate);
+  letter-spacing: 0.08em;
+}
+
+.map-scale-bar line {
+  stroke: var(--slate);
+  stroke-width: 1.25;
+}
+
+.map-scale-bar text {
+  font-family: var(--font-sans);
+  font-size: 8px;
+  font-weight: 500;
+  fill: var(--slate-muted);
 }
 
 .map-note {

@@ -1,6 +1,6 @@
 # Cycladic Figurines Atlas Makefile
 
-.PHONY: all install format format-check analyze test test-ci fix icons photos crop-editor upgrade
+.PHONY: all install format format-check analyze test test-ci fix icons photos crop-editor map upgrade
 
 all: format-check analyze test
 
@@ -33,6 +33,9 @@ photos:
 
 crop-editor:
 	node scripts/crop-editor.mjs
+
+map:
+	node scripts/build-map.mjs
 
 upgrade:
 	@echo "Workflow action SHAs in .github/workflows are updated weekly by Dependabot."

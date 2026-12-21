@@ -38,15 +38,41 @@ export function initContextSections({
   function renderIslandsSection() {
     if (!islandsMount) return;
 
+    const contextLandmasses = (islands.mapContext?.landmasses || [])
+      .map((land) => `<path class="map-land-context" d="${escapeHTML(land.path)}" />`)
+      .join('');
+
+    const contextLabels = (
+      islands.mapContext?.labels ||
+      (islands.mapContext?.landmasses || [])
+        .filter((land) => land.name)
+        .map((land) => ({
+          name: land.name,
+          x: land.labelX,
+          y: land.labelY,
+          isRegion: land.name === land.name.toUpperCase(),
+        }))
+    )
+      .map(
+        (lbl) =>
+          `<text class="map-context-label${lbl.isRegion ? ' map-context-label--region' : ''}" x="${lbl.x}" y="${lbl.y}" text-anchor="middle">${escapeHTML(lbl.name)}</text>`,
+      )
+      .join('');
+
     const mapPins = islands.islands
       .map((isl) => {
-        const fill = isl.isSubsite ? '#B85A43' : '#EFECE6';
-        const stroke = isl.isSubsite ? '#1C232B' : '#2C5E7A';
-        const labelDy = isl.id === 'phylakopi' ? -15 : isl.id === 'melos' ? isl.radius + 16 : isl.radius + 15;
+        const lx = isl.labelX ?? isl.mapX;
+        const ly = isl.labelY ?? isl.mapY;
+        const anchor = isl.labelAnchor || 'middle';
+        const shape = isl.path
+          ? `<path class="island-shape" d="${escapeHTML(isl.path)}" />
+             <circle class="pin-dot" cx="${isl.mapX}" cy="${isl.mapY}" r="3" />`
+          : `<circle class="pin-subsite-ring" cx="${isl.mapX}" cy="${isl.mapY}" r="8" />
+             <circle class="pin-body pin-subsite" cx="${isl.mapX}" cy="${isl.mapY}" r="${isl.radius || 4.5}" />`;
         return `
-          <g class="map-pin" data-map-island="${escapeHTML(isl.id)}" tabindex="0" role="button" aria-label="Highlight ${escapeHTML(isl.name)}">
-            <circle class="pin-body" cx="${isl.mapX}" cy="${isl.mapY}" r="${isl.radius}" fill="${fill}" stroke="${stroke}" stroke-width="${isl.isSubsite ? 1.5 : 1.8}" />
-            <text x="${isl.mapX}" y="${isl.mapY + labelDy}" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1C232B">${escapeHTML(isl.name)}</text>
+          <g class="map-pin${isl.isSubsite ? ' map-pin--subsite' : ''}" data-map-island="${escapeHTML(isl.id)}" tabindex="0" role="button" aria-label="Highlight ${escapeHTML(isl.name)}">
+            ${shape}
+            <text class="map-label" x="${lx}" y="${ly}" text-anchor="${escapeHTML(anchor)}">${escapeHTML(isl.name)}</text>
           </g>
         `;
       })
@@ -71,14 +97,51 @@ export function initContextSections({
     islandsMount.innerHTML = `
       <div class="islands-layout">
         <div class="map-frame islands-map-wrap">
-          <svg viewBox="${escapeHTML(islands.mapViewBox || '0 0 520 360')}" class="islands-map-svg" role="img" aria-label="Schematic map of the Cycladic islands">
-            <g fill="none" stroke="rgba(44, 94, 122, 0.14)" stroke-width="1" stroke-dasharray="4 6">
-              <circle cx="290" cy="195" r="95" />
-              <circle cx="290" cy="195" r="158" />
+          <svg viewBox="${escapeHTML(islands.mapViewBox || '0 0 600 450')}" class="islands-map-svg" role="img" aria-label="Geographic vector map of the Cycladic islands in the Aegean Sea">
+            <defs>
+              <linearGradient id="aegean-sea-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#EBF1F4" />
+                <stop offset="100%" stop-color="#DCE6EC" />
+              </linearGradient>
+              <clipPath id="aegean-map-clip">
+                <rect width="600" height="450" rx="8" />
+              </clipPath>
+            </defs>
+            <rect width="600" height="450" rx="8" fill="url(#aegean-sea-grad)" />
+            <g clip-path="url(#aegean-map-clip)">
+              <g class="map-graticule" aria-hidden="true">
+                <line x1="120" y1="0" x2="120" y2="450" />
+                <line x1="320" y1="0" x2="320" y2="450" />
+                <line x1="520" y1="0" x2="520" y2="450" />
+                <line x1="0" y1="25" x2="600" y2="25" />
+                <line x1="0" y1="275" x2="600" y2="275" />
+              </g>
+              <text class="map-water-label" x="50" y="340">AEGEAN SEA</text>
+              <g class="map-context-layer" aria-hidden="true">${contextLandmasses}</g>
+              <g class="map-graticule-labels" aria-hidden="true">
+                <text x="124" y="442">24°E</text>
+                <text x="324" y="442">25°E</text>
+                <text x="524" y="442">26°E</text>
+                <text x="8" y="21">38°N</text>
+                <text x="8" y="271">37°N</text>
+              </g>
+              <g class="map-context-labels" aria-hidden="true">${contextLabels}</g>
+              ${mapPins}
             </g>
-            <text x="18" y="26" font-family="Inter, system-ui, sans-serif" font-size="9.5" letter-spacing="2" fill="#2C5E7A" font-weight="600">AEGEAN SEA · CYCLADIC ARCHIPELAGO</text>
-            <line x1="124" y1="258" x2="102" y2="274" stroke="#B85A43" stroke-width="1" stroke-dasharray="2 2"/>
-            ${mapPins}
+            <g class="map-compass" transform="translate(558, 36)" aria-hidden="true">
+              <circle cx="0" cy="0" r="16" />
+              <polygon points="0,-12 4,3 0,0 -4,3" />
+              <text x="0" y="-19" text-anchor="middle">N</text>
+            </g>
+            <g class="map-scale-bar" transform="translate(20, 412)" aria-hidden="true">
+              <line x1="0" y1="6" x2="112.5" y2="6" />
+              <line x1="0" y1="2" x2="0" y2="10" />
+              <line x1="56.25" y1="3" x2="56.25" y2="9" />
+              <line x1="112.5" y1="2" x2="112.5" y2="10" />
+              <text x="0" y="-2">0</text>
+              <text x="56.25" y="-2" text-anchor="middle">25</text>
+              <text x="112.5" y="-2" text-anchor="end">50 km</text>
+            </g>
           </svg>
           <p class="map-note">${escapeHTML(islands.mapNote)}</p>
         </div>
@@ -95,6 +158,19 @@ export function initContextSections({
           activate();
         }
       });
+    });
+
+    islandsMount.querySelectorAll('[data-island-card]').forEach((card) => {
+      const setMapActive = (active) => {
+        const id = card.dataset.islandCard;
+        islandsMount.querySelectorAll('[data-map-island]').forEach((pin) => {
+          pin.classList.toggle('is-active', active && pin.dataset.mapIsland === id);
+        });
+      };
+      card.addEventListener('mouseenter', () => setMapActive(true));
+      card.addEventListener('mouseleave', () => setMapActive(false));
+      card.addEventListener('focusin', () => setMapActive(true));
+      card.addEventListener('focusout', () => setMapActive(false));
     });
 
     bindFigurineChips(islandsMount);
