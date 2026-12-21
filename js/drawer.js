@@ -74,6 +74,10 @@ export function initSpecimenDrawer({
       )
       .join('');
 
+    const museumCredit = activeItem?.type === 'photo'
+      ? [activeItem.museum, activeItem.accession, activeItem.photographer].filter(Boolean).join(' · ')
+      : '';
+
     metaCardEl.innerHTML = `
       <div class="meta-card-head">
         <h2 class="section-heading" style="margin:0;">Source, License &amp; Provenance</h2>
@@ -89,12 +93,12 @@ export function initSpecimenDrawer({
           <span class="meta-val">${escapeHTML(verifiedText)}</span>
         </div>
         <div>
-          <span class="meta-key">Polycount / Target</span>
-          <span class="meta-val">${escapeHTML(poly)}</span>
+          <span class="meta-key">${activeItem?.type === 'photo' ? 'Photo Credit' : 'Polycount / Target'}</span>
+          <span class="meta-val">${escapeHTML(activeItem?.type === 'photo' ? museumCredit : poly)}</span>
         </div>
         <div>
-          <span class="meta-key">Local .glb Asset</span>
-          <span class="meta-val">${fig.downloadUrl ? escapeHTML(fig.downloadUrl) : 'Not bundled (fallback active)'}</span>
+          <span class="meta-key">${activeItem?.type === 'photo' ? 'Active Asset' : 'Local .glb Asset'}</span>
+          <span class="meta-val">${activeItem?.type === 'photo' ? escapeHTML(activeItem.url) : (fig.downloadUrl ? escapeHTML(fig.downloadUrl) : 'Not bundled (fallback active)')}</span>
         </div>
       </div>
       <p class="meta-note">${escapeHTML(fig.archiveNotes || '')}</p>

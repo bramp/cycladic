@@ -155,6 +155,28 @@ export function initContextSections({
       )
       .join('');
 
+    const photoCreditItems = [];
+    for (const fig of atlas.figurines || []) {
+      for (const item of fig.media || []) {
+        if (item.type !== 'photo') continue;
+        const licEl = item.licenseUrl
+          ? `<a class="photo-license-badge" href="${escapeHTML(item.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.license)}</a>`
+          : `<span class="photo-license-badge">${escapeHTML(item.license)}</span>`;
+        photoCreditItems.push(`
+          <li>
+            <div>
+              <strong>${escapeHTML(fig.name)}</strong> — ${escapeHTML(item.specimenTitle || item.label)}
+              <div class="info-card-sub">${escapeHTML([item.museum, item.accession, item.photographer].filter(Boolean).join(' · '))}</div>
+            </div>
+            <div class="photo-credit-actions">
+              ${licEl}
+              <a class="ext-link" href="${escapeHTML(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Source ↗</a>
+            </div>
+          </li>
+        `);
+      }
+    }
+
     meaningMount.innerHTML = `
       <div class="section-stack">
         <p class="section-lead">${escapeHTML(cm.intro)}</p>
@@ -168,6 +190,10 @@ export function initContextSections({
             <h3 class="section-heading">Archaeological &amp; Museum Sources</h3>
             <ul class="source-list">${sources}</ul>
           </div>
+        </div>
+        <div>
+          <h3 class="section-heading">Photograph Credits &amp; Open Licenses (${photoCreditItems.length} Self-Hosted Images)</h3>
+          <ul id="photo-credits" class="source-list photo-credits-list">${photoCreditItems.join('')}</ul>
         </div>
       </div>
     `;

@@ -251,6 +251,40 @@ export function createMediaViewer({ stageEl, captionEl, pigmentRowEl }) {
     rafId = requestAnimationFrame(renderProceduralFrame);
   }
 
+  function mountPhoto(specimen, item) {
+    stopLoop();
+    if (pigmentRowEl) pigmentRowEl.hidden = true;
+    const creditParts = [item.museum, item.accession].filter(Boolean).join(' · ');
+    const artist = item.photographer ? `Photo: ${item.photographer}` : '';
+    const licenseBadge = item.licenseUrl
+      ? `<a class="photo-license-badge" href="${escapeHTML(item.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.license)}</a>`
+      : `<span class="photo-license-badge">${escapeHTML(item.license)}</span>`;
+    const sourceLink = item.sourceUrl
+      ? `<a class="ext-link" href="${escapeHTML(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Source ↗</a>`
+      : '';
+
+    stageEl.innerHTML = `
+      <div class="viewer-photo">
+        <img
+          src="${escapeHTML(item.url)}"
+          alt="${escapeHTML(item.specimenTitle || specimen.name)}"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+      <div class="photo-credit-bar">
+        <div class="photo-credit-text">
+          <strong>${escapeHTML(creditParts)}</strong>
+          ${artist ? `<span>${escapeHTML(artist)}</span>` : ''}
+        </div>
+        <div class="photo-credit-actions">
+          ${licenseBadge}
+          ${sourceLink}
+        </div>
+      </div>
+    `;
+  }
+
   function mountImage(specimen, item) {
     stopLoop();
     if (pigmentRowEl) pigmentRowEl.hidden = true;
@@ -346,7 +380,9 @@ export function createMediaViewer({ stageEl, captionEl, pigmentRowEl }) {
       if (captionEl) {
         captionEl.textContent = item.caption || '';
       }
-      if (item.type === 'glb' && item.url) {
+      if (item.type === 'photo' && item.url) {
+        mountPhoto(specimen, item);
+      } else if (item.type === 'glb' && item.url) {
         mountGLB(specimen, item);
       } else if (item.type === 'image' && item.url) {
         mountImage(specimen, item);

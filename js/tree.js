@@ -17,6 +17,9 @@ function tierShortTitle(tier) {
 
 function renderNodeHTML(fig) {
   const specialCls = fig.isSpecial ? ' tree-node--special' : '';
+  const thumb = fig.thumbnail
+    ? `<img class="node-photo" src="${escapeHTML(fig.thumbnail)}" alt="" loading="lazy" decoding="async" />`
+    : getSilhouetteSVG(fig.id);
   return `
     <button
       type="button"
@@ -24,7 +27,7 @@ function renderNodeHTML(fig) {
       class="tree-node${specialCls}"
     >
       <div class="node-thumb">
-        ${getSilhouetteSVG(fig.id)}
+        ${thumb}
       </div>
       <div class="node-body">
         <div class="node-dates">${escapeHTML(fig.dates)}</div>
