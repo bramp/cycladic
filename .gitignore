@@ -10,3 +10,6 @@ _site/
 
 # Dependencies (when JS tooling is added)
 node_modules/
+
+# Cached raw source originals for photo optimization
+.cache/
