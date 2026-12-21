@@ -118,7 +118,7 @@
           Placeholder / 2D-only
         </span>
       </div>
-      <span class="legend-hint">Click any specimen → Media Drawer &amp; Compare</span>
+      <span class="legend-hint">Click any specimen → Inspect &amp; Compare</span>
     </div>
 
     <div id="atlas-canvas" class="atlas-canvas" aria-live="polite">
@@ -186,16 +186,16 @@
   </footer>
 
   <!-- ========================================================= -->
-  <!-- SPECIMEN SLIDE-OVER DRAWER (<dialog>)                     -->
+  <!-- SPECIMEN FULL-PAGE MODAL (<dialog>)                       -->
   <!-- ========================================================= -->
-  <dialog id="specimen-drawer" class="drawer-dialog" closedby="any" aria-labelledby="drawer-title">
+  <dialog id="specimen-drawer" class="fullscreen-dialog" closedby="any" aria-labelledby="drawer-title">
     <div class="dialog-header">
       <div>
         <div id="drawer-era" class="dialog-eyebrow"></div>
         <h1 id="drawer-title" class="dialog-title">Specimen</h1>
       </div>
       <div class="dialog-header-actions">
-        <button type="button" id="drawer-close" class="icon-btn" aria-label="Close specimen drawer">
+        <button type="button" id="drawer-close" class="icon-btn" aria-label="Close specimen modal">
           <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -203,7 +203,7 @@
       </div>
     </div>
 
-    <div class="dialog-body">
+    <div class="dialog-body specimen-body">
       <div class="viewer-section">
         <div id="drawer-media-tabs" class="tablist media-strip" role="tablist" aria-label="Specimen media views"></div>
 

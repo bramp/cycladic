@@ -94,6 +94,23 @@ function runStaticAudit() {
     }
   }
 
+  const postCanonicalNote = atlas.contextAndMeaning?.postCanonicalNote;
+  if (postCanonicalNote) {
+    if (!Array.isArray(postCanonicalNote.factors) || postCanonicalNote.factors.length !== 4) {
+      errors.push('contextAndMeaning.postCanonicalNote.factors must contain exactly 4 items');
+    }
+    for (const fid of postCanonicalNote.relatedFigurineIds || []) {
+      if (!figIds.has(fid)) {
+        errors.push(`postCanonicalNote.relatedFigurineIds references missing figurine "${fid}"`);
+      }
+    }
+    for (const fid of postCanonicalNote.comparePair || []) {
+      if (!figIds.has(fid)) {
+        errors.push(`postCanonicalNote.comparePair references missing figurine "${fid}"`);
+      }
+    }
+  }
+
   let inspirationPhotoCount = 0;
   for (const item of inspirations.items) {
     for (const fid of item.relatedFigurineIds) {
@@ -428,6 +445,10 @@ async function verifyUrl(cdp, url, label, port) {
     await cdp.eval(`document.querySelector('[data-node-id="spedos"]').click()`);
     await sleep(450);
     const drawerOpen = await cdp.eval(`document.getElementById('specimen-drawer').open`);
+    const specimenFullPage = await cdp.eval(`(() => {
+      const r = document.getElementById('specimen-drawer').getBoundingClientRect();
+      return r.width >= window.innerWidth - 2 && r.height >= window.innerHeight - 2;
+    })()`);
     const photo1 = await cdp.eval(`(() => {
       const img = document.querySelector('.viewer-photo img');
       return { src: img?.getAttribute('src') || '', loaded: Boolean(img && img.complete && img.naturalWidth > 0), hasCredit: Boolean(document.querySelector('.photo-credit-bar')) };
@@ -468,6 +489,25 @@ async function verifyUrl(cdp, url, label, port) {
     const contextDrawerRemoved = await cdp.eval(`!document.getElementById('context-drawer')`);
     const islandCards = await cdp.eval(`document.querySelectorAll('#section-islands [data-island-card]').length`);
     const meaningVisible = await cdp.eval(`Boolean(document.querySelector('#section-meaning .info-card'))`);
+    const ec3DeepDiveLink = await cdp.eval(
+      `Boolean(document.querySelector('#era-ec3 .era-deep-link[href="#meaning-post-canonical"]'))`,
+    );
+    const postCanonicalFactors = await cdp.eval(
+      `document.querySelectorAll('#meaning-post-canonical .spotlight-factor').length`,
+    );
+    await cdp.eval(`document.querySelector('#meaning-post-canonical [data-compare-a="spedos"][data-compare-b="phylakopi"]').click()`);
+    await sleep(250);
+    const postCanonicalCompare = await cdp.eval(`({
+      open: document.getElementById('compare-modal').open,
+      nameA: document.getElementById('cmp-name-a').textContent,
+      nameB: document.getElementById('cmp-name-b').textContent,
+    })`);
+    const postCanonicalCompareOk =
+      postCanonicalCompare.open &&
+      postCanonicalCompare.nameA === 'Spedos' &&
+      postCanonicalCompare.nameB === 'Phylakopi I';
+    await cdp.eval(`document.getElementById('compare-clear').click()`);
+    await sleep(350);
     const photoCreditListsRemoved = await cdp.eval(
       `!document.getElementById('photo-credits') && !document.getElementById('afterlives-photo-credits')`,
     );
@@ -507,6 +547,7 @@ async function verifyUrl(cdp, url, label, port) {
       treePhotosLoaded.count === 12 &&
       treePhotosLoaded.loaded === 12 &&
       drawerOpen &&
+      specimenFullPage &&
       photoVariantSwitched &&
       pigmentState &&
       archiveLinkPresent &&
@@ -517,6 +558,9 @@ async function verifyUrl(cdp, url, label, port) {
       contextDrawerRemoved &&
       islandCards === 7 &&
       meaningVisible &&
+      ec3DeepDiveLink &&
+      postCanonicalFactors === 4 &&
+      postCanonicalCompareOk &&
       photoCreditListsRemoved &&
       afterlifePhotosLoaded.count === 6 &&
       afterlifePhotosLoaded.loaded === 6 &&
@@ -543,6 +587,7 @@ async function verifyUrl(cdp, url, label, port) {
             footerCheck,
             treePhotosLoaded,
             drawerOpen,
+            specimenFullPage,
             photoVariantSwitched,
             pigmentState,
             archiveLinkPresent,
@@ -553,6 +598,9 @@ async function verifyUrl(cdp, url, label, port) {
             contextDrawerRemoved,
             islandCards,
             meaningVisible,
+            ec3DeepDiveLink,
+            postCanonicalFactors,
+            postCanonicalCompareOk,
             photoCreditListsRemoved,
             afterlifePhotosLoaded,
             rightsPlaques,
