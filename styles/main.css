@@ -1350,14 +1350,9 @@ dialog[open][data-closing] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 0.75rem;
   flex-shrink: 0;
-}
-
-.dialog-footer-hint {
-  font-size: 0.76rem;
-  color: var(--slate-muted);
 }
 
 /* Full-page specimen modal layout */
@@ -1566,6 +1561,58 @@ dialog[open][data-closing] {
   background: radial-gradient(circle at 50% 38%, #6D7070 0%, #4E5152 100%);
   padding: 0.75rem;
   overflow: hidden;
+}
+
+.viewer-photo-caption {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  background: var(--surface-card);
+  border-top: 1px solid var(--hairline);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--slate);
+}
+
+.viewer-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.65rem;
+}
+
+.viewer-nav-bar[hidden] {
+  display: none;
+}
+
+.viewer-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.38rem 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-card);
+  color: var(--slate);
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.viewer-nav-btn:hover {
+  border-color: var(--azurite);
+  color: var(--azurite);
+  background: var(--azurite-soft);
+}
+
+.viewer-nav-counter {
+  font-size: 0.74rem;
+  color: var(--slate-muted);
+  text-align: center;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .viewer-photo img {
@@ -1859,8 +1906,8 @@ input[type="checkbox"].switch-fallback:checked::after {
   display: flex;
   align-items: flex-start;
   gap: 0.6rem;
-  font-size: 0.84rem;
-  line-height: 1.48;
+  font-size: 0.89rem;
+  line-height: 1.65;
   color: var(--slate);
 }
 
@@ -1870,7 +1917,7 @@ input[type="checkbox"].switch-fallback:checked::after {
   height: 0.38rem;
   border-radius: 50%;
   background: var(--cinnabar);
-  margin-top: 0.45rem;
+  margin-top: 0.56rem;
   flex-shrink: 0;
 }
 

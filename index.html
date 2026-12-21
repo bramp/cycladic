@@ -1230,6 +1230,17 @@
         <div id="drawer-media-tabs" class="tablist media-strip" role="tablist" aria-label="Specimen media views"></div>
 
         <div id="drawer-viewer-stage" class="viewer-frame"></div>
+
+        <div id="drawer-viewer-nav" class="viewer-nav-bar">
+          <button type="button" id="drawer-media-prev" class="viewer-nav-btn" aria-label="Previous view">
+            <span aria-hidden="true">‹</span> Prev
+          </button>
+          <span id="drawer-media-counter" class="viewer-nav-counter"></span>
+          <button type="button" id="drawer-media-next" class="viewer-nav-btn" aria-label="Next view">
+            Next <span aria-hidden="true">›</span>
+          </button>
+        </div>
+
         <p id="drawer-viewer-caption" class="viewer-caption"></p>
 
         <label id="drawer-pigment-row" class="switch-row" for="drawer-pigment-switch">
@@ -1259,7 +1270,6 @@
     </div>
 
     <div class="dialog-footer">
-      <span class="dialog-footer-hint">Relative cm scale &amp; trait table</span>
       <button type="button" id="btn-start-compare" class="btn btn-azurite">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />

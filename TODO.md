@@ -10,12 +10,12 @@
 [x] The primary finds sections seems a little repeative. E.g for Violin-Shaped (Schematic (Pelos Type)), it is  "Melos (Pelos),Naxos, Paros, Amorgos Melos ↗ Naxos ↗ Paros ↗ Amorgos ↗""
 [x] THe "Violin-Shaped (Schematic (Pelos Type))" section has too many brace characters.
 
-[ ] THe style of some of the text in the modal is inconsisent. "Evolutionary Notes" contents is larger than the "Key Identifiers
+[x] THe style of some of the text in the modal is inconsisent. "Evolutionary Notes" contents is larger than the "Key Identifiers
 " contents
 
-[ ] The images of the figurines, has Source / copyright right below them, and then outside of the box the description. I think it should be Image, Description, then Source/Copyright
-[ ] On the modal I think there should be clearer / easier next/prev buttons to cycle though the photos
-[ ] There is a "Relative cm scale & trait table" which I don't know what it refers to?
+[x] The images of the figurines, has Source / copyright right below them, and then outside of the box the description. I think it should be Image, Description, then Source/Copyright
+[x] On the modal I think there should be clearer / easier next/prev buttons to cycle though the photos
+[x] There is a "Relative cm scale & trait table" which I don't know what it refers to?
 
 [ ] Can we do a review of the site, using some Web framework / benchmark to determine how accessible, performant, and well designed it is.
 
@@ -26,3 +26,11 @@
 [ ] Should the boxes under "Context & Meaning" have justified text, to make it easier to read?
 
 [ ] I don't think the Sources & Citations in the footer links anywhere useful.
+
+[ ] What are the 2D Archival Plate - they don't always look like the figure. Are they useful?
+
+[ ] Populate the 3D models!
+
+[ ] We may want to rethink the compare UX a little. Make it easier to switch models - and fix when we click X, it drops us back into compare.
+
+[ ] The modal should not be fullscreen, and should show a little of the background - so users know to click the X.

@@ -262,6 +262,9 @@ export function createMediaViewer({ stageEl, captionEl, pigmentRowEl }) {
     const sourceLink = item.sourceUrl
       ? `<a class="ext-link" href="${escapeHTML(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Source ↗</a>`
       : '';
+    const captionBlock = item.caption
+      ? `<p class="viewer-photo-caption">${escapeHTML(item.caption)}</p>`
+      : '';
 
     stageEl.innerHTML = `
       <div class="viewer-photo">
@@ -272,6 +275,7 @@ export function createMediaViewer({ stageEl, captionEl, pigmentRowEl }) {
           decoding="async"
         />
       </div>
+      ${captionBlock}
       <div class="photo-credit-bar">
         <div class="photo-credit-text">
           <strong>${escapeHTML(creditParts)}</strong>
@@ -377,10 +381,17 @@ export function createMediaViewer({ stageEl, captionEl, pigmentRowEl }) {
   return {
     showMedia(specimen, item) {
       activeSpecimen = specimen;
+      const isPhoto = item.type === 'photo' && item.url;
       if (captionEl) {
-        captionEl.textContent = item.caption || '';
+        if (isPhoto) {
+          captionEl.textContent = '';
+          captionEl.hidden = true;
+        } else {
+          captionEl.textContent = item.caption || '';
+          captionEl.hidden = !item.caption;
+        }
       }
-      if (item.type === 'photo' && item.url) {
+      if (isPhoto) {
         mountPhoto(specimen, item);
       } else if (item.type === 'glb' && item.url) {
         mountGLB(specimen, item);

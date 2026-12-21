@@ -514,16 +514,30 @@ async function verifyUrl(cdp, url, label, port) {
       return r.width >= window.innerWidth - 2 && r.height >= window.innerHeight - 2;
     })()`);
     const photo1 = await cdp.eval(`(() => {
-      const img = document.querySelector('.viewer-photo img');
-      return { src: img?.getAttribute('src') || '', loaded: Boolean(img && img.complete && img.naturalWidth > 0), hasCredit: Boolean(document.querySelector('.photo-credit-bar')) };
+      const stage = document.getElementById('drawer-viewer-stage');
+      const img = stage.querySelector('.viewer-photo img');
+      const cap = stage.querySelector('.viewer-photo-caption');
+      const cred = stage.querySelector('.photo-credit-bar');
+      const outerCap = document.getElementById('drawer-viewer-caption');
+      const orderOk = Boolean(cap && cred && (cap.compareDocumentPosition(cred) & Node.DOCUMENT_POSITION_FOLLOWING));
+      return {
+        src: img?.getAttribute('src') || '',
+        loaded: Boolean(img && img.complete && img.naturalWidth > 0),
+        hasCredit: Boolean(cred),
+        orderOk,
+        outerHidden: Boolean(outerCap && outerCap.hidden),
+      };
     })()`);
-    await cdp.eval(`document.querySelector('[data-media-idx="1"]').click()`);
+    await cdp.eval(`document.getElementById('drawer-media-next').click()`);
     await sleep(350);
     const photo2 = await cdp.eval(`(() => {
       const img = document.querySelector('.viewer-photo img');
       return { src: img?.getAttribute('src') || '', loaded: Boolean(img && img.complete && img.naturalWidth > 0) };
     })()`);
-    const photoVariantSwitched = photo1.loaded && photo2.loaded && photo1.hasCredit && photo1.src !== photo2.src;
+    await cdp.eval(`document.getElementById('drawer-media-prev').click()`);
+    await sleep(200);
+    const backToPhoto1 = await cdp.eval(`document.querySelector('.viewer-photo img')?.getAttribute('src') === ${JSON.stringify(photo1.src)}`);
+    const photoVariantSwitched = photo1.loaded && photo2.loaded && photo1.hasCredit && photo1.orderOk && photo1.outerHidden && backToPhoto1 && photo1.src !== photo2.src;
     await cdp.eval(`document.querySelector('[data-media-idx="4"]').click()`);
     await sleep(150);
     await cdp.eval(`document.getElementById('drawer-pigment-switch').click()`);

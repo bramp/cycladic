@@ -25,6 +25,10 @@ export function initSpecimenDrawer({
   const closeBtn = dialog.querySelector('#drawer-close');
   const mediaTabsEl = dialog.querySelector('#drawer-media-tabs');
   const stageEl = dialog.querySelector('#drawer-viewer-stage');
+  const navBarEl = dialog.querySelector('#drawer-viewer-nav');
+  const prevBtn = dialog.querySelector('#drawer-media-prev');
+  const nextBtn = dialog.querySelector('#drawer-media-next');
+  const counterEl = dialog.querySelector('#drawer-media-counter');
   const captionEl = dialog.querySelector('#drawer-viewer-caption');
   const pigmentRowEl = dialog.querySelector('#drawer-pigment-row');
   const pigmentInput = dialog.querySelector('#drawer-pigment-switch');
@@ -37,6 +41,12 @@ export function initSpecimenDrawer({
   let currentSpecimen = null;
   let activeMediaIndex = 0;
 
+  function stepMedia(delta) {
+    const media = currentSpecimen?.media || [];
+    if (media.length <= 1) return;
+    selectMedia((activeMediaIndex + delta + media.length) % media.length);
+  }
+
   const viewer = createMediaViewer({ stageEl, captionEl, pigmentRowEl });
 
   wireDialog(dialog, {
@@ -45,6 +55,17 @@ export function initSpecimenDrawer({
   enhanceSwitches(dialog);
 
   closeBtn.addEventListener('click', () => closeTopLayer(dialog));
+  prevBtn?.addEventListener('click', () => stepMedia(-1));
+  nextBtn?.addEventListener('click', () => stepMedia(1));
+
+  dialog.addEventListener('keydown', (e) => {
+    if (!dialog.open) return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const tag = e.target?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.getAttribute?.('role') === 'tab') return;
+    e.preventDefault();
+    stepMedia(e.key === 'ArrowLeft' ? -1 : 1);
+  });
 
   pigmentInput.addEventListener('change', () => {
     const checked = pigmentInput.checked;
@@ -127,6 +148,10 @@ export function initSpecimenDrawer({
 
     viewer.setPigment(getPigment());
     viewer.showMedia(currentSpecimen, item);
+    if (navBarEl) navBarEl.hidden = media.length <= 1;
+    if (counterEl && item) {
+      counterEl.textContent = `${activeMediaIndex + 1} / ${media.length} · ${item.label}`;
+    }
     renderMetaCard(currentSpecimen, item);
   }
 
