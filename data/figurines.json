@@ -226,7 +226,7 @@
       "verificationLabel": "Museum Archive Lead",
       "sourceUrl": "https://sketchfab.com/cycladic_museum",
       "viewerUrl": "https://sketchfab.com/cycladic_museum",
-      "downloadUrl": "./assets/models/violin-pelos.glb",
+      "downloadUrl": "./assets/models/violin-badisches.glb",
       "archiveNotes": "Anchor for EC I branch. Listed on Museum of Cycladic Art Sketchfab profile as 'Violin-shaped figurine'; verify embed vs. download permissions on listing.",
       "media": [
         {
@@ -259,7 +259,17 @@
         },
         {
           "type": "glb",
-          "label": "3D Scan — Violin Type (CC BY-SA)",
+          "label": "3D Scan — Badisches Landesmuseum",
+          "url": "./assets/models/violin-badisches.glb",
+          "credit": "Badisches Landesmuseum Karlsruhe, acc. 65/48 (Sketchfab)",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://sketchfab.com/3d-models/violinidol-4e860db0355b4c1ea571730d13a16c6d",
+          "caption": "Violinidol (Early Cycladic I, c. 3000–2700 BCE), Badisches Landesmuseum Karlsruhe, acc. 65/48."
+        },
+        {
+          "type": "glb",
+          "label": "3D Scan — Lymperopoulou",
           "url": "./assets/models/violin-pelos.glb",
           "credit": "Kyriaki Lymperopoulou (Sketchfab)",
           "license": "CC BY-SA 4.0",
@@ -269,23 +279,13 @@
         },
         {
           "type": "glb",
-          "label": "3D Scan — Violin Type (CC BY)",
+          "label": "3D Scan — Magbread",
           "url": "./assets/models/violin-magbread.glb",
           "credit": "Magbread (Sketchfab)",
           "license": "CC BY 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
           "sourceUrl": "https://sketchfab.com/3d-models/cycladic-violin-shaped-figurine-484d0aa71a454edcb7e1fccc381e9524",
           "caption": "Cycladic violin-shaped figurine 3D model."
-        },
-        {
-          "type": "glb",
-          "label": "3D Scan — Badisches Landesmuseum (CC BY-SA)",
-          "url": "./assets/models/violin-badisches.glb",
-          "credit": "Badisches Landesmuseum Karlsruhe, acc. 65/48 (Sketchfab)",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "sourceUrl": "https://sketchfab.com/3d-models/violinidol-4e860db0355b4c1ea571730d13a16c6d",
-          "caption": "Violinidol (Early Cycladic I, c. 3000–2700 BCE), Badisches Landesmuseum Karlsruhe, acc. 65/48."
         }
       ],
       "thumbnail": "./assets/img/photos/violin-nama-5848.webp",
@@ -383,7 +383,7 @@
         },
         {
           "type": "glb",
-          "label": "3D Scan — British Museum (CC BY-NC-SA)",
+          "label": "3D Scan — British Museum",
           "url": "./assets/models/plastiras-bm.glb",
           "credit": "The British Museum (Sketchfab)",
           "license": "CC BY-NC-SA 4.0",
@@ -697,7 +697,7 @@
         },
         {
           "type": "glb",
-          "label": "3D Scan — Mia (CC0)",
+          "label": "3D Scan — Mia",
           "url": "./assets/models/spedos-mia.glb",
           "credit": "Minneapolis Institute of Art (Sketchfab)",
           "license": "CC0 1.0",
@@ -707,7 +707,17 @@
         },
         {
           "type": "glb",
-          "label": "3D Scan — MSU Broad (CC BY)",
+          "label": "3D Scan — Fitzwilliam Master",
+          "url": "./assets/models/spedos-badisches.glb",
+          "credit": "Badisches Landesmuseum Karlsruhe, acc. B 840 (Sketchfab)",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://sketchfab.com/3d-models/kykladenidol-76b13c6f568c478aa8320d10f3ad2e45",
+          "caption": "Kykladenidol, Fitzwilliam Master (Spedos variety, Early Cycladic II, c. 2700–2400/2300 BCE), Paros, H. 17 cm — Badisches Landesmuseum Karlsruhe, acc. B 840."
+        },
+        {
+          "type": "glb",
+          "label": "3D Scan — MSU Broad",
           "url": "./assets/models/spedos-msu-broad.glb",
           "credit": "MSU Broad Art Museum, acc. 67.6 (Sketchfab)",
           "license": "CC BY 4.0",
@@ -717,23 +727,13 @@
         },
         {
           "type": "glb",
-          "label": "3D Scan — Head, USF (CC BY)",
+          "label": "3D Scan — Head, USF",
           "url": "./assets/models/spedos-head-usf.glb",
           "credit": "USF Institute for Digital Exploration (Sketchfab)",
           "license": "CC BY 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
           "sourceUrl": "https://sketchfab.com/3d-models/cycladic-head-7e6fefdbf5c1458dac201de491b9ac93",
           "caption": "Cycladic marble head (Spedos variety) — 3D scan by USF Institute for Digital Exploration."
-        },
-        {
-          "type": "glb",
-          "label": "3D Scan — Fitzwilliam Master (CC BY-SA)",
-          "url": "./assets/models/spedos-badisches.glb",
-          "credit": "Badisches Landesmuseum Karlsruhe, acc. B 840 (Sketchfab)",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "sourceUrl": "https://sketchfab.com/3d-models/kykladenidol-76b13c6f568c478aa8320d10f3ad2e45",
-          "caption": "Kykladenidol, Fitzwilliam Master (Spedos variety, Early Cycladic II, c. 2700–2400/2300 BCE), Paros, H. 17 cm — Badisches Landesmuseum Karlsruhe, acc. B 840."
         }
       ],
       "thumbnail": "./assets/img/photos/spedos-met-68.webp",
@@ -1004,7 +1004,7 @@
         },
         {
           "type": "glb",
-          "label": "3D Scan — Badisches Landesmuseum (CC BY-SA)",
+          "label": "3D Scan — Badisches Landesmuseum",
           "url": "./assets/models/harpist-badisches.glb",
           "credit": "Badisches Landesmuseum Karlsruhe, acc. B 863 (Sketchfab)",
           "license": "CC BY-SA 4.0",

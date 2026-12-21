@@ -4,7 +4,7 @@ Drop Draco-compressed, web-optimized `.glb` scans into this folder (recommended 
 
 ## Fetching & Optimizing Open-Licensed Models
 
-Use [scripts/fetch-models.mjs](../../scripts/fetch-models.mjs) (mirrors the two-stage `fetch-photos.mjs` pipeline) to download verified **CC0 / CC BY / CC BY-SA** scans from the Sketchfab Download API into `.cache/models-raw/` (gitignored), compress them with Draco + WebP textures via `@gltf-transform/cli` into `assets/models/`, wire them into `data/figurines.json`, and rebuild `index.html`:
+Use [scripts/fetch-models.mjs](../../scripts/fetch-models.mjs) (mirrors the two-stage `fetch-photos.mjs` pipeline) to download verified **CC0 / CC BY / CC BY-SA** scans from the Sketchfab Download API into `.cache/models-raw/` (gitignored), compress them with Draco + WebP textures via `@gltf-transform/cli` into `assets/models/`, wire them into `data/figurines.json`, and rebuild `dist/`:
 
 1. Create a free API token at [sketchfab.com/settings/password](https://sketchfab.com/settings/password).
 2. Run:
@@ -19,7 +19,7 @@ Useful flags:
 - `node scripts/fetch-models.mjs --optimize-only` — re-optimize already cached originals from `.cache/models-raw/` offline.
 - `node scripts/fetch-models.mjs --no-optimize` — copy raw `.glb` files without running `@gltf-transform/cli`.
 - `node scripts/fetch-models.mjs --force` — re-download all models.
-- `node scripts/fetch-models.mjs --sync` — wire any existing `assets/models/*.glb` files into `data/figurines.json` and rebuild `index.html`.
+- `node scripts/fetch-models.mjs --sync` — wire any existing `assets/models/*.glb` files into `data/figurines.json` and rebuild `dist/`.
 
 ## Wiring a `.glb` Manually
 
@@ -28,11 +28,13 @@ Add a `glb` entry to a figurine's `media` array using a **relative path** (so Gi
 ```json
 {
   "type": "glb",
-  "label": "3D Scan — Mia (CC0)",
+  "label": "3D Scan — Mia",
   "url": "./assets/models/spedos-mia.glb",
+  "credit": "Minneapolis Institute of Art (Sketchfab)",
   "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
   "sourceUrl": "https://sketchfab.com/3d-models/cycladic-female-figure-c-2500-2400-bce-fa5d09f1dc934f5cb472ec19d16ff18f",
-  "caption": "Cycladic Female Figure, c. 2500–2400 BCE — 3D scan from the Minneapolis Institute of Art (CC0 Public Domain)."
+  "caption": "Cycladic Female Figure, c. 2500–2400 BCE — 3D scan from the Minneapolis Institute of Art."
 }
 ```
 
