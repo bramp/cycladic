@@ -19,13 +19,13 @@
 
 [ ] Can we do a review of the site, using some Web framework / benchmark to determine how accessible, performant, and well designed it is.
 
-[ ] What is a Provenance Tier? I don't think we need that?
-[ ] What is a Verification?
-[ ] The Active Asset ./assets/img/photos/violin-nama-5848.webp - seems something the user doesn't need to see.
+[x] What is a Provenance Tier? I don't think we need that?
+[x] What is a Verification?
+[x] The Active Asset ./assets/img/photos/violin-nama-5848.webp - seems something the user doesn't need to see.
 
 [ ] Should the boxes under "Context & Meaning" have justified text, to make it easier to read?
 
-[ ] I don't think the Sources & Citations in the footer links anywhere useful.
+[x] I don't think the Sources & Citations in the footer links anywhere useful.
 
 [ ] What are the 2D Archival Plate - they don't always look like the figure. Are they useful?
 
@@ -33,4 +33,4 @@
 
 [ ] We may want to rethink the compare UX a little. Make it easier to switch models - and fix when we click X, it drops us back into compare.
 
-[ ] The modal should not be fullscreen, and should show a little of the background - so users know to click the X.
+[x] The modal should not be fullscreen, and should show a little of the background - so users know to click the X.

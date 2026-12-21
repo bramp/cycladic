@@ -98,7 +98,6 @@ export function initCompare({
       ['Arms', a.arms, b.arms],
       ['Posture', a.posture, b.posture],
       ['Abstraction', a.abstraction, b.abstraction],
-      ['Provenance Tier', a.provenanceTier, b.provenanceTier],
     ];
 
     tbody.innerHTML = rows

@@ -17,18 +17,6 @@ function readJSON(rel) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 }
 
-function tierDotClass(tier) {
-  if (tier === 'museum-direct') return 'tier-dot--museum-direct';
-  if (tier === 'verified-cc-scan') return 'tier-dot--verified-cc-scan';
-  return 'tier-dot--placeholder';
-}
-
-function tierShortTitle(tier) {
-  if (tier === 'museum-direct') return 'Museum-direct lead';
-  if (tier === 'verified-cc-scan') return 'Verified / CC scan lead';
-  return 'Placeholder / 2D-only';
-}
-
 function renderNodeHTML(fig) {
   const specialCls = fig.isSpecial ? ' tree-node--special' : '';
   const thumb = fig.thumbnail
@@ -48,10 +36,7 @@ function renderNodeHTML(fig) {
         <div class="node-name">${escapeHTML(fig.name)}</div>
         <div class="node-sub">${escapeHTML(fig.subtitle)}</div>
         <div class="node-foot">
-          <span class="node-height" title="${escapeHTML(tierShortTitle(fig.provenanceTier))}">
-            <span class="tier-dot ${tierDotClass(fig.provenanceTier)}" aria-hidden="true"></span>
-            Avg. ${escapeHTML(fig.typicalHeightCm)} cm
-          </span>
+          <span class="node-height">Avg. ${escapeHTML(fig.typicalHeightCm)} cm</span>
           <span class="node-action">Inspect →</span>
         </div>
       </div>
@@ -327,7 +312,6 @@ function renderMeaningHTML(atlas, figurineById) {
             <strong>${escapeHTML(lead.name)}</strong> — <span class="info-card-sub">${escapeHTML(lead.owner)} · ${escapeHTML(lead.license)}</span>
             <div class="info-card-sub">${escapeHTML(lead.note)}</div>
           </div>
-          <span class="tier-badge tier-badge--placeholder">${escapeHTML(lead.tier)}</span>
         </li>
       `,
     )
@@ -404,7 +388,7 @@ function renderMeaningHTML(atlas, figurineById) {
           <h3 class="section-heading">3D Print &amp; Reference-Only Leads (CC BY-NC / Unconfirmed)</h3>
           <ul class="source-list">${printLeads}</ul>
         </div>
-        <div>
+        <div id="meaning-sources">
           <h3 class="section-heading">Archaeological &amp; Museum Sources</h3>
           <ul class="source-list">${sources}</ul>
         </div>

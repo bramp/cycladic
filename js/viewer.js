@@ -322,13 +322,9 @@ export function createMediaViewer({ stageEl, captionEl, pigmentRowEl }) {
       return;
     }
 
-    const tierLabel = specimen.provenanceTier || 'placeholder/2D-only';
-    const badgeMod = tierLabel === 'museum-direct' ? 'museum-direct' : tierLabel === 'verified-cc-scan' ? 'verified-cc-scan' : 'placeholder';
-
     stageEl.innerHTML = `
       <div class="viewer-archive-card">
         ${getSilhouetteSVG(specimen.id, { pigment: isPigmentOn })}
-        <span class="tier-badge tier-badge--${badgeMod}">${escapeHTML(tierLabel)}</span>
         <h3>${escapeHTML(item.label)}</h3>
         <p>${escapeHTML(item.caption || specimen.archiveNotes || 'External museum or Sketchfab viewer entry. Opened externally to preserve museum frame boundaries.')}</p>
         <a

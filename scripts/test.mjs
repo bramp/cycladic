@@ -511,7 +511,7 @@ async function verifyUrl(cdp, url, label, port) {
     const drawerOpen = await cdp.eval(`document.getElementById('specimen-drawer').open`);
     const specimenFullPage = await cdp.eval(`(() => {
       const r = document.getElementById('specimen-drawer').getBoundingClientRect();
-      return r.width >= window.innerWidth - 2 && r.height >= window.innerHeight - 2;
+      return r.width >= window.innerWidth * 0.8 && r.height >= window.innerHeight * 0.8 && r.left > 8 && r.top > 8;
     })()`);
     const photo1 = await cdp.eval(`(() => {
       const stage = document.getElementById('drawer-viewer-stage');
@@ -591,6 +591,9 @@ async function verifyUrl(cdp, url, label, port) {
     const naxosActive = await cdp.eval(`document.querySelector('#section-islands [data-map-island="naxos"]').classList.contains('is-active') && document.getElementById('island-card-naxos').classList.contains('is-highlighted')`);
     const mapVectorCheck = mapStats.shapes === 6 && mapStats.pins === 7 && mapStats.context >= 12 && naxosActive;
     const meaningVisible = await cdp.eval(`Boolean(document.querySelector('#section-meaning .info-card'))`);
+    const footerSourcesOk = await cdp.eval(
+      `document.querySelector('.footer-citations a')?.getAttribute('href') === '#meaning-sources' && Boolean(document.getElementById('meaning-sources'))`,
+    );
     const ec3DeepDiveLink = await cdp.eval(
       `Boolean(document.querySelector('#era-ec3 .era-deep-link[href="#meaning-post-canonical"]'))`,
     );
@@ -658,11 +661,12 @@ async function verifyUrl(cdp, url, label, port) {
       plateLoaded &&
       dockOpen &&
       compareOpen &&
-      compareRows === 8 &&
+      compareRows === 7 &&
       contextDrawerRemoved &&
       islandCards === 7 &&
       mapVectorCheck &&
       meaningVisible &&
+      footerSourcesOk &&
       ec3DeepDiveLink &&
       postCanonicalFactors === 4 &&
       postCanonicalCompareOk &&
@@ -707,6 +711,7 @@ async function verifyUrl(cdp, url, label, port) {
             islandCards,
             mapVectorCheck,
             meaningVisible,
+            footerSourcesOk,
             ec3DeepDiveLink,
             postCanonicalFactors,
             postCanonicalCompareOk,

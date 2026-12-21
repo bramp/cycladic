@@ -4,12 +4,6 @@ import { escapeHTML } from './data.js';
 import { closeTopLayer, enhanceSwitches, setSwitchChecked, wireDialog } from './dialog.js';
 import { createMediaViewer } from './viewer.js';
 
-function badgeModifier(tier) {
-  if (tier === 'museum-direct') return 'museum-direct';
-  if (tier === 'verified-cc-scan') return 'verified-cc-scan';
-  return 'placeholder';
-}
-
 export function initSpecimenDrawer({
   dialog,
   figurineById,
@@ -81,11 +75,8 @@ export function initSpecimenDrawer({
   });
 
   function renderMetaCard(fig, activeItem) {
-    const mod = badgeModifier(fig.provenanceTier);
     const license = activeItem?.license || fig.license || 'Verify on listing';
-    const poly = activeItem?.polycount || fig.polycount || 'N/A';
     const sourceUrl = activeItem?.sourceUrl || activeItem?.url || fig.sourceUrl;
-    const verifiedText = fig.verified ? 'Verified Lead' : (fig.verificationLabel || 'Needs Verification');
 
     const hubLinks = (archiveHubs || [])
       .slice(0, 3)
@@ -101,28 +92,21 @@ export function initSpecimenDrawer({
 
     metaCardEl.innerHTML = `
       <div class="meta-card-head">
-        <h2 class="section-heading" style="margin:0;">Source, License &amp; Provenance</h2>
-        <span class="tier-badge tier-badge--${mod}">${escapeHTML(fig.provenanceTier)}</span>
+        <h2 class="section-heading" style="margin:0;">Source &amp; License</h2>
       </div>
       <div class="meta-grid">
         <div>
-          <span class="meta-key">License Status</span>
+          <span class="meta-key">License</span>
           <span class="meta-val">${escapeHTML(license)}</span>
         </div>
-        <div>
-          <span class="meta-key">Verification</span>
-          <span class="meta-val">${escapeHTML(verifiedText)}</span>
-        </div>
-        <div>
-          <span class="meta-key">${activeItem?.type === 'photo' ? 'Photo Credit' : 'Polycount / Target'}</span>
-          <span class="meta-val">${escapeHTML(activeItem?.type === 'photo' ? museumCredit : poly)}</span>
-        </div>
-        <div>
-          <span class="meta-key">${activeItem?.type === 'photo' ? 'Active Asset' : 'Local .glb Asset'}</span>
-          <span class="meta-val">${activeItem?.type === 'photo' ? escapeHTML(activeItem.url) : (fig.downloadUrl ? escapeHTML(fig.downloadUrl) : 'Not bundled (fallback active)')}</span>
-        </div>
+        ${museumCredit ? `
+          <div>
+            <span class="meta-key">Photo Credit</span>
+            <span class="meta-val">${escapeHTML(museumCredit)}</span>
+          </div>
+        ` : ''}
       </div>
-      <p class="meta-note">${escapeHTML(fig.archiveNotes || '')}</p>
+      ${fig.archiveNotes ? `<p class="meta-note">${escapeHTML(fig.archiveNotes)}</p>` : ''}
       <div class="meta-links">
         ${sourceUrl ? `<a class="ext-link" href="${escapeHTML(sourceUrl)}" target="_blank" rel="noopener noreferrer">Primary Source Link ↗</a>` : ''}
         ${hubLinks}
