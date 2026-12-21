@@ -423,6 +423,19 @@ function renderMeaningHTML(atlas, figurineById) {
     `;
   }
 
+  const archiveHubsHTML = (atlas.archiveHubs || [])
+    .map(
+      (hub) => `
+        <li>
+          <div>
+            <a class="ext-link" href="${escapeHTML(hub.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(hub.label)} ↗</a>
+            ${hub.note ? `<div class="info-card-sub">${escapeHTML(hub.note)}</div>` : ''}
+          </div>
+        </li>
+      `,
+    )
+    .join('');
+
   return `
     <div class="section-stack">
       <p class="section-lead">${escapeHTML(cm.intro)}</p>
@@ -438,6 +451,12 @@ function renderMeaningHTML(atlas, figurineById) {
           <ul class="source-list">${sources}</ul>
         </div>
       </div>
+      ${archiveHubsHTML ? `
+        <div id="additional-resources">
+          <h3 class="section-heading">Additional 3D &amp; Museum Resources</h3>
+          <ul class="source-list">${archiveHubsHTML}</ul>
+        </div>
+      ` : ''}
     </div>
   `;
 }

@@ -158,7 +158,7 @@
           "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
           "sourceUrl": "https://www.metmuseum.org/art/collection/search/255417",
           "verified": true,
-          "caption": "Final Neolithic marble female figure, H. 21.4 cm (The Met, 1972.118.104, CC0)."
+          "caption": "Final Neolithic marble female figure, H. 21.4 cm (The Met, 1972.118.104)."
         },
         {
           "type": "photo",
@@ -173,11 +173,6 @@
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fette_Frau_von_Saliagos_02.jpg",
           "verified": true,
           "caption": "Late Neolithic seated marble figurine from Saliagos, Paros."
-        },
-        {
-          "type": "procedural",
-          "label": "Interactive 3D Study",
-          "caption": "Procedural marble volume study; drag to rotate and toggle mineral pigment notes."
         }
       ],
       "thumbnail": "./assets/img/photos/neolithic-met-1972.webp",
@@ -231,7 +226,7 @@
       "verificationLabel": "Museum Archive Lead",
       "sourceUrl": "https://sketchfab.com/cycladic_museum",
       "viewerUrl": "https://sketchfab.com/cycladic_museum",
-      "downloadUrl": null,
+      "downloadUrl": "./assets/models/violin-pelos.glb",
       "archiveNotes": "Anchor for EC I branch. Listed on Museum of Cycladic Art Sketchfab profile as 'Violin-shaped figurine'; verify embed vs. download permissions on listing.",
       "media": [
         {
@@ -263,19 +258,34 @@
           "caption": "Series of Early Cycladic I violin-shaped schematic figurines (NAMA 4856)."
         },
         {
-          "type": "procedural",
-          "label": "Interactive 3D Study",
-          "caption": "Procedural marble volume study; drag to rotate and inspect incised waisted silhouette."
+          "type": "glb",
+          "label": "3D Scan — Violin Type (CC BY-SA)",
+          "url": "./assets/models/violin-pelos.glb",
+          "credit": "Kyriaki Lymperopoulou (Sketchfab)",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://sketchfab.com/3d-models/cycladic-violin-shaped-figurine-0e1ca0f403d74648ae97b726214c63b6",
+          "caption": "Early Cycladic I (Grotta-Pelos) schematic violin-shaped figurine 3D model."
         },
         {
-          "type": "iframe",
-          "label": "Museum 3D Archive",
-          "url": "https://sketchfab.com/cycladic_museum",
-          "embeddable": false,
-          "license": "Verify on listing",
-          "sourceUrl": "https://sketchfab.com/cycladic_museum",
-          "verified": true,
-          "caption": "Sketchfab — cycladic_museum ('Violin-shaped figurine'). External archive link shown because profile pages block iframe embedding."
+          "type": "glb",
+          "label": "3D Scan — Violin Type (CC BY)",
+          "url": "./assets/models/violin-magbread.glb",
+          "credit": "Magbread (Sketchfab)",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceUrl": "https://sketchfab.com/3d-models/cycladic-violin-shaped-figurine-484d0aa71a454edcb7e1fccc381e9524",
+          "caption": "Cycladic violin-shaped figurine 3D model."
+        },
+        {
+          "type": "glb",
+          "label": "3D Scan — Badisches Landesmuseum (CC BY-SA)",
+          "url": "./assets/models/violin-badisches.glb",
+          "credit": "Badisches Landesmuseum Karlsruhe, acc. 65/48 (Sketchfab)",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://sketchfab.com/3d-models/violinidol-4e860db0355b4c1ea571730d13a16c6d",
+          "caption": "Violinidol (Early Cycladic I, c. 3000–2700 BCE), Badisches Landesmuseum Karlsruhe, acc. 65/48."
         }
       ],
       "thumbnail": "./assets/img/photos/violin-nama-5848.webp",
@@ -326,7 +336,7 @@
       "verificationLabel": "Museum Archive Lead",
       "sourceUrl": "https://sketchfab.com/cycladic_museum",
       "viewerUrl": "https://sketchfab.com/cycladic_museum",
-      "downloadUrl": null,
+      "downloadUrl": "./assets/models/plastiras-bm.glb",
       "archiveNotes": "Listed on Museum of Cycladic Art Sketchfab profile as 'Female figurine of the Plastiras type'. Check embed vs. download permission before adding a direct .glb.",
       "media": [
         {
@@ -341,7 +351,7 @@
           "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
           "sourceUrl": "https://www.metmuseum.org/art/collection/search/254533",
           "verified": true,
-          "caption": "Early Cycladic I Plastiras-type marble figure, H. 21.6 cm (The Met, 45.11.18, CC0)."
+          "caption": "Early Cycladic I Plastiras-type marble figure, H. 21.6 cm (The Met, 45.11.18)."
         },
         {
           "type": "photo",
@@ -372,19 +382,14 @@
           "caption": "Naturalistic Plastiras-type marble figurine showing carved face and separated legs."
         },
         {
-          "type": "procedural",
-          "label": "Interactive 3D Study",
-          "caption": "Procedural volume study highlighting Plastiras ovoid head, long neck, and modeled torso."
-        },
-        {
-          "type": "iframe",
-          "label": "Museum 3D Archive",
-          "url": "https://sketchfab.com/cycladic_museum",
-          "embeddable": false,
-          "license": "Verify on listing",
-          "sourceUrl": "https://sketchfab.com/cycladic_museum",
-          "verified": true,
-          "caption": "Sketchfab — cycladic_museum ('Female figurine of the Plastiras type')."
+          "type": "glb",
+          "label": "3D Scan — British Museum (CC BY-NC-SA)",
+          "url": "./assets/models/plastiras-bm.glb",
+          "credit": "The British Museum (Sketchfab)",
+          "license": "CC BY-NC-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+          "sourceUrl": "https://sketchfab.com/3d-models/cycladic-figurine-948a37048c3548e29f3ac0a807813418",
+          "caption": "Marble figure of a woman (Plastiras type) — 3D scan from The British Museum."
         }
       ],
       "thumbnail": "./assets/img/photos/plastiras-met-45.webp",
@@ -481,11 +486,6 @@
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:Precanonical_female_figurine_from_Paros.jpg",
           "verified": true,
           "caption": "Pre-canonical transitional Cycladic figurine found on Paros."
-        },
-        {
-          "type": "procedural",
-          "label": "Interactive 3D Study",
-          "caption": "Procedural study illustrating broad transitional shoulders bridging EC I and EC II."
         }
       ],
       "thumbnail": "./assets/img/photos/louros-nama-11340.webp",
@@ -553,7 +553,7 @@
           "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
           "sourceUrl": "https://www.metmuseum.org/art/collection/search/255415",
           "verified": true,
-          "caption": "Early Cycladic II marble female figure, H. 23 cm (The Met, 1972.118.102, CC0)."
+          "caption": "Early Cycladic II marble female figure, H. 23 cm (The Met, 1972.118.102)."
         },
         {
           "type": "photo",
@@ -582,21 +582,6 @@
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schematic_female_figurine_of_the_Kapsala_variety_01.jpg",
           "verified": true,
           "caption": "Early canonical Kapsala variety showing soft rounded proportions."
-        },
-        {
-          "type": "procedural",
-          "label": "Interactive 3D Study",
-          "caption": "Procedural study of early canonical rounded FAF planes."
-        },
-        {
-          "type": "iframe",
-          "label": "Sketchfab Collection",
-          "url": "https://sketchfab.com/nebulousflynn/collections/cycladic-4bcdc0be8d0a4e53a8f6ef778abdeef0",
-          "embeddable": false,
-          "license": "Verify per item",
-          "sourceUrl": "https://sketchfab.com/nebulousflynn/collections/cycladic-4bcdc0be8d0a4e53a8f6ef778abdeef0",
-          "verified": true,
-          "caption": "Thomas Flynn's Cycladic cultural-heritage collection lead on Sketchfab."
         }
       ],
       "thumbnail": "./assets/img/photos/kapsala-met-1972.webp",
@@ -651,7 +636,7 @@
       "verificationLabel": "Museum Archive Lead",
       "sourceUrl": "https://sketchfab.com/cycladic_museum",
       "viewerUrl": "https://cycladic.gr/en/experience-category/objects360-en/",
-      "downloadUrl": null,
+      "downloadUrl": "./assets/models/spedos-mia.glb",
       "archiveNotes": "Two Spedos listings appear on the Museum of Cycladic Art Sketchfab profile ('Female Figurine Of The Spedos Variety'), plus MCA Objects 360° Archive. Ideal candidate for a future self-hosted Draco .glb.",
       "media": [
         {
@@ -666,7 +651,7 @@
           "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
           "sourceUrl": "https://www.metmuseum.org/art/collection/search/255275",
           "verified": true,
-          "caption": "Monumental Spedos-variety figure attributed to the Bastis Master, H. 62.8 cm (The Met, 68.148, CC0)."
+          "caption": "Monumental Spedos-variety figure attributed to the Bastis Master, H. 62.8 cm (The Met, 68.148)."
         },
         {
           "type": "photo",
@@ -680,7 +665,7 @@
           "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
           "sourceUrl": "https://www.metmuseum.org/art/collection/search/253423",
           "verified": true,
-          "caption": "Classic canonical folded-arm marble figure, H. 37.1 cm (The Met, 34.11.3, CC0)."
+          "caption": "Classic canonical folded-arm marble figure, H. 37.1 cm (The Met, 34.11.3)."
         },
         {
           "type": "photo",
@@ -711,19 +696,44 @@
           "caption": "Classic Spedos variety folded-arm figurine (British Museum A18)."
         },
         {
-          "type": "procedural",
-          "label": "Interactive 3D Study",
-          "caption": "Procedural study of canonical Spedos proportions; toggle pigment to preview cinnabar & azurite."
+          "type": "glb",
+          "label": "3D Scan — Mia (CC0)",
+          "url": "./assets/models/spedos-mia.glb",
+          "credit": "Minneapolis Institute of Art (Sketchfab)",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sourceUrl": "https://sketchfab.com/3d-models/cycladic-female-figure-c-2500-2400-bce-fa5d09f1dc934f5cb472ec19d16ff18f",
+          "caption": "Cycladic Female Figure, c. 2500–2400 BCE — 3D scan from the Minneapolis Institute of Art."
         },
         {
-          "type": "iframe",
-          "label": "Museum 360° Archive",
-          "url": "https://cycladic.gr/en/experience-category/objects360-en/",
-          "embeddable": false,
-          "license": "Embed / Archive Only",
-          "sourceUrl": "https://cycladic.gr/en/experience-category/objects360-en/",
-          "verified": true,
-          "caption": "Museum of Cycladic Art Objects 360° Archive & Sketchfab cycladic_museum Spedos entries."
+          "type": "glb",
+          "label": "3D Scan — MSU Broad (CC BY)",
+          "url": "./assets/models/spedos-msu-broad.glb",
+          "credit": "MSU Broad Art Museum, acc. 67.6 (Sketchfab)",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceUrl": "https://sketchfab.com/3d-models/cycladic-figure-ae7c3a123f6c4bd4936e48c093d2ee02",
+          "caption": "Cycladic Figure, Permanent Collection (acc. 67.6), MSU Broad Art Museum."
+        },
+        {
+          "type": "glb",
+          "label": "3D Scan — Head, USF (CC BY)",
+          "url": "./assets/models/spedos-head-usf.glb",
+          "credit": "USF Institute for Digital Exploration (Sketchfab)",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceUrl": "https://sketchfab.com/3d-models/cycladic-head-7e6fefdbf5c1458dac201de491b9ac93",
+          "caption": "Cycladic marble head (Spedos variety) — 3D scan by USF Institute for Digital Exploration."
+        },
+        {
+          "type": "glb",
+          "label": "3D Scan — Fitzwilliam Master (CC BY-SA)",
+          "url": "./assets/models/spedos-badisches.glb",
+          "credit": "Badisches Landesmuseum Karlsruhe, acc. B 840 (Sketchfab)",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://sketchfab.com/3d-models/kykladenidol-76b13c6f568c478aa8320d10f3ad2e45",
+          "caption": "Kykladenidol, Fitzwilliam Master (Spedos variety, Early Cycladic II, c. 2700–2400/2300 BCE), Paros, H. 17 cm — Badisches Landesmuseum Karlsruhe, acc. B 840."
         }
       ],
       "thumbnail": "./assets/img/photos/spedos-met-68.webp",
@@ -818,21 +828,6 @@
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:EC_II_Dokathismata_type_female_figurine_-_Oxford_AM_AE_170_-_02.jpg",
           "verified": true,
           "caption": "Razor-sharp geometric contours of the Dokathismata variety."
-        },
-        {
-          "type": "procedural",
-          "label": "Interactive 3D Study",
-          "caption": "Procedural study emphasizing Dokathismata's thin angular profile and triangular head."
-        },
-        {
-          "type": "iframe",
-          "label": "Museum 3D Archive",
-          "url": "https://sketchfab.com/cycladic_museum",
-          "embeddable": false,
-          "license": "Verify on listing",
-          "sourceUrl": "https://sketchfab.com/cycladic_museum",
-          "verified": true,
-          "caption": "Sketchfab — cycladic_museum ('Female figurine of the Dokathismata variety')."
         }
       ],
       "thumbnail": "./assets/img/photos/dokathismata-nama-6174.webp",
@@ -899,7 +894,7 @@
           "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
           "sourceUrl": "https://www.metmuseum.org/art/collection/search/255595",
           "verified": true,
-          "caption": "Compact, broad-shouldered late EC II figure, H. 27.3 cm (The Met, 1977.187.11, CC0)."
+          "caption": "Compact, broad-shouldered late EC II figure, H. 27.3 cm (The Met, 1977.187.11)."
         },
         {
           "type": "photo",
@@ -914,11 +909,6 @@
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:Periodo_cicladico_EC_II-EC_III,_tipo_post-canonico,_figurina_femminile,_variet%C3%A0_chalandriani.jpg",
           "verified": true,
           "caption": "Bold-shouldered EC II–III Chalandriani variety marble figurine."
-        },
-        {
-          "type": "procedural",
-          "label": "Interactive 3D Study",
-          "caption": "Procedural study showing bold squared shoulders and compact late-canonical torso."
         }
       ],
       "thumbnail": "./assets/img/photos/chalandriani-met-1977.webp",
@@ -967,7 +957,7 @@
       "verificationLabel": "Tag Lead · Verify",
       "sourceUrl": "https://sketchfab.com/tags/cycladic",
       "viewerUrl": "https://sketchfab.com/tags/cycladic",
-      "downloadUrl": null,
+      "downloadUrl": "./assets/models/harpist-badisches.glb",
       "archiveNotes": "Blueprint leads: 'Sitzender Harfenspieler' (German title, Sketchfab cycladic tag) and 'Seated figurine' (cycladic_museum). Confirm exact owner, phase, and license before embedding.",
       "media": [
         {
@@ -982,7 +972,7 @@
           "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
           "sourceUrl": "https://www.metmuseum.org/art/collection/search/254587",
           "verified": true,
-          "caption": "Iconic three-dimensional seated harp player, H. 29.2 cm (The Met, 47.100.1, CC0)."
+          "caption": "Iconic three-dimensional seated harp player, H. 29.2 cm (The Met, 47.100.1)."
         },
         {
           "type": "photo",
@@ -996,7 +986,7 @@
           "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marble_seated_harp_player_MET_DP257981.jpg",
           "verified": true,
-          "caption": "Rear studio angle showing carved high-backed chair and harp (The Met, 47.100.1, CC0)."
+          "caption": "Rear studio angle showing carved high-backed chair and harp (The Met, 47.100.1)."
         },
         {
           "type": "photo",
@@ -1013,19 +1003,14 @@
           "caption": "Famous seated marble harpist excavated from Keros (NAMA 3908)."
         },
         {
-          "type": "procedural",
-          "label": "Interactive 3D Study",
-          "caption": "Procedural study of seated narrative volume; drag to inspect side profile."
-        },
-        {
-          "type": "iframe",
-          "label": "Sketchfab Tag Lead",
-          "url": "https://sketchfab.com/tags/cycladic",
-          "embeddable": false,
-          "license": "Verify on listing",
-          "sourceUrl": "https://sketchfab.com/tags/cycladic",
-          "verified": false,
-          "caption": "Sketchfab cycladic tag hub lead ('Sitzender Harfenspieler' / 'Seated figurine')."
+          "type": "glb",
+          "label": "3D Scan — Badisches Landesmuseum (CC BY-SA)",
+          "url": "./assets/models/harpist-badisches.glb",
+          "credit": "Badisches Landesmuseum Karlsruhe, acc. B 863 (Sketchfab)",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://sketchfab.com/3d-models/sitzender-harfenspieler-cfc22da68c1240ff990185914628727d",
+          "caption": "Sitzender Harfenspieler (Early Cycladic II, c. 2700–2300 BCE), Santorini — Badisches Landesmuseum Karlsruhe, acc. B 863."
         }
       ],
       "thumbnail": "./assets/img/photos/harpist-met-47.webp",
@@ -1117,22 +1102,7 @@
           "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
           "sourceUrl": "https://www.metmuseum.org/art/collection/search/255416",
           "verified": true,
-          "caption": "Rare Early Cycladic II standing male marble figure, H. 35.9 cm (The Met, 1972.118.103, CC0)."
-        },
-        {
-          "type": "procedural",
-          "label": "Interactive 3D Study",
-          "caption": "Procedural study of standing male musician silhouette and raised arms."
-        },
-        {
-          "type": "iframe",
-          "label": "Sketchfab Tag Lead",
-          "url": "https://sketchfab.com/tags/cycladic",
-          "embeddable": false,
-          "license": "Verify on listing",
-          "sourceUrl": "https://sketchfab.com/tags/cycladic",
-          "verified": false,
-          "caption": "Sketchfab cycladic tag lead ('Cycladic male figure playing the double flute')."
+          "caption": "Rare Early Cycladic II standing male marble figure, H. 35.9 cm (The Met, 1972.118.103)."
         }
       ],
       "thumbnail": "./assets/img/photos/flutist-nama-3910-front.webp",
@@ -1213,11 +1183,6 @@
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:NAMA06-20-24,_Marble_figure_figurine_with_arms_folded_under_the_breasts,_a_head_and_the_upper_part_of_similar_marble_figurines_from_Phylakopi,_Melos.jpg",
           "verified": true,
           "caption": "Early Cycladic marble figurine excavated at Phylakopi on Melos (NAMA)."
-        },
-        {
-          "type": "procedural",
-          "label": "Interactive 3D Study",
-          "caption": "Procedural study reflecting the return to flat, late-schematic marble forms."
         }
       ],
       "thumbnail": "./assets/img/photos/phylakopi-akrotiri-2130.webp",
@@ -1296,11 +1261,6 @@
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:EC_I_schematic_female_figurine_-_%CE%91%CE%B8%CE%AE%CE%BD%CE%B1_EAM_8530.jpg",
           "verified": true,
           "caption": "Simplified schematic marble parallel illustrating the minimal tradition."
-        },
-        {
-          "type": "procedural",
-          "label": "Interactive 3D Study",
-          "caption": "Procedural study of Ayia Irini flat schematic marble slab."
         }
       ],
       "thumbnail": "./assets/img/photos/ayia-irini-thera-schematic.webp",

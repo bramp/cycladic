@@ -48,6 +48,7 @@ function runStaticAudit() {
   }
 
   const MAX_PHOTO_BYTES = 500 * 1024;
+  const MAX_MODEL_BYTES = 10 * 1024 * 1024;
   const referencedPhotos = new Set();
   let photoCount = 0;
 
@@ -77,6 +78,17 @@ function runStaticAudit() {
           const size = fs.statSync(assetPath).size;
           if (size > MAX_PHOTO_BYTES) {
             errors.push(`Figurine "${f.id}" photo "${m.url}" exceeds 500 KB (${size} bytes)`);
+          }
+        }
+      }
+      if (m.type === 'glb' && typeof m.url === 'string' && m.url.startsWith('./')) {
+        const modelPath = path.join(ROOT, m.url.slice(2));
+        if (!fs.existsSync(modelPath)) {
+          errors.push(`Figurine "${f.id}" missing local .glb model "${m.url}"`);
+        } else {
+          const size = fs.statSync(modelPath).size;
+          if (size > MAX_MODEL_BYTES) {
+            errors.push(`Figurine "${f.id}" model "${m.url}" exceeds 10 MB (${size} bytes)`);
           }
         }
       }
@@ -273,7 +285,9 @@ function launchChrome(chromePath) {
       chromePath,
       [
         '--headless=new',
-        '--disable-gpu',
+        '--use-gl=angle',
+        '--use-angle=swiftshader',
+        '--enable-unsafe-swiftshader',
         '--no-sandbox',
         '--remote-debugging-port=0',
         '--window-size=1280,900',
@@ -410,7 +424,7 @@ async function verifyUrl(cdp, url, label, port) {
     // Hero shrinking Cycladic head check (expanded at y=0, mid-scroll at y=92, compact at y=350)
     const measureHeader = async (scrollY) => {
       await cdp.eval(`window.scrollTo({ top: ${scrollY}, behavior: 'instant' })`);
-      await sleep(250);
+      await sleep(450);
       return cdp.eval(`(() => {
         const header = document.getElementById('site-header');
         const brand = document.querySelector('.brand');
@@ -518,14 +532,12 @@ async function verifyUrl(cdp, url, label, port) {
       const img = stage.querySelector('.viewer-photo img');
       const cap = stage.querySelector('.viewer-photo-caption');
       const cred = stage.querySelector('.photo-credit-bar');
-      const outerCap = document.getElementById('drawer-viewer-caption');
       const orderOk = Boolean(cap && cred && (cap.compareDocumentPosition(cred) & Node.DOCUMENT_POSITION_FOLLOWING));
       return {
         src: img?.getAttribute('src') || '',
         loaded: Boolean(img && img.complete && img.naturalWidth > 0),
         hasCredit: Boolean(cred),
         orderOk,
-        outerHidden: Boolean(outerCap && outerCap.hidden),
       };
     })()`);
     await cdp.eval(`document.getElementById('drawer-media-next').click()`);
@@ -537,14 +549,30 @@ async function verifyUrl(cdp, url, label, port) {
     await cdp.eval(`document.getElementById('drawer-media-prev').click()`);
     await sleep(200);
     const backToPhoto1 = await cdp.eval(`document.querySelector('.viewer-photo img')?.getAttribute('src') === ${JSON.stringify(photo1.src)}`);
-    const photoVariantSwitched = photo1.loaded && photo2.loaded && photo1.hasCredit && photo1.orderOk && photo1.outerHidden && backToPhoto1 && photo1.src !== photo2.src;
-    await cdp.eval(`document.querySelector('[data-media-idx="4"]').click()`);
-    await sleep(150);
-    await cdp.eval(`document.getElementById('drawer-pigment-switch').click()`);
-    const pigmentState = await cdp.eval(`document.getElementById('drawer-pigment-switch').checked`);
-    await cdp.eval(`document.querySelector('[data-media-idx="5"]').click()`);
-    await sleep(150);
-    const archiveLinkPresent = await cdp.eval(`Boolean(document.querySelector('.viewer-archive-card a'))`);
+    const photoVariantSwitched = photo1.loaded && photo2.loaded && photo1.hasCredit && photo1.orderOk && backToPhoto1 && photo1.src !== photo2.src;
+    const noPlaceholderTabs = await cdp.eval(
+      `document.querySelectorAll('[data-media-type="procedural"], [data-media-type="iframe"]').length === 0`,
+    );
+    await cdp.eval(`document.querySelector('[data-media-type="glb"]').click()`);
+    const glbLoaded = await cdp.eval(`(async () => {
+      const deadline = Date.now() + 8000;
+      while (Date.now() < deadline) {
+        const mv = document.querySelector('model-viewer');
+        if (mv && mv.loaded) return true;
+        await new Promise((r) => setTimeout(r, 150));
+      }
+      return false;
+    })()`);
+    const glbCreditOk = await cdp.eval(`(() => {
+      const stage = document.getElementById('drawer-viewer-stage');
+      const cap = stage.querySelector('.viewer-photo-caption');
+      const cred = stage.querySelector('.photo-credit-bar');
+      const orderOk = Boolean(cap && cred && (cap.compareDocumentPosition(cred) & Node.DOCUMENT_POSITION_FOLLOWING));
+      const textOk = Boolean(cred && cred.textContent.includes('Minneapolis Institute of Art'));
+      const noMetaCard = !document.getElementById('drawer-meta-card');
+      const noOuterCaption = !document.getElementById('drawer-viewer-caption');
+      return orderOk && textOk && noMetaCard && noOuterCaption;
+    })()`);
 
     // Compare mode: pin Spedos, select Violin-Shaped, switch via dropdown, close via X
     await cdp.eval(`document.getElementById('btn-start-compare').click()`);
@@ -558,7 +586,7 @@ async function verifyUrl(cdp, url, label, port) {
         deviceScaleFactor: 1,
         mobile: false,
       });
-      await sleep(300);
+      await sleep(600);
       nodeHeightIssues.push(...(await checkNodeHeights('1050x900 compare')));
     } finally {
       await cdp.send('Emulation.clearDeviceMetricsOverride');
@@ -601,6 +629,9 @@ async function verifyUrl(cdp, url, label, port) {
     const meaningVisible = await cdp.eval(`Boolean(document.querySelector('#section-meaning .info-card'))`);
     const footerSourcesOk = await cdp.eval(
       `document.querySelector('.footer-citations a')?.getAttribute('href') === '#meaning-sources' && Boolean(document.getElementById('meaning-sources'))`,
+    );
+    const archiveResourcesVisible = await cdp.eval(
+      `document.querySelectorAll('#additional-resources a').length >= 3`,
     );
     const ec3DeepDiveLink = await cdp.eval(
       `Boolean(document.querySelector('#era-ec3 .era-deep-link[href="#meaning-post-canonical"]'))`,
@@ -664,8 +695,9 @@ async function verifyUrl(cdp, url, label, port) {
       drawerOpen &&
       specimenFullPage &&
       photoVariantSwitched &&
-      pigmentState &&
-      archiveLinkPresent &&
+      noPlaceholderTabs &&
+      glbLoaded &&
+      glbCreditOk &&
       dockOpen &&
       compareOpen &&
       compareRows === 7 &&
@@ -677,6 +709,7 @@ async function verifyUrl(cdp, url, label, port) {
       mapVectorCheck &&
       meaningVisible &&
       footerSourcesOk &&
+      archiveResourcesVisible &&
       ec3DeepDiveLink &&
       postCanonicalFactors === 4 &&
       postCanonicalCompareOk &&
@@ -711,8 +744,9 @@ async function verifyUrl(cdp, url, label, port) {
             drawerOpen,
             specimenFullPage,
             photoVariantSwitched,
-            pigmentState,
-            archiveLinkPresent,
+            noPlaceholderTabs,
+            glbLoaded,
+            glbCreditOk,
             dockOpen,
             compareOpen,
             compareRows,
@@ -724,6 +758,7 @@ async function verifyUrl(cdp, url, label, port) {
             mapVectorCheck,
             meaningVisible,
             footerSourcesOk,
+            archiveResourcesVisible,
             ec3DeepDiveLink,
             postCanonicalFactors,
             postCanonicalCompareOk,

@@ -33,7 +33,7 @@ function bootstrap() {
   let pigmentEnabled = false;
 
   try {
-    const { figurines, archiveHubs, figurineById, islandById } = loadAtlasData();
+    const { figurines, figurineById, islandById } = loadAtlasData();
 
     let drawer;
     let compare;
@@ -50,7 +50,6 @@ function bootstrap() {
     const getPigment = () => pigmentEnabled;
     const setPigment = (value) => {
       pigmentEnabled = Boolean(value);
-      drawer?.syncPigment(pigmentEnabled);
       compare?.syncPigment(pigmentEnabled);
     };
 
@@ -67,9 +66,6 @@ function bootstrap() {
       dialog: document.getElementById('specimen-drawer'),
       figurineById,
       islandById,
-      archiveHubs,
-      getPigment,
-      setPigment,
       onStartCompare: (specimen) => compare.pin(specimen),
       onOpenIsland: (islandId) => contextSections.focusIsland(islandId),
     });

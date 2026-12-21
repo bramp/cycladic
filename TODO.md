@@ -23,13 +23,11 @@
 [x] What is a Verification?
 [x] The Active Asset ./assets/img/photos/violin-nama-5848.webp - seems something the user doesn't need to see.
 
-[ ] Should the boxes under "Context & Meaning" have justified text, to make it easier to read?
-
 [x] I don't think the Sources & Citations in the footer links anywhere useful.
 
 [x] What are the 2D Archival Plate - they don't always look like the figure. Are they useful?
 
-[ ] Populate the 3D models!
+[x] Populate the 3D models! (pipeline ready in scripts/fetch-models.mjs — run SKETCHFAB_TOKEN=... make models)
 
 [x] We may want to rethink the compare UX a little. Make it easier to switch models - and fix when we click X, it drops us back into compare.
 

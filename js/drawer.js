@@ -1,16 +1,13 @@
-/* Specimen slide-over drawer (<dialog>) with media switcher, metadata card, and compare trigger */
+/* Specimen slide-over drawer (<dialog>) with media switcher and compare trigger */
 
 import { escapeHTML } from './data.js';
-import { closeTopLayer, enhanceSwitches, setSwitchChecked, wireDialog } from './dialog.js';
+import { closeTopLayer, wireDialog } from './dialog.js';
 import { createMediaViewer } from './viewer.js';
 
 export function initSpecimenDrawer({
   dialog,
   figurineById,
   islandById,
-  archiveHubs,
-  getPigment,
-  setPigment,
   onStartCompare,
   onOpenIsland,
 }) {
@@ -23,13 +20,9 @@ export function initSpecimenDrawer({
   const prevBtn = dialog.querySelector('#drawer-media-prev');
   const nextBtn = dialog.querySelector('#drawer-media-next');
   const counterEl = dialog.querySelector('#drawer-media-counter');
-  const captionEl = dialog.querySelector('#drawer-viewer-caption');
-  const pigmentRowEl = dialog.querySelector('#drawer-pigment-row');
-  const pigmentInput = dialog.querySelector('#drawer-pigment-switch');
   const specsEl = dialog.querySelector('#drawer-specs');
   const notesEl = dialog.querySelector('#drawer-notes');
   const traitsEl = dialog.querySelector('#drawer-traits');
-  const metaCardEl = dialog.querySelector('#drawer-meta-card');
   const compareBtn = dialog.querySelector('#btn-start-compare');
 
   let currentSpecimen = null;
@@ -41,12 +34,11 @@ export function initSpecimenDrawer({
     selectMedia((activeMediaIndex + delta + media.length) % media.length);
   }
 
-  const viewer = createMediaViewer({ stageEl, captionEl, pigmentRowEl });
+  const viewer = createMediaViewer({ stageEl });
 
   wireDialog(dialog, {
     onClose: () => viewer.stop(),
   });
-  enhanceSwitches(dialog);
 
   closeBtn.addEventListener('click', () => closeTopLayer(dialog));
   prevBtn?.addEventListener('click', () => stepMedia(-1));
@@ -61,58 +53,12 @@ export function initSpecimenDrawer({
     stepMedia(e.key === 'ArrowLeft' ? -1 : 1);
   });
 
-  pigmentInput.addEventListener('change', () => {
-    const checked = pigmentInput.checked;
-    setPigment(checked);
-    viewer.setPigment(checked);
-  });
-
   compareBtn.addEventListener('click', () => {
     if (!currentSpecimen) return;
     const specimen = currentSpecimen;
     closeTopLayer(dialog);
     onStartCompare(specimen);
   });
-
-  function renderMetaCard(fig, activeItem) {
-    const license = activeItem?.license || fig.license || 'Verify on listing';
-    const sourceUrl = activeItem?.sourceUrl || activeItem?.url || fig.sourceUrl;
-
-    const hubLinks = (archiveHubs || [])
-      .slice(0, 3)
-      .map(
-        (hub) =>
-          `<a class="ext-link" href="${escapeHTML(hub.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(hub.label.replace(/ \(.*\)$/, ''))} ↗</a>`,
-      )
-      .join('');
-
-    const museumCredit = activeItem?.type === 'photo'
-      ? [activeItem.museum, activeItem.accession, activeItem.photographer].filter(Boolean).join(' · ')
-      : '';
-
-    metaCardEl.innerHTML = `
-      <div class="meta-card-head">
-        <h2 class="section-heading" style="margin:0;">Source &amp; License</h2>
-      </div>
-      <div class="meta-grid">
-        <div>
-          <span class="meta-key">License</span>
-          <span class="meta-val">${escapeHTML(license)}</span>
-        </div>
-        ${museumCredit ? `
-          <div>
-            <span class="meta-key">Photo Credit</span>
-            <span class="meta-val">${escapeHTML(museumCredit)}</span>
-          </div>
-        ` : ''}
-      </div>
-      ${fig.archiveNotes ? `<p class="meta-note">${escapeHTML(fig.archiveNotes)}</p>` : ''}
-      <div class="meta-links">
-        ${sourceUrl ? `<a class="ext-link" href="${escapeHTML(sourceUrl)}" target="_blank" rel="noopener noreferrer">Primary Source Link ↗</a>` : ''}
-        ${hubLinks}
-      </div>
-    `;
-  }
 
   function selectMedia(index) {
     if (!currentSpecimen) return;
@@ -130,13 +76,11 @@ export function initSpecimenDrawer({
       }
     });
 
-    viewer.setPigment(getPigment());
     viewer.showMedia(currentSpecimen, item);
     if (navBarEl) navBarEl.hidden = media.length <= 1;
     if (counterEl && item) {
       counterEl.textContent = `${activeMediaIndex + 1} / ${media.length} · ${item.label}`;
     }
-    renderMetaCard(currentSpecimen, item);
   }
 
   function renderMediaTabs(media) {
@@ -151,6 +95,7 @@ export function initSpecimenDrawer({
             aria-selected="${idx === 0 ? 'true' : 'false'}"
             tabindex="${idx === 0 ? '0' : '-1'}"
             data-media-idx="${idx}"
+            data-media-type="${escapeHTML(item.type)}"
           >
             ${escapeHTML(item.label)}
           </button>
@@ -265,7 +210,6 @@ export function initSpecimenDrawer({
       .map((t) => `<li>${escapeHTML(t)}</li>`)
       .join('');
 
-    setSwitchChecked(pigmentInput, getPigment());
     renderMediaTabs(fig.media || []);
 
     if (!dialog.open) {
@@ -274,11 +218,5 @@ export function initSpecimenDrawer({
     selectMedia(0);
   }
 
-  return {
-    open,
-    syncPigment(checked) {
-      setSwitchChecked(pigmentInput, checked);
-      viewer.setPigment(checked);
-    },
-  };
+  return { open };
 }

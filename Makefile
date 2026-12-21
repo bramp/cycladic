@@ -1,6 +1,6 @@
 # Cycladic Figurines Atlas Makefile
 
-.PHONY: all install format format-check analyze test test-ci fix build icons photos crop-editor map upgrade
+.PHONY: all install format format-check analyze test test-ci fix build icons photos models crop-editor map upgrade
 
 all: format-check analyze test
 
@@ -33,6 +33,9 @@ icons:
 
 photos:
 	node scripts/fetch-photos.mjs --optimize-only
+
+models:
+	node scripts/fetch-models.mjs --sync
 
 crop-editor:
 	node scripts/crop-editor.mjs
