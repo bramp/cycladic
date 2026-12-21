@@ -26,24 +26,14 @@ function initShrinkingHeaderFallback() {
   updateShrink();
 }
 
-async function bootstrap() {
+function bootstrap() {
   initShrinkingHeaderFallback();
 
   const canvas = document.getElementById('atlas-canvas');
   let pigmentEnabled = false;
 
   try {
-    const { atlas, islands, inspirations, figurineById, islandById } = await loadAtlasData();
-
-    // Sync hero text cleanly from JSON source of truth
-    const spanEl = document.getElementById('hero-span');
-    const descEl = document.getElementById('hero-description');
-    if (spanEl && atlas.meta?.span) {
-      spanEl.textContent = atlas.meta.span;
-    }
-    if (descEl && atlas.meta?.heroDescription) {
-      descEl.textContent = atlas.meta.heroDescription;
-    }
+    const { figurines, archiveHubs, figurineById, islandById } = loadAtlasData();
 
     let drawer;
     let compare;
@@ -53,10 +43,6 @@ async function bootstrap() {
       islandsMount: document.getElementById('islands-mount'),
       meaningMount: document.getElementById('meaning-mount'),
       afterlivesMount: document.getElementById('afterlives-mount'),
-      atlas,
-      islands,
-      inspirations,
-      figurineById,
       onSelectFigurine: (id) => drawer.open(id),
       onCompareFigurines: (idA, idB) => compare.openModal(idA, idB),
     });
@@ -81,7 +67,7 @@ async function bootstrap() {
       dialog: document.getElementById('specimen-drawer'),
       figurineById,
       islandById,
-      archiveHubs: atlas.archiveHubs || [],
+      archiveHubs,
       getPigment,
       setPigment,
       onStartCompare: (specimen) => compare.pin(specimen),
@@ -90,7 +76,7 @@ async function bootstrap() {
 
     tree = initTree({
       canvas,
-      atlas,
+      figurines,
       figurineById,
       onNodeClick: (id) => {
         const pinned = compare.getPinnedId();
@@ -105,8 +91,7 @@ async function bootstrap() {
     console.error('Failed to initialize Cycladic Figurines Atlas:', err);
     canvas.innerHTML = `
       <div class="load-error" role="alert">
-        <h2>Could not load atlas data</h2>
-        <p>The site loads dynamically from <code>./data/figurines.json</code>, <code>./data/islands.json</code>, and <code>./data/inspirations.json</code>. Please serve this folder over HTTP (for example <code>python3 -m http.server</code> or GitHub Pages) rather than opening <code>index.html</code> via <code>file://</code>.</p>
+        <h2>Could not initialize atlas interactivity</h2>
         <p style="font-size:0.8rem;color:#5A636E;">Details: ${escapeHTML(err.message)}</p>
       </div>
     `;

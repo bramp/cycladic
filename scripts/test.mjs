@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { renderSiteHTML } from './build.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const STATIC_ONLY = process.argv.includes('--static-only');
@@ -207,6 +208,16 @@ function runStaticAudit() {
     }
   }
 
+  const indexPath = path.join(ROOT, 'index.html');
+  const existingIndex = fs.readFileSync(indexPath, 'utf8');
+  const expectedIndex = renderSiteHTML();
+  if (existingIndex !== expectedIndex) {
+    errors.push('index.html is out of date with src/index.template.html and data/*.json — run `node scripts/build.mjs`.');
+  }
+  if (!existingIndex.includes('id="atlas-data"')) {
+    errors.push('index.html is missing embedded #atlas-data payload.');
+  }
+
   if (errors.length > 0) {
     console.error('STATIC AUDIT FAILED:\n' + errors.map((e) => `  - ${e}`).join('\n'));
     return false;
@@ -355,6 +366,7 @@ async function verifyUrl(cdp, url, label, port) {
   const consoleErrors = [];
   const exceptions = [];
   const localFailures = [];
+  const jsonFetches = [];
 
   const onConsole = (p) => {
     if (p.type === 'error') {
@@ -367,6 +379,9 @@ async function verifyUrl(cdp, url, label, port) {
   const onResponse = (p) => {
     if (p.response.url.startsWith(`http://127.0.0.1:${port}`) && p.response.status >= 400) {
       localFailures.push(`${p.response.status} ${p.response.url}`);
+    }
+    if (/\/data\/.*\.json(\?|$)/.test(p.response.url)) {
+      jsonFetches.push(p.response.url);
     }
   };
 
@@ -595,11 +610,12 @@ async function verifyUrl(cdp, url, label, port) {
     })()`);
     const rightsPlaques = await cdp.eval(`document.querySelectorAll('#section-afterlives .inspiration-media--rights').length`);
 
-    const allInsp = await cdp.eval(`document.querySelectorAll('#section-afterlives #inspirations-grid article').length`);
+    const allInsp = await cdp.eval(`document.querySelectorAll('#section-afterlives #inspirations-grid article:not([hidden])').length`);
     await cdp.eval(`document.querySelector('[data-filter-cat="modernist-affinity"]').click()`);
-    const modernistInsp = await cdp.eval(`document.querySelectorAll('#section-afterlives #inspirations-grid article').length`);
+    const modernistInsp = await cdp.eval(`document.querySelectorAll('#section-afterlives #inspirations-grid article:not([hidden])').length`);
     await cdp.eval(`document.querySelector('[data-filter-cat="fashion-living-aegean"]').click()`);
-    const fashionInsp = await cdp.eval(`document.querySelectorAll('#section-afterlives #inspirations-grid article').length`);
+    const fashionInsp = await cdp.eval(`document.querySelectorAll('#section-afterlives #inspirations-grid article:not([hidden])').length`);
+    const noRuntimeJsonFetch = jsonFetches.length === 0;
 
     const heroShrinkOk =
       heroTop.headerHeight >= 180 &&
@@ -643,6 +659,7 @@ async function verifyUrl(cdp, url, label, port) {
       allInsp === 9 &&
       modernistInsp === 4 &&
       fashionInsp === 3 &&
+      noRuntimeJsonFetch &&
       consoleErrors.length === 0 &&
       exceptions.length === 0 &&
       localFailures.length === 0;
@@ -685,6 +702,8 @@ async function verifyUrl(cdp, url, label, port) {
             allInsp,
             modernistInsp,
             fashionInsp,
+            noRuntimeJsonFetch,
+            jsonFetches,
           },
           consoleErrors,
           exceptions,

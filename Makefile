@@ -1,6 +1,6 @@
 # Cycladic Figurines Atlas Makefile
 
-.PHONY: all install format format-check analyze test test-ci fix icons photos crop-editor map upgrade
+.PHONY: all install format format-check analyze test test-ci fix build icons photos crop-editor map upgrade
 
 all: format-check analyze test
 
@@ -25,6 +25,9 @@ test-ci: format-check analyze
 fix:
 	@python3 -c "import pathlib; exts={'.md','.html','.yml','.yaml','.json','.js','.mjs','.css','.py','.svg'}; [p.write_text('\n'.join(line.rstrip() for line in p.read_text(encoding='utf-8').replace('\r\n','\n').splitlines())+'\n', encoding='utf-8') for p in pathlib.Path('.').rglob('*') if p.is_file() and '.git' not in p.parts and p.suffix in exts]"
 
+build:
+	node scripts/build.mjs
+
 icons:
 	node scripts/build-icons.mjs
 
@@ -35,7 +38,7 @@ crop-editor:
 	node scripts/crop-editor.mjs
 
 map:
-	node scripts/build-map.mjs
+	node scripts/build-map.mjs && node scripts/build.mjs
 
 upgrade:
 	@echo "Workflow action SHAs in .github/workflows are updated weekly by Dependabot."
