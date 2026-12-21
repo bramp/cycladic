@@ -79,7 +79,7 @@ function renderEraCardHTML(period) {
       ${deepDive}
       <div class="era-meta">
         <span>${escapeHTML(period.footerLeft)}</span>
-        <strong>${escapeHTML(period.footerRight)}</strong>
+        ${period.footerRight ? `<strong>${escapeHTML(period.footerRight)}</strong>` : ''}
       </div>
     </div>
   `;

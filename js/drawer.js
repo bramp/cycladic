@@ -168,22 +168,61 @@ export function initSpecimenDrawer({
     });
   }
 
-  function open(id) {
-    const fig = figurineById.get(id);
-    if (!fig) return;
-    currentSpecimen = fig;
+  function renderFindspotHTML(findspot, islandIds) {
+    const candidates = (islandIds || [])
+      .map((islandId) => islandById.get(islandId))
+      .filter(Boolean)
+      .sort((a, b) => b.name.length - a.name.length);
 
-    eraEl.textContent = fig.period.includes(fig.dates) ? fig.period : `${fig.period} · ${fig.dates}`;
-    titleEl.textContent = `${fig.name} (${fig.subtitle})`;
-    notesEl.textContent = fig.evolutionNotes;
+    if (candidates.length === 0) {
+      return { html: escapeHTML(findspot), unmatchedChips: '' };
+    }
 
-    const islandChips = (fig.islandIds || [])
+    const byLowerName = new Map(candidates.map((isl) => [isl.name.toLowerCase(), isl]));
+    const escapedPattern = candidates
+      .map((isl) => isl.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .join('|');
+    const re = new RegExp(`\\b(${escapedPattern})\\b`, 'gi');
+
+    const matchedIds = new Set();
+    let html = '';
+    let lastIndex = 0;
+    let match;
+    while ((match = re.exec(findspot)) !== null) {
+      const isl = byLowerName.get(match[0].toLowerCase());
+      html += escapeHTML(findspot.slice(lastIndex, match.index));
+      if (isl) {
+        matchedIds.add(isl.id);
+        html += `<button type="button" class="island-inline-link" data-open-island="${escapeHTML(isl.id)}">${escapeHTML(match[0])} ↗</button>`;
+      } else {
+        html += escapeHTML(match[0]);
+      }
+      lastIndex = match.index + match[0].length;
+    }
+    html += escapeHTML(findspot.slice(lastIndex));
+
+    const unmatchedChips = (islandIds || [])
+      .filter((islandId) => !matchedIds.has(islandId))
       .map((islandId) => {
         const isl = islandById.get(islandId);
         if (!isl) return '';
         return `<button type="button" class="island-chip" data-open-island="${escapeHTML(isl.id)}">${escapeHTML(isl.name)} ↗</button>`;
       })
       .join('');
+
+    return { html, unmatchedChips };
+  }
+
+  function open(id) {
+    const fig = figurineById.get(id);
+    if (!fig) return;
+    currentSpecimen = fig;
+
+    eraEl.textContent = fig.period.includes(fig.dates) ? fig.period : `${fig.period} · ${fig.dates}`;
+    titleEl.textContent = `${fig.name} — ${fig.subtitle}`;
+    notesEl.textContent = fig.evolutionNotes;
+
+    const findspotView = renderFindspotHTML(fig.findspot, fig.islandIds);
 
     specsEl.innerHTML = `
       <div class="spec-card">
@@ -196,8 +235,8 @@ export function initSpecimenDrawer({
       </div>
       <div class="spec-card">
         <div class="spec-label">Primary Findspot</div>
-        <div class="spec-value">${escapeHTML(fig.findspot)}</div>
-        ${islandChips ? `<div class="island-chips-row">${islandChips}</div>` : ''}
+        <div class="spec-value">${findspotView.html}</div>
+        ${findspotView.unmatchedChips ? `<div class="island-chips-row">${findspotView.unmatchedChips}</div>` : ''}
       </div>
       <div class="spec-card">
         <div class="spec-label">Material</div>

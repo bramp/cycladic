@@ -3,3 +3,26 @@
 [x] Change the side panel to be a full page - instead of come from the side. Maybe a modal that opens and covers the whole page.
 [x] Change the page to be static generated - instead of using json at runtime.
 [x] We use the abbrevations "EC" but we don't expand that and instead seem to use the terms "Phases I" when it would be better to use "Early Cycladic I - Early Cycladic III" or similar.
+
+
+[x] it says "1 Root Node" - I don't think we need that label - and sounds too techinical.
+[x] Some of the text style seems inconsistent.  Say "Depending on the scholar" vs the bullets next to it "Fortified hilltop sites". Can we be more consistent
+[x] The primary finds sections seems a little repeative. E.g for Violin-Shaped (Schematic (Pelos Type)), it is  "Melos (Pelos),Naxos, Paros, Amorgos Melos ↗ Naxos ↗ Paros ↗ Amorgos ↗""
+[x] THe "Violin-Shaped (Schematic (Pelos Type))" section has too many brace characters.
+
+[ ] THe style of some of the text in the modal is inconsisent. "Evolutionary Notes" contents is larger than the "Key Identifiers
+" contents
+
+[ ] The images of the figurines, has Source / copyright right below them, and then outside of the box the description. I think it should be Image, Description, then Source/Copyright
+[ ] On the modal I think there should be clearer / easier next/prev buttons to cycle though the photos
+[ ] There is a "Relative cm scale & trait table" which I don't know what it refers to?
+
+[ ] Can we do a review of the site, using some Web framework / benchmark to determine how accessible, performant, and well designed it is.
+
+[ ] What is a Provenance Tier? I don't think we need that?
+[ ] What is a Verification?
+[ ] The Active Asset ./assets/img/photos/violin-nama-5848.webp - seems something the user doesn't need to see.
+
+[ ] Should the boxes under "Context & Meaning" have justified text, to make it easier to read?
+
+[ ] I don't think the Sources & Citations in the footer links anywhere useful.

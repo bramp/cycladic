@@ -17,7 +17,6 @@
       "accent": "slate",
       "narrative": "Before the classic Early Bronze Age sequence takes shape, islanders were already carving simple stone and marble figures that set early precedents for minimal human representation. Less standardized than later Cycladic works, these precursors frame the shift from raw stone modification toward island-wide marble traditions.",
       "footerLeft": "Dominant Form: Pre-Cycladic Stone & Marble",
-      "footerRight": "1 Root Node",
       "jumpLabel": "Origins",
       "nodeIds": [
         "neolithic-precursors"
@@ -32,7 +31,6 @@
       "accent": "cinnabar",
       "narrative": "Named after key Cycladic burial sites, Early Cycladic I (EC I) is defined by a split between stark abstraction and early experimentation with anatomy. Schematic violin-shaped figurines reduce the body to a waisted silhouette, while naturalistic Plastiras-type figures introduce modeled proportions and Louros-type pieces act as pre-canonical bridges toward the next era.",
       "footerLeft": "Dominant Form: Schematic & Pre-canonical",
-      "footerRight": "3 Nodes",
       "jumpLabel": "Jump to Early Cycladic I (3200 BCE)",
       "nodeIds": [
         "violin",
@@ -49,7 +47,6 @@
       "accent": "azurite",
       "narrative": "The canonical golden age of Cycladic sculpture, marked by expanded Aegean trade networks and the dominance of Folded-Arm Figurines (FAFs)—slender, elongated female forms with tilted heads, prominent noses, and arms folded left over right. Sub-varieties trace an arc from Kapsala and scale-spanning Spedos pieces to sharper Dokathismata and Chalandriani expressions, alongside rare seated musicians and clear evidence of mineral pigments.",
       "footerLeft": "Dominant Form: Canonical FAF & Musicians",
-      "footerRight": "6 Nodes",
       "jumpLabel": "Jump to Early Cycladic II (Canonical)",
       "nodeIds": [
         "kapsala",
@@ -69,7 +66,6 @@
       "accent": "cinnabar",
       "narrative": "Depending on the scholar or museum chronology, the late third millennium includes a transitional Kastri/Lefkandi I horizon reflecting shifting Aegean contacts, Anatolian-linked metalworking currents, and newly fortified hilltop settlements. Rather than a single headline figurine canon, this zone marks the cultural friction during which the high-craft marble tradition began losing momentum and fragmenting.",
       "footerLeft": "Status: Debated Chronological Overlap",
-      "footerRight": "Transition Zone",
       "jumpLabel": "Kastri",
       "nodeIds": [],
       "highlights": [
@@ -91,7 +87,6 @@
         "label": "Why do later figurines look simpler & more worn? →"
       },
       "footerLeft": "Dominant Form: Post-canonical Schematic",
-      "footerRight": "2 Nodes",
       "jumpLabel": "Jump to Early Cycladic III (Decline)",
       "nodeIds": [
         "phylakopi",
@@ -200,7 +195,7 @@
     {
       "id": "violin",
       "name": "Violin-Shaped",
-      "subtitle": "Schematic (Pelos Type)",
+      "subtitle": "Schematic · Pelos Type",
       "periodId": "ec1",
       "period": "Early Cycladic I (Grotta-Pelos, c. 3200–2800 BCE)",
       "dates": "c. 3200–2800 BCE",
