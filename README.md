@@ -24,7 +24,7 @@ Built with **vanilla HTML, CSS, and ES modules** using relative paths only (`./`
 - **On-Page Atlas Sections (below the tree):**
   - **Geography & Islands:** Schematic Cycladic archipelago SVG map and cards for Syros, Paros, Naxos, Keros, Amorgos, Melos, and Phylakopi.
   - **Context & Meaning:** Burial contexts, Keros Special Deposits, mineral pigment evidence, scholarly debate, print/reference-only leads, and bibliography.
-  - **Afterlives / Inspired By:** Clearly labeled non-archaeological post-EC III gallery with filter tags (`Modernist Affinity`, `Contemporary/Critique`, `Fashion & Living Aegean Art`).
+  - **Afterlives / Inspired By:** Clearly labeled non-archaeological post-EC III gallery with filter tags (`Modernist Affinity`, `Contemporary/Critique`, `Fashion & Living Aegean Art`), pairing **6 self-hosted images** (5 open-license Public Domain / CC0 / CC BY-SA photographs + 1 painting used with artist permission) with rights-reserved reference plaques linking to museum/editorial sources for copyrighted works.
 
 ## Project Structure
 
@@ -60,13 +60,13 @@ Built with **vanilla HTML, CSS, and ES modules** using relative paths only (`./`
 │       ├── apple-touch-icon.png# 180×180 opaque iOS touch icon
 │       ├── icon-192.png        # 192×192 opaque manifest icon
 │       ├── icon-512.png        # 512×512 opaque manifest icon
-│       ├── photos/             # 32 tightly cropped open-license museum photographs (WebP, CC0/CC BY/CC BY-SA)
+│       ├── photos/             # 38 tightly cropped photographs (32 museum figurines + 6 Afterlives)
 │       └── plates/             # 12 self-hosted archival SVG 2D museum plates
 ├── scripts/
 │   ├── build-icons.mjs         # Rebuilds PNGs, favicon.ico & preview sheet via Chrome + ImageMagick
 │   ├── fetch-photos.mjs        # Two-stage pipeline: raw originals (.cache/photos-raw/) -> cropped WebP
 │   ├── crop-editor.mjs         # Local interactive visual crop editor (saves scripts/photo-crops.json)
-│   ├── photo-crops.json        # Manual normalized crop boxes ({ x, y, w, h }) for all 32 photos
+│   ├── photo-crops.json        # Manual normalized crop boxes ({ x, y, w, h }) for all 38 photos
 │   └── test.mjs                # Zero-dependency static audit & headless Chrome E2E verifier
 ├── docs/
 │   ├── research.md             # Chronological periods, typologies, 3D leads & reception
@@ -125,7 +125,7 @@ Or run `node scripts/build-icons.mjs` directly.
 
 ## Cropping & Optimizing Photos
 
-Raw high-resolution source originals are cached locally in `.cache/photos-raw/` (gitignored), and optimized WebP assets are written to `assets/img/photos/`. Crop boxes live in [scripts/photo-crops.json](scripts/photo-crops.json).
+Raw high-resolution source originals are cached locally in `.cache/photos-raw/` (gitignored), and optimized WebP assets are written to `assets/img/photos/` (32 museum figurine photographs + 6 Afterlives images — 5 open-license + 1 used with artist permission, all editable in the crop editor). Crop boxes live in [scripts/photo-crops.json](scripts/photo-crops.json).
 
 ### Visual Crop Editor (recommended)
 

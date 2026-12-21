@@ -88,25 +88,45 @@ function runStaticAudit() {
     }
   }
 
-  const photosDir = path.join(ROOT, 'assets', 'img', 'photos');
-  if (fs.existsSync(photosDir)) {
-    for (const file of fs.readdirSync(photosDir)) {
-      if (file.endsWith('.webp') && !referencedPhotos.has(file)) {
-        errors.push(`Orphaned unreferenced photo in assets/img/photos/: ${file}`);
-      }
-    }
-  }
-
   for (const isl of islands.islands) {
     for (const fid of isl.linkedFigurineIds) {
       if (!figIds.has(fid)) errors.push(`Island "${isl.id}" references missing figurine "${fid}"`);
     }
   }
 
+  let inspirationPhotoCount = 0;
   for (const item of inspirations.items) {
     for (const fid of item.relatedFigurineIds) {
       if (!figIds.has(fid)) {
         errors.push(`Inspiration "${item.id}" references missing figurine "${fid}"`);
+      }
+    }
+    if (item.photo) {
+      inspirationPhotoCount += 1;
+      const p = item.photo;
+      if (typeof p.url === 'string' && p.url.startsWith('./')) {
+        const assetPath = path.join(ROOT, p.url.slice(2));
+        if (!fs.existsSync(assetPath)) {
+          errors.push(`Inspiration "${item.id}" missing local photo asset "${p.url}"`);
+        } else {
+          referencedPhotos.add(path.basename(assetPath));
+          const size = fs.statSync(assetPath).size;
+          if (size > MAX_PHOTO_BYTES) {
+            errors.push(`Inspiration "${item.id}" photo "${p.url}" exceeds 500 KB (${size} bytes)`);
+          }
+        }
+      }
+      if (!p.credit || !p.license || !p.sourceUrl) {
+        errors.push(`Inspiration "${item.id}" photo missing required attribution (credit/license/sourceUrl)`);
+      }
+    }
+  }
+
+  const photosDir = path.join(ROOT, 'assets', 'img', 'photos');
+  if (fs.existsSync(photosDir)) {
+    for (const file of fs.readdirSync(photosDir)) {
+      if (file.endsWith('.webp') && !referencedPhotos.has(file)) {
+        errors.push(`Orphaned unreferenced photo in assets/img/photos/: ${file}`);
       }
     }
   }
@@ -176,8 +196,9 @@ function runStaticAudit() {
   }
 
   console.log(
-    `STATIC AUDIT PASSED: ${atlas.figurines.length} figurines, ${photoCount} photos, ` +
-      `${atlas.periods.length} periods, ${islands.islands.length} islands, ${inspirations.items.length} inspirations.`,
+    `STATIC AUDIT PASSED: ${atlas.figurines.length} figurines, ${photoCount} figurine photos, ` +
+      `${inspirationPhotoCount} afterlife photos, ${atlas.periods.length} periods, ` +
+      `${islands.islands.length} islands, ${inspirations.items.length} inspirations.`,
   );
   return true;
 }
@@ -448,6 +469,18 @@ async function verifyUrl(cdp, url, label, port) {
     const islandCards = await cdp.eval(`document.querySelectorAll('#section-islands [data-island-card]').length`);
     const meaningVisible = await cdp.eval(`Boolean(document.querySelector('#section-meaning .info-card'))`);
     const photoCreditCount = await cdp.eval(`document.querySelectorAll('#photo-credits li').length`);
+    // Force lazy Afterlives photos to load and verify all 6 images + 3 rights-reserved plaques
+    await cdp.eval(`Promise.all([...document.querySelectorAll('#section-afterlives .inspiration-photo')].map(img => {
+      img.loading = 'eager';
+      return img.complete ? Promise.resolve() : new Promise(r => { img.onload = r; img.onerror = r; });
+    }))`);
+    const afterlifePhotosLoaded = await cdp.eval(`(() => {
+      const imgs = [...document.querySelectorAll('#section-afterlives .inspiration-photo')];
+      return { count: imgs.length, loaded: imgs.filter(i => i.complete && i.naturalWidth > 0).length };
+    })()`);
+    const rightsPlaques = await cdp.eval(`document.querySelectorAll('#section-afterlives .inspiration-media--rights').length`);
+    const afterlifeCreditCount = await cdp.eval(`document.querySelectorAll('#afterlives-photo-credits li').length`);
+
     const allInsp = await cdp.eval(`document.querySelectorAll('#section-afterlives #inspirations-grid article').length`);
     await cdp.eval(`document.querySelector('[data-filter-cat="modernist-affinity"]').click()`);
     const modernistInsp = await cdp.eval(`document.querySelectorAll('#section-afterlives #inspirations-grid article').length`);
@@ -484,6 +517,10 @@ async function verifyUrl(cdp, url, label, port) {
       islandCards === 7 &&
       meaningVisible &&
       photoCreditCount === 32 &&
+      afterlifePhotosLoaded.count === 6 &&
+      afterlifePhotosLoaded.loaded === 6 &&
+      rightsPlaques === 3 &&
+      afterlifeCreditCount === 6 &&
       allInsp === 9 &&
       modernistInsp === 4 &&
       fashionInsp === 3 &&
@@ -517,6 +554,9 @@ async function verifyUrl(cdp, url, label, port) {
             islandCards,
             meaningVisible,
             photoCreditCount,
+            afterlifePhotosLoaded,
+            rightsPlaques,
+            afterlifeCreditCount,
             allInsp,
             modernistInsp,
             fashionInsp,
