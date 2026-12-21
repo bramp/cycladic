@@ -27,10 +27,11 @@
 
 [x] I don't think the Sources & Citations in the footer links anywhere useful.
 
-[ ] What are the 2D Archival Plate - they don't always look like the figure. Are they useful?
+[x] What are the 2D Archival Plate - they don't always look like the figure. Are they useful?
 
 [ ] Populate the 3D models!
 
-[ ] We may want to rethink the compare UX a little. Make it easier to switch models - and fix when we click X, it drops us back into compare.
+[x] We may want to rethink the compare UX a little. Make it easier to switch models - and fix when we click X, it drops us back into compare.
 
 [x] The modal should not be fullscreen, and should show a little of the background - so users know to click the X.
+[ ] Add cache busting with minified, content-hashed JS/CSS filenames (e.g. app-<hash>.js, main-<hash>.css)

@@ -545,14 +545,8 @@ async function verifyUrl(cdp, url, label, port) {
     await cdp.eval(`document.querySelector('[data-media-idx="5"]').click()`);
     await sleep(150);
     const archiveLinkPresent = await cdp.eval(`Boolean(document.querySelector('.viewer-archive-card a'))`);
-    await cdp.eval(`document.querySelector('[data-media-idx="6"]').click()`);
-    await sleep(400);
-    const plateLoaded = await cdp.eval(`(() => {
-      const img = document.querySelector('.viewer-plate img');
-      return Boolean(img && img.complete && img.naturalWidth > 0);
-    })()`);
 
-    // Compare mode: pin Spedos, select Violin-Shaped
+    // Compare mode: pin Spedos, select Violin-Shaped, switch via dropdown, close via X
     await cdp.eval(`document.getElementById('btn-start-compare').click()`);
     await sleep(450);
     const dockOpen = await cdp.eval(`document.getElementById('compare-dock').classList.contains('is-open')`);
@@ -575,8 +569,22 @@ async function verifyUrl(cdp, url, label, port) {
     await sleep(300);
     const compareOpen = await cdp.eval(`document.getElementById('compare-modal').open`);
     const compareRows = await cdp.eval(`document.querySelectorAll('#cmp-tbody tr').length`);
-    await cdp.eval(`document.getElementById('compare-clear').click()`);
+    const compareScrollOk = await cdp.eval(`(() => {
+      const optA = document.querySelectorAll('#cmp-select-a option').length;
+      const optB = document.querySelectorAll('#cmp-select-b option').length;
+      const wrap = document.querySelector('.compare-table-wrap');
+      return optA === 12 && optB === 12 && Boolean(wrap && wrap.scrollHeight <= wrap.clientHeight + 2);
+    })()`);
+    await cdp.eval(`(() => {
+      const sel = document.getElementById('cmp-select-b');
+      sel.value = 'kapsala';
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+    })()`);
+    await sleep(150);
+    const compareSwitchOk = await cdp.eval(`document.getElementById('cmp-name-b').textContent === 'Kapsala'`);
+    await cdp.eval(`document.getElementById('compare-close').click()`);
     await sleep(400);
+    const compareCloseClearsDock = await cdp.eval(`!document.getElementById('compare-dock').classList.contains('is-open')`);
 
     // On-page Context Sections: verify drawer removed, sections visible, filters work
     const contextDrawerRemoved = await cdp.eval(`!document.getElementById('context-drawer')`);
@@ -658,10 +666,12 @@ async function verifyUrl(cdp, url, label, port) {
       photoVariantSwitched &&
       pigmentState &&
       archiveLinkPresent &&
-      plateLoaded &&
       dockOpen &&
       compareOpen &&
       compareRows === 7 &&
+      compareScrollOk &&
+      compareSwitchOk &&
+      compareCloseClearsDock &&
       contextDrawerRemoved &&
       islandCards === 7 &&
       mapVectorCheck &&
@@ -703,10 +713,12 @@ async function verifyUrl(cdp, url, label, port) {
             photoVariantSwitched,
             pigmentState,
             archiveLinkPresent,
-            plateLoaded,
             dockOpen,
             compareOpen,
             compareRows,
+            compareScrollOk,
+            compareSwitchOk,
+            compareCloseClearsDock,
             contextDrawerRemoved,
             islandCards,
             mapVectorCheck,

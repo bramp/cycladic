@@ -1,4 +1,4 @@
-/* Multi-media viewer for Specimen Drawer: procedural 3D canvas, <model-viewer> GLB, iframe / archive, and 2D plates */
+/* Multi-media viewer for Specimen Modal: photos, procedural 3D canvas, <model-viewer> GLB, and iframe / archive */
 
 import { escapeHTML } from './data.js';
 import { getLoftSlices, getSilhouetteSVG } from './silhouettes.js';
@@ -289,20 +289,6 @@ export function createMediaViewer({ stageEl, captionEl, pigmentRowEl }) {
     `;
   }
 
-  function mountImage(specimen, item) {
-    stopLoop();
-    if (pigmentRowEl) pigmentRowEl.hidden = true;
-    stageEl.innerHTML = `
-      <div class="viewer-plate">
-        <img
-          src="${escapeHTML(item.url)}"
-          alt="${escapeHTML(item.caption || `${specimen.name} archival plate`)}"
-          loading="lazy"
-        />
-      </div>
-    `;
-  }
-
   function mountArchiveOrIframe(specimen, item) {
     stopLoop();
     if (pigmentRowEl) pigmentRowEl.hidden = true;
@@ -391,8 +377,6 @@ export function createMediaViewer({ stageEl, captionEl, pigmentRowEl }) {
         mountPhoto(specimen, item);
       } else if (item.type === 'glb' && item.url) {
         mountGLB(specimen, item);
-      } else if (item.type === 'image' && item.url) {
-        mountImage(specimen, item);
       } else if (item.type === 'iframe') {
         mountArchiveOrIframe(specimen, item);
       } else {

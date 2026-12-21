@@ -1685,22 +1685,6 @@ dialog[open][data-closing] {
   color: var(--azurite);
 }
 
-.viewer-plate {
-  width: 100%;
-  min-height: 19rem;
-  display: grid;
-  place-items: center;
-  background: var(--surface-card);
-  padding: 0.5rem;
-}
-
-.viewer-plate img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 0.5rem;
-}
-
 .viewer-iframe-wrap {
   position: relative;
   width: 100%;
@@ -2166,6 +2150,7 @@ input[type="checkbox"].switch-fallback:checked::after {
 }
 
 .compare-stage {
+  flex-shrink: 0;
   background: rgba(239, 236, 230, 0.45);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
@@ -2178,7 +2163,48 @@ input[type="checkbox"].switch-fallback:checked::after {
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.compare-picker-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.65rem;
   margin-bottom: 1rem;
+}
+
+.compare-picker {
+  display: block;
+  min-width: 0;
+}
+
+.compare-select {
+  width: 100%;
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline-strong);
+  background: var(--alabaster);
+  color: var(--slate);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.compare-select:hover,
+.compare-select:focus-visible {
+  border-color: var(--azurite);
+  outline: none;
+}
+
+.compare-swap-btn {
+  border: 1px solid var(--hairline-strong);
+  background: var(--alabaster);
+  color: var(--azurite);
+  font-size: 0.95rem;
+  line-height: 1;
 }
 
 .compare-grid {
@@ -2268,6 +2294,7 @@ input[type="checkbox"].switch-fallback:checked::after {
 }
 
 .compare-table-wrap {
+  flex-shrink: 0;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
   overflow-x: auto;

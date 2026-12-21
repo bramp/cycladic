@@ -19,6 +19,9 @@ export function initCompare({
   const closeBtn = modalDialog.querySelector('#compare-close');
   const clearBtn = modalDialog.querySelector('#compare-clear');
   const pigmentInput = modalDialog.querySelector('#compare-pigment-switch');
+  const selectA = modalDialog.querySelector('#cmp-select-a');
+  const selectB = modalDialog.querySelector('#cmp-select-b');
+  const swapBtn = modalDialog.querySelector('#cmp-swap');
   const rulerEl = modalDialog.querySelector('#cmp-ruler');
   const svgA = modalDialog.querySelector('#cmp-svg-a');
   const svgB = modalDialog.querySelector('#cmp-svg-b');
@@ -33,8 +36,30 @@ export function initCompare({
   let pinnedId = null;
   let activePair = null;
 
-  wireDialog(modalDialog);
+  wireDialog(modalDialog, {
+    onClose: () => clear(),
+  });
   enhanceSwitches(modalDialog);
+
+  if (selectA && selectB) {
+    if (selectA.options.length === 0 || selectB.options.length === 0) {
+      const optionsHTML = [...figurineById.values()]
+        .map((fig) => `<option value="${escapeHTML(fig.id)}">${escapeHTML(fig.name)}</option>`)
+        .join('');
+      selectA.innerHTML = optionsHTML;
+      selectB.innerHTML = optionsHTML;
+    }
+    selectA.addEventListener('change', () => {
+      if (activePair) openModal(selectA.value, activePair[1].id);
+    });
+    selectB.addEventListener('change', () => {
+      if (activePair) openModal(activePair[0].id, selectB.value);
+    });
+  }
+
+  swapBtn?.addEventListener('click', () => {
+    if (activePair) openModal(activePair[1].id, activePair[0].id);
+  });
 
   function renderScaleStage() {
     if (!activePair) return;
@@ -78,6 +103,9 @@ export function initCompare({
     const b = figurineById.get(idB);
     if (!a || !b) return;
     activePair = [a, b];
+
+    if (selectA) selectA.value = a.id;
+    if (selectB) selectB.value = b.id;
 
     setSwitchChecked(pigmentInput, getPigment());
     renderScaleStage();

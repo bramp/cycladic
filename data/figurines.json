@@ -178,15 +178,6 @@
           "type": "procedural",
           "label": "Interactive 3D Study",
           "caption": "Procedural marble volume study; drag to rotate and toggle mineral pigment notes."
-        },
-        {
-          "type": "image",
-          "label": "2D Archival Plate",
-          "url": "./assets/img/plates/neolithic-precursors.svg",
-          "license": "CC-BY 4.0 (Atlas Plate)",
-          "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
-          "verified": true,
-          "caption": "Schematic reference plate documenting Late Neolithic pre-canonical marble origins."
         }
       ],
       "thumbnail": "./assets/img/photos/neolithic-met-1972.webp",
@@ -285,15 +276,6 @@
           "sourceUrl": "https://sketchfab.com/cycladic_museum",
           "verified": true,
           "caption": "Sketchfab — cycladic_museum ('Violin-shaped figurine'). External archive link shown because profile pages block iframe embedding."
-        },
-        {
-          "type": "image",
-          "label": "2D Archival Plate",
-          "url": "./assets/img/plates/violin.svg",
-          "license": "CC-BY 4.0 (Atlas Plate)",
-          "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
-          "verified": true,
-          "caption": "Archival silhouette & cinnabar collar annotation for EC I Pelos violin-shaped type."
         }
       ],
       "thumbnail": "./assets/img/photos/violin-nama-5848.webp",
@@ -403,15 +385,6 @@
           "sourceUrl": "https://sketchfab.com/cycladic_museum",
           "verified": true,
           "caption": "Sketchfab — cycladic_museum ('Female figurine of the Plastiras type')."
-        },
-        {
-          "type": "image",
-          "label": "2D Archival Plate",
-          "url": "./assets/img/plates/plastiras.svg",
-          "license": "CC-BY 4.0 (Atlas Plate)",
-          "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
-          "verified": true,
-          "caption": "Archival orthographic plate showing elongated neck and separated legs."
         }
       ],
       "thumbnail": "./assets/img/photos/plastiras-met-45.webp",
@@ -513,15 +486,6 @@
           "type": "procedural",
           "label": "Interactive 3D Study",
           "caption": "Procedural study illustrating broad transitional shoulders bridging EC I and EC II."
-        },
-        {
-          "type": "image",
-          "label": "2D Archival Plate",
-          "url": "./assets/img/plates/louros.svg",
-          "license": "CC-BY 4.0 (Atlas Plate)",
-          "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
-          "verified": true,
-          "caption": "Archival plate showing pre-canonical shoulder span and mid-calf leg separation."
         }
       ],
       "thumbnail": "./assets/img/photos/louros-nama-11340.webp",
@@ -633,15 +597,6 @@
           "sourceUrl": "https://sketchfab.com/nebulousflynn/collections/cycladic-4bcdc0be8d0a4e53a8f6ef778abdeef0",
           "verified": true,
           "caption": "Thomas Flynn's Cycladic cultural-heritage collection lead on Sketchfab."
-        },
-        {
-          "type": "image",
-          "label": "2D Archival Plate",
-          "url": "./assets/img/plates/kapsala.svg",
-          "license": "CC-BY 4.0 (Atlas Plate)",
-          "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
-          "verified": true,
-          "caption": "Archival plate highlighting Kapsala rounded contours and folded arms."
         }
       ],
       "thumbnail": "./assets/img/photos/kapsala-met-1972.webp",
@@ -769,15 +724,6 @@
           "sourceUrl": "https://cycladic.gr/en/experience-category/objects360-en/",
           "verified": true,
           "caption": "Museum of Cycladic Art Objects 360° Archive & Sketchfab cycladic_museum Spedos entries."
-        },
-        {
-          "type": "image",
-          "label": "Pigment Reconstruction Plate",
-          "url": "./assets/img/plates/spedos.svg",
-          "license": "CC-BY 4.0 (Atlas Plate)",
-          "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
-          "verified": true,
-          "caption": "Cinnabar ochre & azurite reconstruction hypothesis for classic Spedos canon."
         }
       ],
       "thumbnail": "./assets/img/photos/spedos-met-68.webp",
@@ -887,15 +833,6 @@
           "sourceUrl": "https://sketchfab.com/cycladic_museum",
           "verified": true,
           "caption": "Sketchfab — cycladic_museum ('Female figurine of the Dokathismata variety')."
-        },
-        {
-          "type": "image",
-          "label": "2D Archival Plate",
-          "url": "./assets/img/plates/dokathismata.svg",
-          "license": "CC-BY 4.0 (Atlas Plate)",
-          "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
-          "verified": true,
-          "caption": "Archival plate highlighting angular shoulder span and crisp incised contours."
         }
       ],
       "thumbnail": "./assets/img/photos/dokathismata-nama-6174.webp",
@@ -982,15 +919,6 @@
           "type": "procedural",
           "label": "Interactive 3D Study",
           "caption": "Procedural study showing bold squared shoulders and compact late-canonical torso."
-        },
-        {
-          "type": "image",
-          "label": "2D Archival Plate",
-          "url": "./assets/img/plates/chalandriani.svg",
-          "license": "CC-BY 4.0 (Atlas Plate)",
-          "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
-          "verified": true,
-          "caption": "Archival plate documenting Chalandriani shoulder geometry across the Kastri horizon."
         }
       ],
       "thumbnail": "./assets/img/photos/chalandriani-met-1977.webp",
@@ -1098,15 +1026,6 @@
           "sourceUrl": "https://sketchfab.com/tags/cycladic",
           "verified": false,
           "caption": "Sketchfab cycladic tag hub lead ('Sitzender Harfenspieler' / 'Seated figurine')."
-        },
-        {
-          "type": "image",
-          "label": "2D Archival Plate",
-          "url": "./assets/img/plates/harpist.svg",
-          "license": "CC-BY 4.0 (Atlas Plate)",
-          "sourceUrl": "https://resources.metmuseum.org/resources/metpublications/pdf/Male_Figure_in_Early_Cycladic_Sculpture_The_Metropolitan_Museum_Journal_v_15_1980.pdf",
-          "verified": true,
-          "caption": "Archival profile plate illustrating stool, singing head tilt, and harp negative space."
         }
       ],
       "thumbnail": "./assets/img/photos/harpist-met-47.webp",
@@ -1214,15 +1133,6 @@
           "sourceUrl": "https://sketchfab.com/tags/cycladic",
           "verified": false,
           "caption": "Sketchfab cycladic tag lead ('Cycladic male figure playing the double flute')."
-        },
-        {
-          "type": "image",
-          "label": "2D Archival Plate",
-          "url": "./assets/img/plates/flutist.svg",
-          "license": "CC-BY 4.0 (Atlas Plate)",
-          "sourceUrl": "https://resources.metmuseum.org/resources/metpublications/pdf/Male_Figure_in_Early_Cycladic_Sculpture_The_Metropolitan_Museum_Journal_v_15_1980.pdf",
-          "verified": true,
-          "caption": "Archival plate documenting twin-pipe double-flute posture and male sculptural canon."
         }
       ],
       "thumbnail": "./assets/img/photos/flutist-nama-3910-front.webp",
@@ -1308,15 +1218,6 @@
           "type": "procedural",
           "label": "Interactive 3D Study",
           "caption": "Procedural study reflecting the return to flat, late-schematic marble forms."
-        },
-        {
-          "type": "image",
-          "label": "2D Archival Plate",
-          "url": "./assets/img/plates/phylakopi.svg",
-          "license": "CC-BY 4.0 (Atlas Plate)",
-          "sourceUrl": "https://cycladic.gr/en/essay/i-anthropini-morfi-stin-kykladiki-techn/",
-          "verified": true,
-          "caption": "Archival plate for EC III Phylakopi I schematic figurine type."
         }
       ],
       "thumbnail": "./assets/img/photos/phylakopi-akrotiri-2130.webp",
@@ -1400,15 +1301,6 @@
           "type": "procedural",
           "label": "Interactive 3D Study",
           "caption": "Procedural study of Ayia Irini flat schematic marble slab."
-        },
-        {
-          "type": "image",
-          "label": "2D Archival Plate",
-          "url": "./assets/img/plates/ayia-irini.svg",
-          "license": "CC-BY 4.0 (Atlas Plate)",
-          "sourceUrl": "https://en.wikipedia.org/wiki/Cycladic_art",
-          "verified": true,
-          "caption": "Archival plate documenting the late EC III Ayia Irini schematic form."
         }
       ],
       "thumbnail": "./assets/img/photos/ayia-irini-thera-schematic.webp",

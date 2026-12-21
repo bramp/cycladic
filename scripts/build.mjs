@@ -544,6 +544,10 @@ export function renderSiteHTML() {
   const safeJSON = JSON.stringify(runtimeData).replace(/<\//g, '<\\/');
   const atlasDataTag = `  <script id="atlas-data" type="application/json">${safeJSON}</script>`;
 
+  const compareOptionsHTML = atlas.figurines
+    .map((f) => `<option value="${escapeHTML(f.id)}">${escapeHTML(f.name)}</option>`)
+    .join('');
+
   const replacements = {
     '<!-- @HERO_SPAN -->': escapeHTML(atlas.meta?.span || ''),
     '<!-- @HERO_DESCRIPTION -->': escapeHTML(atlas.meta?.heroDescription || ''),
@@ -551,6 +555,7 @@ export function renderSiteHTML() {
     '<!-- @ISLANDS_HTML -->': renderIslandsHTML(islands, figurineById),
     '<!-- @MEANING_HTML -->': renderMeaningHTML(atlas, figurineById),
     '<!-- @AFTERLIVES_HTML -->': renderAfterlivesHTML(inspirations, figurineById),
+    '<!-- @COMPARE_OPTIONS -->': compareOptionsHTML,
     '<!-- @ATLAS_DATA -->': atlasDataTag,
   };
 
@@ -559,7 +564,7 @@ export function renderSiteHTML() {
     if (!html.includes(marker)) {
       throw new Error(`Missing template marker ${marker} in src/index.template.html`);
     }
-    html = html.replace(marker, () => value);
+    html = html.replaceAll(marker, () => value);
   }
 
   return normalizeOutput(html);
