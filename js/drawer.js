@@ -173,7 +173,7 @@ export function initSpecimenDrawer({
     if (!fig) return;
     currentSpecimen = fig;
 
-    eraEl.textContent = `${fig.period} · ${fig.dates}`;
+    eraEl.textContent = fig.period.includes(fig.dates) ? fig.period : `${fig.period} · ${fig.dates}`;
     titleEl.textContent = `${fig.name} (${fig.subtitle})`;
     notesEl.textContent = fig.evolutionNotes;
 

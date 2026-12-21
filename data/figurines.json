@@ -4,7 +4,7 @@
     "shortTitle": "Cycladic Figurines",
     "subtitle": "Evolutionary Atlas",
     "span": "Aegean Bronze Age · c. 3200–2000 BCE",
-    "heroDescription": "Over twelve centuries across the marble islands of the Aegean, artisans transformed flat, schematic silhouettes into the iconic Folded-Arm Figurines (FAFs) before the tradition eased into post-canonical abstraction. Explore the unified lineage below—hover to trace ancestry, click any sculpture to inspect media, 3D studies, and mineral pigments, or pin two generations to compare side by side.",
+    "heroDescription": "Over twelve centuries across the marble islands of the Aegean—from Early Cycladic I through Early Cycladic III (EC I–III)—artisans transformed flat, schematic silhouettes into the iconic Folded-Arm Figurines (FAFs) before the tradition eased into post-canonical abstraction. Explore the unified lineage below—hover to trace ancestry, click any sculpture to inspect media, 3D studies, and mineral pigments, or pin two generations to compare side by side.",
     "paletteNote": "Warm Parian marble off-white (#F7F5F0), Aegean slate (#1C232B), cinnabar ochre (#B85A43), and azurite blue (#2C5E7A)."
   },
   "periods": [
@@ -25,15 +25,15 @@
     },
     {
       "id": "ec1",
-      "eyebrow": "Phase I · c. 3200–2700/2800 BCE",
+      "eyebrow": "Early Cycladic I (EC I) · c. 3200–2700/2800 BCE",
       "title": "Grotta-Pelos Culture",
       "shortLabel": "EC I",
       "style": "standard",
       "accent": "cinnabar",
-      "narrative": "Named after key Cycladic burial sites, EC I is defined by a split between stark abstraction and early experimentation with anatomy. Schematic violin-shaped figurines reduce the body to a waisted silhouette, while naturalistic Plastiras-type figures introduce modeled proportions and Louros-type pieces act as pre-canonical bridges toward the next era.",
+      "narrative": "Named after key Cycladic burial sites, Early Cycladic I (EC I) is defined by a split between stark abstraction and early experimentation with anatomy. Schematic violin-shaped figurines reduce the body to a waisted silhouette, while naturalistic Plastiras-type figures introduce modeled proportions and Louros-type pieces act as pre-canonical bridges toward the next era.",
       "footerLeft": "Dominant Form: Schematic & Pre-canonical",
       "footerRight": "3 Nodes",
-      "jumpLabel": "Jump to EC I (3200 BCE)",
+      "jumpLabel": "Jump to Early Cycladic I (3200 BCE)",
       "nodeIds": [
         "violin",
         "plastiras",
@@ -42,7 +42,7 @@
     },
     {
       "id": "ec2",
-      "eyebrow": "Phase II · c. 2800/2700–2300 BCE",
+      "eyebrow": "Early Cycladic II (EC II) · c. 2800/2700–2300 BCE",
       "title": "Keros-Syros Culture",
       "shortLabel": "EC II",
       "style": "canonical-with-branch",
@@ -50,7 +50,7 @@
       "narrative": "The canonical golden age of Cycladic sculpture, marked by expanded Aegean trade networks and the dominance of Folded-Arm Figurines (FAFs)—slender, elongated female forms with tilted heads, prominent noses, and arms folded left over right. Sub-varieties trace an arc from Kapsala and scale-spanning Spedos pieces to sharper Dokathismata and Chalandriani expressions, alongside rare seated musicians and clear evidence of mineral pigments.",
       "footerLeft": "Dominant Form: Canonical FAF & Musicians",
       "footerRight": "6 Nodes",
-      "jumpLabel": "Jump to EC II (Canonical)",
+      "jumpLabel": "Jump to Early Cycladic II (Canonical)",
       "nodeIds": [
         "kapsala",
         "spedos",
@@ -80,7 +80,7 @@
     },
     {
       "id": "ec3",
-      "eyebrow": "Phase III · c. 2300–2000 BCE",
+      "eyebrow": "Early Cycladic III (EC III) · c. 2300–2000 BCE",
       "title": "Phylakopi I Culture",
       "shortLabel": "EC III",
       "style": "decline",
@@ -88,7 +88,7 @@
       "narrative": "In the final Early Cycladic phase, monumental marble carving recedes and schematic conventions return—seen in Phylakopi I and Ayia Irini types—before the tradition largely fades out around the end of the third millennium BCE. 3D scan coverage is notably thinner here, paired with archival 2D plates and post-canonical context notes.",
       "footerLeft": "Dominant Form: Post-canonical Schematic",
       "footerRight": "2 Nodes",
-      "jumpLabel": "Jump to EC III (Decline)",
+      "jumpLabel": "Jump to Early Cycladic III (Decline)",
       "nodeIds": [
         "phylakopi",
         "ayia-irini"
@@ -198,7 +198,7 @@
       "name": "Violin-Shaped",
       "subtitle": "Schematic (Pelos Type)",
       "periodId": "ec1",
-      "period": "EC I (Grotta-Pelos, c. 3200–2800 BCE)",
+      "period": "Early Cycladic I (Grotta-Pelos, c. 3200–2800 BCE)",
       "dates": "c. 3200–2800 BCE",
       "parentIds": [
         "neolithic-precursors"
@@ -305,7 +305,7 @@
       "name": "Plastiras",
       "subtitle": "Naturalistic Type",
       "periodId": "ec1",
-      "period": "EC I (Grotta-Pelos, c. 3100–2800 BCE)",
+      "period": "Early Cycladic I (Grotta-Pelos, c. 3100–2800 BCE)",
       "dates": "c. 3100–2800 BCE",
       "parentIds": [
         "neolithic-precursors"
@@ -423,7 +423,7 @@
       "name": "Louros",
       "subtitle": "Pre-Canonical / Transitional",
       "periodId": "ec1",
-      "period": "EC I–II Transition (c. 2800–2700 BCE)",
+      "period": "Early Cycladic I–II Transition (c. 2800–2700 BCE)",
       "dates": "c. 2800–2700 BCE",
       "parentIds": [
         "violin",
@@ -533,7 +533,7 @@
       "name": "Kapsala",
       "subtitle": "Early Canonical FAF",
       "periodId": "ec2",
-      "period": "EC II (Keros-Syros, c. 2700–2600 BCE)",
+      "period": "Early Cycladic II (Keros-Syros, c. 2700–2600 BCE)",
       "dates": "c. 2700–2600 BCE",
       "parentIds": [
         "louros"
@@ -653,7 +653,7 @@
       "name": "Spedos",
       "subtitle": "Classic Canonical FAF",
       "periodId": "ec2",
-      "period": "EC II (Keros-Syros, c. 2600–2400 BCE)",
+      "period": "Early Cycladic II (Keros-Syros, c. 2600–2400 BCE)",
       "dates": "c. 2600–2400 BCE",
       "parentIds": [
         "kapsala"
@@ -789,7 +789,7 @@
       "name": "Dokathismata",
       "subtitle": "Refined Angular FAF",
       "periodId": "ec2",
-      "period": "EC II (Keros-Syros, c. 2400–2300 BCE)",
+      "period": "Early Cycladic II (Keros-Syros, c. 2400–2300 BCE)",
       "dates": "c. 2400–2300 BCE",
       "parentIds": [
         "spedos"
@@ -907,7 +907,7 @@
       "name": "Chalandriani",
       "subtitle": "Late Canonical Bold FAF",
       "periodId": "ec2",
-      "period": "EC II–III Transition (c. 2300–2200 BCE)",
+      "period": "Early Cycladic II–III Transition (c. 2300–2200 BCE)",
       "dates": "c. 2300–2200 BCE",
       "parentIds": [
         "dokathismata"
@@ -1002,7 +1002,7 @@
       "name": "Seated Harpist",
       "subtitle": "Special Form · Musician",
       "periodId": "ec2",
-      "period": "EC II (Special Forms, c. 2600–2400 BCE)",
+      "period": "Early Cycladic II (Special Forms, c. 2600–2400 BCE)",
       "dates": "c. 2600–2400 BCE",
       "parentIds": [
         "louros"
@@ -1118,7 +1118,7 @@
       "name": "Double-Flute Player",
       "subtitle": "Special Form · Musician & Hunter",
       "periodId": "ec2",
-      "period": "EC II (Special Forms, c. 2600–2400 BCE)",
+      "period": "Early Cycladic II (Special Forms, c. 2600–2400 BCE)",
       "dates": "c. 2600–2400 BCE",
       "parentIds": [
         "louros"
@@ -1234,7 +1234,7 @@
       "name": "Phylakopi I",
       "subtitle": "Post-Canonical Schematic",
       "periodId": "ec3",
-      "period": "EC III (Phylakopi I, c. 2300–2000 BCE)",
+      "period": "Early Cycladic III (Phylakopi I, c. 2300–2000 BCE)",
       "dates": "c. 2300–2000 BCE",
       "parentIds": [
         "chalandriani"
@@ -1328,7 +1328,7 @@
       "name": "Ayia Irini",
       "subtitle": "Late Schematic Variant",
       "periodId": "ec3",
-      "period": "EC III (Phylakopi I, c. 2200–2000 BCE)",
+      "period": "Early Cycladic III (Phylakopi I, c. 2200–2000 BCE)",
       "dates": "c. 2200–2000 BCE",
       "parentIds": [
         "chalandriani"
