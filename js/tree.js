@@ -53,11 +53,16 @@ function renderEraCardHTML(period) {
         ? ' era-eyebrow--slate'
         : '';
 
+  const deepDive = period.deepDiveLink?.href && period.deepDiveLink?.label
+    ? `<a class="era-deep-link" href="${escapeHTML(period.deepDiveLink.href)}">${escapeHTML(period.deepDiveLink.label)}</a>`
+    : '';
+
   return `
     <div class="era-card">
       <div class="era-eyebrow${eyebrowMod}">${escapeHTML(period.eyebrow)}</div>
       <h2 class="era-title">${escapeHTML(period.title)}</h2>
       <p class="era-narrative">${escapeHTML(period.narrative)}</p>
+      ${deepDive}
       <div class="era-meta">
         <span>${escapeHTML(period.footerLeft)}</span>
         <strong>${escapeHTML(period.footerRight)}</strong>

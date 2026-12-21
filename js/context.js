@@ -12,6 +12,7 @@ export function initContextSections({
   inspirations,
   figurineById,
   onSelectFigurine,
+  onCompareFigurines,
 }) {
   let activeFilter = 'all';
 
@@ -156,10 +157,62 @@ export function initContextSections({
       )
       .join('');
 
+    const note = cm.postCanonicalNote;
+    let postCanonicalHTML = '';
+    if (note) {
+      const factorsHTML = (note.factors || [])
+        .map(
+          (f) => `
+            <div class="spotlight-factor">
+              <div class="spotlight-factor-head">
+                <span class="spotlight-num">${escapeHTML(f.number)}</span>
+                <h4 class="spotlight-factor-title">${escapeHTML(f.title)}</h4>
+              </div>
+              <p class="spotlight-factor-body">${escapeHTML(f.body)}</p>
+            </div>
+          `,
+        )
+        .join('');
+
+      let compareBtnHTML = '';
+      if (Array.isArray(note.comparePair) && note.comparePair.length === 2) {
+        const figA = figurineById.get(note.comparePair[0]);
+        const figB = figurineById.get(note.comparePair[1]);
+        if (figA && figB) {
+          compareBtnHTML = `
+            <button
+              type="button"
+              class="island-chip island-chip--compare"
+              data-compare-a="${escapeHTML(note.comparePair[0])}"
+              data-compare-b="${escapeHTML(note.comparePair[1])}"
+            >
+              Compare ${escapeHTML(figA.name)} vs. ${escapeHTML(figB.name)} ⇄
+            </button>
+          `;
+        }
+      }
+
+      postCanonicalHTML = `
+        <article id="${escapeHTML(note.id)}" class="spotlight-card">
+          <div>
+            <div class="info-card-eyebrow info-card-eyebrow--cinnabar">${escapeHTML(note.eyebrow)}</div>
+            <h3 class="spotlight-title">${escapeHTML(note.title)}</h3>
+            <p class="spotlight-lead">${escapeHTML(note.lead)}</p>
+          </div>
+          <div class="spotlight-grid">${factorsHTML}</div>
+          <div class="spotlight-actions">
+            ${renderFigurineChips(note.relatedFigurineIds)}
+            ${compareBtnHTML}
+          </div>
+        </article>
+      `;
+    }
+
     meaningMount.innerHTML = `
       <div class="section-stack">
         <p class="section-lead">${escapeHTML(cm.intro)}</p>
         <div class="cards-grid cards-grid--2">${sectionCards}</div>
+        ${postCanonicalHTML}
         <div class="meaning-subgrid">
           <div>
             <h3 class="section-heading">3D Print &amp; Reference-Only Leads (CC BY-NC / Unconfirmed)</h3>
@@ -172,6 +225,13 @@ export function initContextSections({
         </div>
       </div>
     `;
+
+    bindFigurineChips(meaningMount);
+    meaningMount.querySelectorAll('[data-compare-a][data-compare-b]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        onCompareFigurines?.(btn.dataset.compareA, btn.dataset.compareB);
+      });
+    });
   }
 
   // --- Section 3: Afterlives / Inspired By ---

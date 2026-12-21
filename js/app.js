@@ -58,6 +58,7 @@ async function bootstrap() {
       inspirations,
       figurineById,
       onSelectFigurine: (id) => drawer.open(id),
+      onCompareFigurines: (idA, idB) => compare.openModal(idA, idB),
     });
 
     const getPigment = () => pigmentEnabled;

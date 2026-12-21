@@ -85,7 +85,11 @@
       "shortLabel": "EC III",
       "style": "decline",
       "accent": "cinnabar",
-      "narrative": "In the final Early Cycladic phase, monumental marble carving recedes and schematic conventions return—seen in Phylakopi I and Ayia Irini types—before the tradition largely fades out around the end of the third millennium BCE. 3D scan coverage is notably thinner here, paired with archival 2D plates and post-canonical context notes.",
+      "narrative": "In the final Early Cycladic phase, monumental marble carving recedes and post-canonical schematic conventions return—seen in Phylakopi I and Ayia Irini types. Though these later figures can look simpler and more battered than earlier Spedos works, their appearance reflects deliberate abstraction, heavier reliance on mineral pigments that have since worn away, and recovery from domestic settlement layers rather than sealed cist graves.",
+      "deepDiveLink": {
+        "href": "#meaning-post-canonical",
+        "label": "Why do later figurines look simpler & more worn? →"
+      },
       "footerLeft": "Dominant Form: Post-canonical Schematic",
       "footerRight": "2 Nodes",
       "jumpLabel": "Jump to Early Cycladic III (Decline)",
@@ -95,7 +99,7 @@
       ],
       "horizonNote": {
         "eyebrow": "c. 2000 BCE Horizon",
-        "text": "Marble figurine carving gives way to Middle Bronze Age painted pottery, urban coastal settlements, and rising Minoan cultural influence across the southern Aegean."
+        "text": "As scattered villages coalesce into proto-urban coastal centers like Phylakopi, old funerary marble carving gives way to Middle Bronze Age terracotta figurines, painted pottery, and rising Minoan cultural influence across the southern Aegean."
       }
     }
   ],
@@ -1259,14 +1263,14 @@
       "arms": "Short horizontal projections",
       "posture": "Flat, schematic standing silhouette",
       "abstraction": "Very High (Late schematic)",
-      "evolutionNotes": "In Early Cycladic III, monumental marble carving recedes and schematic conventions return in types such as Phylakopi I—simpler, portable forms marking the winding down of the marble-figurine tradition toward 2000 BCE.",
+      "evolutionNotes": "In Early Cycladic III, monumental marble carving recedes as the strict Folded-Arm canon breaks down. Rather than a failed attempt to recreate Spedos naturalism, Phylakopi I figures embrace deliberate post-canonical abstraction—flatter, plank-like torsos with reduced incised arms and sturdier bases suited to standing or handling. They often appear more basic and worn today because their heavier painted surface details have vanished and because many come from domestic settlement layers and collapse fill rather than sealed cist graves.",
       "traits": [
-        "Return to simplified schematic abstraction after EC II canon",
-        "Flat profile with short horizontal arm projections",
-        "Small portable scale suited to domestic or late ritual contexts",
-        "Thin 3D coverage—honestly paired with archival 2D plates"
+        "Post-canonical stylization: flat, plank-like torso with short arm projections or incised ridges",
+        "Simplified lower body / fused base suited to upright display or handling rather than only supine burial",
+        "Relied heavily on now-vanished mineral pigments over flatter carved stone blanks",
+        "Frequently excavated from settlement layers and middens, leaving surfaces more chipped and weathered than cist-grave figures"
       ],
-      "pigmentNote": "Minimal ochre collar/brow markings",
+      "pigmentNote": "Relied heavily on painted surface details over flat stone blanks (few pigment traces survive)",
       "provenanceTier": "placeholder/2D-only",
       "license": "2D Plate / Placeholder",
       "polycount": "N/A (Thin 3D coverage)",
@@ -1423,7 +1427,7 @@
         "id": "burials",
         "eyebrow": "Findspots & Practice",
         "title": "Burial Contexts",
-        "body": "Most complete figurines with documented provenance come from Early Bronze Age cist graves dug into island hillsides (such as Plastiras on Paros, Spedos on Naxos, and Chalandriani on Syros). Because canonical FAFs have downward-pointing toes and cannot stand independently, many scholars note they were suited to lying supine beside the dead—or being held, cradled, or displayed horizontally—though some appear in settlements as well."
+        "body": "Most complete canonical figurines with documented provenance come from Early Bronze Age cist graves dug into island hillsides (such as Plastiras on Paros, Spedos on Naxos, and Chalandriani on Syros). Sealed inside dark, dry stone-lined tombs, pieces survived undisturbed and smooth for millennia—whereas later figurines recovered from domestic settlement layers, middens, and collapse fill (such as at Phylakopi on Melos) endured everyday handling, damp soil, and rebuilding, leaving them far more chipped and weathered. Because canonical Folded-Arm Figurines have downward-pointing toes and cannot stand independently, many scholars note they were suited to lying supine beside the dead—or being held and cradled—unlike sturdier late schematic forms."
       },
       {
         "id": "keros",
@@ -1435,7 +1439,7 @@
         "id": "pigments",
         "eyebrow": "Surface Science",
         "title": "Original Mineral Pigment Evidence",
-        "body": "What reads to modern eyes as pure, stark white marble was originally painted. Raking light, UV imaging, and pigment spectroscopy reveal traces of cinnabar/red ochre (brows, vertical cheek stripes, dots, necklaces, and anatomical accents) and azurite blue (hair, diadems, and almond-shaped eyes), sometimes leaving raised 'paint ghosts' where covered marble weathered more slowly than exposed stone."
+        "body": "What reads to modern eyes as pure, stark white marble was originally painted. Raking light, UV imaging, and pigment spectroscopy reveal traces of cinnabar/red ochre (brows, vertical cheek stripes, dots, necklaces, and anatomical accents) and azurite blue (hair, diadems, and almond-shaped eyes), sometimes leaving raised 'paint ghosts' where covered marble weathered more slowly than exposed stone. While Early Cycladic II Spedos sculptors paired paint with subtle carved anatomical planes, later Early Cycladic III artisans relied much more heavily on painted detail over simpler, flatter stone blanks—making bare surviving marble look far more rudimentary than it originally appeared."
       },
       {
         "id": "debate",
@@ -1444,6 +1448,42 @@
         "body": "No single interpretation is settled: figurines have been proposed as companions for the afterlife, divine or ancestral emblems, fertility/protective figures, or markers of household status and life-stage rites. Modern scholarship also emphasizes provenance transparency—decades of mid-20th-century illicit excavation stripped hundreds of sculptures of their archaeological context, which is why museum 3D archives maintain careful access and attribution boundaries."
       }
     ],
+    "postCanonicalNote": {
+      "id": "meaning-post-canonical",
+      "eyebrow": "Archaeological Puzzle · Spedos vs. Phylakopi I",
+      "title": "Why Do Later Phylakopi I Figurines Look More Basic—and More Ruined?",
+      "lead": "At first glance, the shift from the sweeping sculptural elegance of Early Cycladic II Spedos figures (c. 2600–2400 BCE) to the flatter, stubbier Phylakopi I figures of Early Cycladic III (c. 2300–2000 BCE) looks like a dramatic decline in craftsmanship. In reality, it is the result of four intersecting factors: changing artistic traditions, vanished paint, archaeological context, and social upheaval.",
+      "factors": [
+        {
+          "number": "01",
+          "title": "Post-Canonical Abstraction",
+          "body": "The Spedos variety represents the peak of the canonical Folded-Arm Figurine—strictly proportioned, smoothly curved, and remarkably uniform across the islands. By Early Cycladic III, that canon broke down. Rather than trying and failing to copy Spedos naturalism, artisans moved toward intentional stylization: flatter, plank-like torsos, arms reduced to simple horizontal incisions or slight ridges, and legs fused into a solid stump or wide base so the figure could stand upright or be easily held rather than only lying flat in a grave."
+        },
+        {
+          "number": "02",
+          "title": "The Paint Factor",
+          "body": "One of the biggest reasons Phylakopi I figurines look cruder to modern eyes is that we are seeing them naked. Almost all Cycladic marble figurines were originally painted with vivid red and blue mineral pigments (ochre, cinnabar, azurite). Spedos artisans sculpted subtle anatomical planes and used paint to accentuate them; later Phylakopi I makers relied much more heavily on painted details over simpler, flatter stone blanks. After 4,000 years of pigment loss, the bare marble looks far more rudimentary and unfinished than it would have originally."
+        },
+        {
+          "number": "03",
+          "title": "Settlements vs. Sealed Graves",
+          "body": "The striking difference in preservation comes down to archaeological context. Spedos figurines are overwhelmingly found inside sealed, stone-lined cist graves—dark, dry environments where they sat undisturbed for millennia with smooth, intact surfaces. Phylakopi I figurines are frequently excavated from settlement layers (domestic spaces, middens, and fill at sites like Phylakopi on Melos), where everyday handling, collapsing walls, damp soil, roots, and centuries of rebuilding left them chipped, encrusted, and battered."
+        },
+        {
+          "number": "04",
+          "title": "Cultural & Economic Disruption",
+          "body": "During the Kastri-horizon disruptions (c. 2400–2200 BCE)—marked by fortified hilltop settlements, new Anatolian-linked pottery and metallurgy, and shifting trade routes—Cycladic society transitioned from scattered small villages toward larger proto-urban centers like Phylakopi. As the old funerary rituals that demanded pristine, high-status Spedos marble figures faded, less specialized marble carving went into them, and by the Middle Bronze Age terracotta figurines largely took over the role marble once held."
+        }
+      ],
+      "relatedFigurineIds": [
+        "spedos",
+        "phylakopi"
+      ],
+      "comparePair": [
+        "spedos",
+        "phylakopi"
+      ]
+    },
     "sources": [
       {
         "label": "Museum of Cycladic Art — The human form in Cycladic Art",
