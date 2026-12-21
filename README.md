@@ -17,7 +17,7 @@ Built with **vanilla HTML, CSS, and ES modules** using relative paths only (`./`
 - **Shrinking Cycladic Head Hero:** Large Parian marble Cycladic head at the top of the page that smoothly shrinks into the sticky title banner as you scroll down (CSS scroll-driven animation with a JS fallback and reduced-motion support).
 - **Unified Evolutionary Tree:** Interactive SVG branching family tree linking Late Neolithic precursors, **EC I (Grotta-Pelos)**, **EC II (Keros-Syros)** canonical Folded-Arm Figurines (FAFs) and special-form musicians, the **Kastri / Lefkandi I** transition horizon, and **EC III (Phylakopi I & Ayia Irini)**. Hover or focus any node to highlight its lineage.
 - **Specimen Slide-Over Drawer:**
-  - Media switcher supporting procedural 3D rotatable marble studies, lazy-loaded `.glb` scans via `<model-viewer>`, museum iframe / external archive links, and self-hosted 2D archival plates.
+  - Media switcher featuring **32 self-hosted, open-licensed museum photographs** (CC0 / CC BY / CC BY-SA, biased toward The Met Open Access studio shots plus Wikimedia Commons variants), tightly cropped on a consistent neutral gallery backdrop, alongside procedural 3D rotatable marble studies, lazy-loaded `.glb` scans via `<model-viewer>`, museum iframe / external archive links, and self-hosted 2D archival plates.
   - **Original Mineral Pigment** toggle illustrating cinnabar ochre (`#B85A43`) and azurite blue (`#2C5E7A`) reconstruction hypotheses.
   - Metadata card showing provenance tier (`museum-direct`, `verified-cc-scan`, `placeholder/2D-only`), license, polycount target, source URL, and clickable island findspot links.
 - **Side-by-Side Comparison:** Pin any figurine to the bottom dock, select a second node, and compare them in a modal with a dynamic centimeter scale ruler, synced pigment toggle, and 8-row anatomical/provenance table.
@@ -60,9 +60,13 @@ Built with **vanilla HTML, CSS, and ES modules** using relative paths only (`./`
 │       ├── apple-touch-icon.png# 180×180 opaque iOS touch icon
 │       ├── icon-192.png        # 192×192 opaque manifest icon
 │       ├── icon-512.png        # 512×512 opaque manifest icon
+│       ├── photos/             # 32 tightly cropped open-license museum photographs (WebP, CC0/CC BY/CC BY-SA)
 │       └── plates/             # 12 self-hosted archival SVG 2D museum plates
 ├── scripts/
 │   ├── build-icons.mjs         # Rebuilds PNGs, favicon.ico & preview sheet via Chrome + ImageMagick
+│   ├── fetch-photos.mjs        # Two-stage pipeline: raw originals (.cache/photos-raw/) -> cropped WebP
+│   ├── crop-editor.mjs         # Local interactive visual crop editor (saves scripts/photo-crops.json)
+│   ├── photo-crops.json        # Manual normalized crop boxes ({ x, y, w, h }) for all 32 photos
 │   └── test.mjs                # Zero-dependency static audit & headless Chrome E2E verifier
 ├── docs/
 │   ├── research.md             # Chronological periods, typologies, 3D leads & reception
@@ -118,6 +122,26 @@ make icons
 ```
 
 Or run `node scripts/build-icons.mjs` directly.
+
+## Cropping & Optimizing Photos
+
+Raw high-resolution source originals are cached locally in `.cache/photos-raw/` (gitignored), and optimized WebP assets are written to `assets/img/photos/`. Crop boxes live in [scripts/photo-crops.json](scripts/photo-crops.json).
+
+### Visual Crop Editor (recommended)
+
+```bash
+node scripts/crop-editor.mjs   # or: make crop-editor
+```
+
+Open `http://127.0.0.1:4173/` to drag/resize the crop box over each original, preview the live Specimen Drawer and Tree Card framing, and click **Save & Optimize** (`⌘/Ctrl+S`) to update `scripts/photo-crops.json` and regenerate `assets/img/photos/<slug>.webp` immediately.
+
+### Edit JSON Directly
+
+Edit normalized `{ "x", "y", "w", "h" }` coordinates (values `0`–`1`) in `scripts/photo-crops.json`, then regenerate all optimized WebPs offline:
+
+```bash
+node scripts/fetch-photos.mjs --optimize-only   # or: make photos
+```
 
 ## Adding 3D Models (`.glb`)
 
